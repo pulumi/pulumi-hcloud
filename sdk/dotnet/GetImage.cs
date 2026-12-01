@@ -196,6 +196,7 @@ namespace Pulumi.HCloud
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
@@ -258,6 +259,7 @@ namespace Pulumi.HCloud
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
@@ -305,6 +307,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Point in time when the Image was marked as deprecated (in RFC3339 format).
         /// </summary>
+        [Obsolete(@"This attribute is deprecated, use DeprecationAnnounced instead.")]
         public readonly string Deprecated;
         /// <summary>
         /// Date of the Image deprecation announcement.
@@ -353,6 +356,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
         /// Type of the Image, for example `System`, `Backup` or `Snapshot`.
@@ -419,7 +423,9 @@ namespace Pulumi.HCloud
         {
             Architecture = architecture;
             Created = created;
+#pragma warning disable CS0618
             Deprecated = deprecated;
+#pragma warning restore CS0618
             DeprecationAnnounced = deprecationAnnounced;
             Description = description;
             Id = id;
@@ -431,7 +437,9 @@ namespace Pulumi.HCloud
             OsFlavor = osFlavor;
             OsVersion = osVersion;
             RapidDeploy = rapidDeploy;
+#pragma warning disable CS0618
             Selector = selector;
+#pragma warning restore CS0618
             Type = type;
             UnavailableAfter = unavailableAfter;
             WithArchitecture = withArchitecture;

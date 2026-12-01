@@ -18,6 +18,7 @@ namespace Pulumi.HCloud.Outputs
         /// (string) Type of the Load Balancer Algorithm. `RoundRobin` or `LeastConnections`
         /// </summary>
         public readonly string Type;
+        [Obsolete(@"Does not work. Use the hcloud.LoadBalancerTarget resource instead.")]
         public readonly bool? UsePrivateIp;
 
         [OutputConstructor]
@@ -30,7 +31,9 @@ namespace Pulumi.HCloud.Outputs
         {
             ServerId = serverId;
             Type = type;
+#pragma warning disable CS0618
             UsePrivateIp = usePrivateIp;
+#pragma warning restore CS0618
         }
     }
 }

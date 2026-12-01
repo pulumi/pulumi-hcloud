@@ -81,8 +81,7 @@ namespace Pulumi.HCloud
         ///         var invoke = values.Item2;
         ///         return Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(m =&gt; 
-        ///             {
+        ///             Input = .Select(m =&gt; {
         ///                 return invoke.Result;
         ///             }).ToList(),
         ///         });
@@ -164,8 +163,7 @@ namespace Pulumi.HCloud
         ///         var invoke = values.Item2;
         ///         return Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(m =&gt; 
-        ///             {
+        ///             Input = .Select(m =&gt; {
         ///                 return invoke.Result;
         ///             }).ToList(),
         ///         });
@@ -247,8 +245,7 @@ namespace Pulumi.HCloud
         ///         var invoke = values.Item2;
         ///         return Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(m =&gt; 
-        ///             {
+        ///             Input = .Select(m =&gt; {
         ///                 return invoke.Result;
         ///             }).ToList(),
         ///         });

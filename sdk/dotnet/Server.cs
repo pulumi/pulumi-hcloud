@@ -201,12 +201,14 @@ namespace Pulumi.HCloud
         /// Unused attribute, consider removing it from your configuration.
         /// </summary>
         [Output("allowDeprecatedImages")]
+        [Obsolete(@"Unused attribute, consider removing it from your configuration.")]
         public Output<bool?> AllowDeprecatedImages { get; private set; } = null!;
 
         /// <summary>
         /// (string) The backup window of the server, if enabled.
         /// </summary>
         [Output("backupWindow")]
+        [Obsolete(@"You should remove this property from your terraform configuration.")]
         public Output<string> BackupWindow { get; private set; } = null!;
 
         /// <summary>
@@ -219,6 +221,7 @@ namespace Pulumi.HCloud
         /// The datacenter name to create the server in. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Output("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Output<string> Datacenter { get; private set; } = null!;
 
         /// <summary>
@@ -414,6 +417,7 @@ namespace Pulumi.HCloud
         /// Unused attribute, consider removing it from your configuration.
         /// </summary>
         [Input("allowDeprecatedImages")]
+        [Obsolete(@"Unused attribute, consider removing it from your configuration.")]
         public Input<bool>? AllowDeprecatedImages { get; set; }
 
         /// <summary>
@@ -426,6 +430,7 @@ namespace Pulumi.HCloud
         /// The datacenter name to create the server in. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Input("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Input<string>? Datacenter { get; set; }
 
         /// <summary>
@@ -583,12 +588,14 @@ namespace Pulumi.HCloud
         /// Unused attribute, consider removing it from your configuration.
         /// </summary>
         [Input("allowDeprecatedImages")]
+        [Obsolete(@"Unused attribute, consider removing it from your configuration.")]
         public Input<bool>? AllowDeprecatedImages { get; set; }
 
         /// <summary>
         /// (string) The backup window of the server, if enabled.
         /// </summary>
         [Input("backupWindow")]
+        [Obsolete(@"You should remove this property from your terraform configuration.")]
         public Input<string>? BackupWindow { get; set; }
 
         /// <summary>
@@ -601,6 +608,7 @@ namespace Pulumi.HCloud
         /// The datacenter name to create the server in. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Input("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Input<string>? Datacenter { get; set; }
 
         /// <summary>

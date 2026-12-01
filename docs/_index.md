@@ -12,7 +12,7 @@ The Hcloud provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/hcloud`](https://www.npmjs.com/package/@pulumi/hcloud)
 * Python: [`pulumi-hcloud`](https://pypi.org/project/pulumi-hcloud/)
 * Go: [`github.com/pulumi/pulumi-hcloud/sdk/go/hcloud`](https://github.com/pulumi/pulumi-hcloud)
-* .NET: [`Pulumi.Hcloud`](https://www.nuget.org/packages/Pulumi.Hcloud)
+* .NET: [`Pulumi.HCloud`](https://www.nuget.org/packages/Pulumi.HCloud)
 * Java: [`com.pulumi/hcloud`](https://central.sonatype.com/artifact/com.pulumi/hcloud)
 
 ## Overview
@@ -22,18 +22,12 @@ The Hetzner Cloud (hcloud) provider is used to interact with the resources suppo
 Use the navigation to the left to read about the available resources.
 ## Example Usage
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
+```bash
+pulumi config set --secret hcloud:token <hcloud_token>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 
@@ -43,16 +37,6 @@ const hcloudToken = config.requireObject<any>("hcloudToken");
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
-```
-
 ```python
 import pulumi
 
@@ -62,16 +46,6 @@ hcloud_token = config.require_object("hcloudToken")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -87,16 +61,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
-```
-
 ```go
 package main
 
@@ -118,16 +82,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
-```
-
-```yaml
 configuration:
   # Set the variable value in *.tfvars file
   # or using the -var="hcloud_token=..." CLI option
@@ -137,16 +91,6 @@ configuration:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    hcloud:token:
-        value: 'TODO: var.hcloud_token'
-
-```
-
 ```java
 package generated_program;
 

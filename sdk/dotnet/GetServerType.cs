@@ -193,6 +193,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Date of the Server Type deprecation announcement.
         /// </summary>
+        [Obsolete(@"The field is deprecated and will gradually be phased out starting 2025-09-24. Use the deprecation in the locations list instead.")]
         public readonly string DeprecationAnnounced;
         /// <summary>
         /// Description of the Server Type.
@@ -206,10 +207,12 @@ namespace Pulumi.HCloud
         /// ID of the Server Type.
         /// </summary>
         public readonly int? Id;
+        [Obsolete(@"The field is deprecated and will always report 0 after 2024-08-05.")]
         public readonly int IncludedTraffic;
         /// <summary>
         /// Whether the Server Type is deprecated.
         /// </summary>
+        [Obsolete(@"The field is deprecated and will gradually be phased out starting 2025-09-24. Use the deprecation in the locations list instead.")]
         public readonly bool IsDeprecated;
         /// <summary>
         /// List of supported Locations for this Server Type.
@@ -230,6 +233,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Date of the Server Type removal. After this date, the Server Type cannot be used anymore.
         /// </summary>
+        [Obsolete(@"The field is deprecated and will gradually be phased out starting 2025-09-24. Use the deprecation in the locations list instead.")]
         public readonly string UnavailableAfter;
 
         [OutputConstructor]
@@ -268,17 +272,25 @@ namespace Pulumi.HCloud
             Category = category;
             Cores = cores;
             CpuType = cpuType;
+#pragma warning disable CS0618
             DeprecationAnnounced = deprecationAnnounced;
+#pragma warning restore CS0618
             Description = description;
             Disk = disk;
             Id = id;
+#pragma warning disable CS0618
             IncludedTraffic = includedTraffic;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             IsDeprecated = isDeprecated;
+#pragma warning restore CS0618
             Locations = locations;
             Memory = memory;
             Name = name;
             StorageType = storageType;
+#pragma warning disable CS0618
             UnavailableAfter = unavailableAfter;
+#pragma warning restore CS0618
         }
     }
 }

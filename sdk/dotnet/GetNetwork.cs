@@ -141,6 +141,7 @@ namespace Pulumi.HCloud
         }
 
         [Input("mostRecent")]
+        [Obsolete(@"This attribute has no purpose.")]
         public bool? MostRecent { get; set; }
 
         /// <summary>
@@ -184,6 +185,7 @@ namespace Pulumi.HCloud
         }
 
         [Input("mostRecent")]
+        [Obsolete(@"This attribute has no purpose.")]
         public Input<bool>? MostRecent { get; set; }
 
         /// <summary>
@@ -225,6 +227,7 @@ namespace Pulumi.HCloud
         /// </summary>
         public readonly string IpRange;
         public readonly ImmutableDictionary<string, string> Labels;
+        [Obsolete(@"This attribute has no purpose.")]
         public readonly bool? MostRecent;
         /// <summary>
         /// Name of the Network.
@@ -255,7 +258,9 @@ namespace Pulumi.HCloud
             Id = id;
             IpRange = ipRange;
             Labels = labels;
+#pragma warning disable CS0618
             MostRecent = mostRecent;
+#pragma warning restore CS0618
             Name = name;
             WithSelector = withSelector;
         }

@@ -100,13 +100,16 @@ namespace Pulumi.HCloud
     [OutputType]
     public sealed class GetDatacentersResult
     {
+        [Obsolete(@"Use datacenters list instead")]
         public readonly ImmutableArray<string> DatacenterIds;
         public readonly ImmutableArray<Outputs.GetDatacentersDatacenterResult> Datacenters;
+        [Obsolete(@"Use datacenters list instead")]
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
         /// The ID of this resource.
         /// </summary>
         public readonly string Id;
+        [Obsolete(@"Use datacenters list instead")]
         public readonly ImmutableArray<string> Names;
 
         [OutputConstructor]
@@ -121,11 +124,17 @@ namespace Pulumi.HCloud
 
             ImmutableArray<string> names)
         {
+#pragma warning disable CS0618
             DatacenterIds = datacenterIds;
+#pragma warning restore CS0618
             Datacenters = datacenters;
+#pragma warning disable CS0618
             Descriptions = descriptions;
+#pragma warning restore CS0618
             Id = id;
+#pragma warning disable CS0618
             Names = names;
+#pragma warning restore CS0618
         }
     }
 }
