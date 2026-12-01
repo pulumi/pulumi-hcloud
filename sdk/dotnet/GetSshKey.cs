@@ -190,6 +190,7 @@ namespace Pulumi.HCloud
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
@@ -228,6 +229,7 @@ namespace Pulumi.HCloud
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
@@ -269,6 +271,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
         /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
@@ -296,7 +299,9 @@ namespace Pulumi.HCloud
             Labels = labels;
             Name = name;
             PublicKey = publicKey;
+#pragma warning disable CS0618
             Selector = selector;
+#pragma warning restore CS0618
             WithSelector = withSelector;
         }
     }

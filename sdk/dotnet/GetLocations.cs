@@ -121,13 +121,16 @@ namespace Pulumi.HCloud
     [OutputType]
     public sealed class GetLocationsResult
     {
+        [Obsolete(@"Use locations list instead")]
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
         /// The ID of this resource.
         /// </summary>
         public readonly string Id;
+        [Obsolete(@"Use locations list instead")]
         public readonly ImmutableArray<string> LocationIds;
         public readonly ImmutableArray<Outputs.GetLocationsLocationResult> Locations;
+        [Obsolete(@"Use locations list instead")]
         public readonly ImmutableArray<string> Names;
 
         [OutputConstructor]
@@ -142,11 +145,17 @@ namespace Pulumi.HCloud
 
             ImmutableArray<string> names)
         {
+#pragma warning disable CS0618
             Descriptions = descriptions;
+#pragma warning restore CS0618
             Id = id;
+#pragma warning disable CS0618
             LocationIds = locationIds;
+#pragma warning restore CS0618
             Locations = locations;
+#pragma warning disable CS0618
             Names = names;
+#pragma warning restore CS0618
         }
     }
 }

@@ -22,6 +22,7 @@ namespace Pulumi.HCloud.Inputs
         public Input<string> Type { get; set; } = null!;
 
         [Input("usePrivateIp")]
+        [Obsolete(@"Does not work. Use the hcloud.LoadBalancerTarget resource instead.")]
         public Input<bool>? UsePrivateIp { get; set; }
 
         public LoadBalancerTargetGetArgs()

@@ -79,12 +79,15 @@ namespace Pulumi.HCloud
     [OutputType]
     public sealed class GetServerTypesResult
     {
+        [Obsolete(@"Use ServerTypes list instead")]
         public readonly ImmutableArray<string> Descriptions;
         /// <summary>
         /// The ID of this resource.
         /// </summary>
         public readonly string Id;
+        [Obsolete(@"Use ServerTypes list instead")]
         public readonly ImmutableArray<string> Names;
+        [Obsolete(@"Use ServerTypes list instead")]
         public readonly ImmutableArray<string> ServerTypeIds;
         public readonly ImmutableArray<Outputs.GetServerTypesServerTypeResult> ServerTypes;
 
@@ -100,10 +103,16 @@ namespace Pulumi.HCloud
 
             ImmutableArray<Outputs.GetServerTypesServerTypeResult> serverTypes)
         {
+#pragma warning disable CS0618
             Descriptions = descriptions;
+#pragma warning restore CS0618
             Id = id;
+#pragma warning disable CS0618
             Names = names;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ServerTypeIds = serverTypeIds;
+#pragma warning restore CS0618
             ServerTypes = serverTypes;
         }
     }

@@ -24,6 +24,7 @@ namespace Pulumi.HCloud.Outputs
         /// <summary>
         /// Point in time when the Image was marked as deprecated (in RFC3339 format).
         /// </summary>
+        [Obsolete(@"This attribute is deprecated, use DeprecationAnnounced instead.")]
         public readonly string Deprecated;
         /// <summary>
         /// Date of the Image deprecation announcement.
@@ -102,7 +103,9 @@ namespace Pulumi.HCloud.Outputs
         {
             Architecture = architecture;
             Created = created;
+#pragma warning disable CS0618
             Deprecated = deprecated;
+#pragma warning restore CS0618
             DeprecationAnnounced = deprecationAnnounced;
             Description = description;
             Id = id;

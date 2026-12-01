@@ -178,6 +178,7 @@ namespace Pulumi.HCloud
         public int? PlacementGroupId { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
@@ -237,6 +238,7 @@ namespace Pulumi.HCloud
         public Input<int>? PlacementGroupId { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
@@ -278,6 +280,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// (string, deprecated) The datacenter name. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public readonly string Datacenter;
         /// <summary>
         /// (bool) Whether delete protection is enabled.
@@ -340,6 +343,7 @@ namespace Pulumi.HCloud
         /// </summary>
         public readonly bool RebuildProtection;
         public readonly string Rescue;
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
         /// (string) Name of the server type.
@@ -404,7 +408,9 @@ namespace Pulumi.HCloud
         {
             BackupWindow = backupWindow;
             Backups = backups;
+#pragma warning disable CS0618
             Datacenter = datacenter;
+#pragma warning restore CS0618
             DeleteProtection = deleteProtection;
             FirewallIds = firewallIds;
             Id = id;
@@ -421,7 +427,9 @@ namespace Pulumi.HCloud
             PrimaryDiskSize = primaryDiskSize;
             RebuildProtection = rebuildProtection;
             Rescue = rescue;
+#pragma warning disable CS0618
             Selector = selector;
+#pragma warning restore CS0618
             ServerType = serverType;
             Status = status;
             WithSelector = withSelector;

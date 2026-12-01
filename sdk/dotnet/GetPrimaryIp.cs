@@ -291,6 +291,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Name of the Datacenter of the Primary IP.
         /// </summary>
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public readonly string Datacenter;
         /// <summary>
         /// Whether delete protection is enabled.
@@ -360,7 +361,9 @@ namespace Pulumi.HCloud
             AssigneeId = assigneeId;
             AssigneeType = assigneeType;
             AutoDelete = autoDelete;
+#pragma warning disable CS0618
             Datacenter = datacenter;
+#pragma warning restore CS0618
             DeleteProtection = deleteProtection;
             Id = id;
             IpAddress = ipAddress;

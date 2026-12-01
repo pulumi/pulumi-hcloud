@@ -15,6 +15,7 @@ namespace Pulumi.HCloud.Outputs
     {
         public readonly string BackupWindow;
         public readonly bool Backups;
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public readonly string Datacenter;
         public readonly bool DeleteProtection;
         public readonly ImmutableArray<int> FirewallIds;
@@ -81,7 +82,9 @@ namespace Pulumi.HCloud.Outputs
         {
             BackupWindow = backupWindow;
             Backups = backups;
+#pragma warning disable CS0618
             Datacenter = datacenter;
+#pragma warning restore CS0618
             DeleteProtection = deleteProtection;
             FirewallIds = firewallIds;
             Id = id;

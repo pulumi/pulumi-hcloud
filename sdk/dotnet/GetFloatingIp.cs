@@ -178,6 +178,7 @@ namespace Pulumi.HCloud
         public string? Name { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
@@ -213,6 +214,7 @@ namespace Pulumi.HCloud
         public Input<string>? Name { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
@@ -263,6 +265,7 @@ namespace Pulumi.HCloud
         /// (string) Name of the Floating IP.
         /// </summary>
         public readonly string? Name;
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
         /// (int) Server to assign the Floating IP is assigned to.
@@ -308,7 +311,9 @@ namespace Pulumi.HCloud
             IpNetwork = ipNetwork;
             Labels = labels;
             Name = name;
+#pragma warning disable CS0618
             Selector = selector;
+#pragma warning restore CS0618
             ServerId = serverId;
             Type = type;
             WithSelector = withSelector;

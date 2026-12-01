@@ -139,6 +139,7 @@ namespace Pulumi.HCloud
         public string? Name { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
@@ -192,6 +193,7 @@ namespace Pulumi.HCloud
         public Input<string>? Name { get; set; }
 
         [Input("selector")]
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
@@ -252,6 +254,7 @@ namespace Pulumi.HCloud
         /// (string) Name of the volume.
         /// </summary>
         public readonly string Name;
+        [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
         /// (Optional, int) Server ID the volume is attached to
@@ -294,7 +297,9 @@ namespace Pulumi.HCloud
             LinuxDevice = linuxDevice;
             Location = location;
             Name = name;
+#pragma warning disable CS0618
             Selector = selector;
+#pragma warning restore CS0618
             ServerId = serverId;
             Size = size;
             WithSelector = withSelector;

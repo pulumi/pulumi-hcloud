@@ -168,6 +168,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// List of currently available Server Types in the Datacenter.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be dropped after 2026-10-01. Use hcloud_server_types[].locations[].available instead.")]
         public readonly ImmutableArray<int> AvailableServerTypeIds;
         /// <summary>
         /// Description of the Datacenter.
@@ -188,6 +189,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// List of supported Server Types in the Datacenter.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be dropped after 2026-10-01. Use hcloud_server_types[].locations[] instead.")]
         public readonly ImmutableArray<int> SupportedServerTypeIds;
 
         [OutputConstructor]
@@ -204,12 +206,16 @@ namespace Pulumi.HCloud
 
             ImmutableArray<int> supportedServerTypeIds)
         {
+#pragma warning disable CS0618
             AvailableServerTypeIds = availableServerTypeIds;
+#pragma warning restore CS0618
             Description = description;
             Id = id;
             Location = location;
             Name = name;
+#pragma warning disable CS0618
             SupportedServerTypeIds = supportedServerTypeIds;
+#pragma warning restore CS0618
         }
     }
 }

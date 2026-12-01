@@ -136,6 +136,7 @@ namespace Pulumi.HCloud
         public Output<string> NetworkZone { get; private set; } = null!;
 
         [Output("targets")]
+        [Obsolete(@"Use hcloud.LoadBalancerTarget resource instead. This allows the full control over the selected targets.")]
         public Output<ImmutableArray<Outputs.LoadBalancerTarget>> Targets { get; private set; } = null!;
 
 

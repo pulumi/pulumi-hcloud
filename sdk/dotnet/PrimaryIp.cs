@@ -97,6 +97,7 @@ namespace Pulumi.HCloud
         /// Name of the Datacenter for the Primary IP. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Output("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Output<string> Datacenter { get; private set; } = null!;
 
         /// <summary>
@@ -209,6 +210,7 @@ namespace Pulumi.HCloud
         /// Name of the Datacenter for the Primary IP. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Input("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Input<string>? Datacenter { get; set; }
 
         /// <summary>
@@ -277,6 +279,7 @@ namespace Pulumi.HCloud
         /// Name of the Datacenter for the Primary IP. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
         /// </summary>
         [Input("datacenter")]
+        [Obsolete(@"The datacenter attribute is marked for removal, you must use the location attribute instead. See https://docs.hetzner.cloud/changelog#2026-07-01-removing-datacenters.")]
         public Input<string>? Datacenter { get; set; }
 
         /// <summary>
