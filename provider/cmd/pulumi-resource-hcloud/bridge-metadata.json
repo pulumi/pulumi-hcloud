@@ -52,6 +52,10 @@
                 "current": "hcloud:index/floatingIpAssignment:FloatingIpAssignment",
                 "majorVersion": 1
             },
+            "hcloud_inference_token": {
+                "current": "hcloud:index/inferenceToken:InferenceToken",
+                "majorVersion": 1
+            },
             "hcloud_load_balancer": {
                 "current": "hcloud:index/loadBalancer:LoadBalancer",
                 "majorVersion": 1,
@@ -399,6 +403,57 @@
                         "maxItemsOne": false
                     },
                     "with_status": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "hcloud_inference_model": {
+                "current": "hcloud:index/getInferenceModel:getInferenceModel",
+                "majorVersion": 1,
+                "fields": {
+                    "tasks": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "hcloud_inference_models": {
+                "current": "hcloud:index/getInferenceModels:getInferenceModels",
+                "majorVersion": 1,
+                "fields": {
+                    "inference_models": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tasks": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "hcloud_inference_token": {
+                "current": "hcloud:index/getInferenceToken:getInferenceToken",
+                "majorVersion": 1
+            },
+            "hcloud_inference_token_type": {
+                "current": "hcloud:index/getInferenceTokenType:getInferenceTokenType",
+                "majorVersion": 1
+            },
+            "hcloud_inference_token_types": {
+                "current": "hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes",
+                "majorVersion": 1,
+                "fields": {
+                    "inference_token_types": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "hcloud_inference_tokens": {
+                "current": "hcloud:index/getInferenceTokens:getInferenceTokens",
+                "majorVersion": 1,
+                "fields": {
+                    "inference_tokens": {
                         "maxItemsOne": false
                     }
                 }
@@ -853,6 +908,13 @@
     "auto-settings": {},
     "default-resource-schema-fixups": {
         "resources": {
+            "hcloud_inference_token": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
             "hcloud_load_balancer_network": {},
             "hcloud_primary_ip": {
                 "fields": {
@@ -907,6 +969,7 @@
             "hcloud:index/firewallAttachment:FirewallAttachment": 0,
             "hcloud:index/floatingIp:FloatingIp": 0,
             "hcloud:index/floatingIpAssignment:FloatingIpAssignment": 0,
+            "hcloud:index/inferenceToken:InferenceToken": 1,
             "hcloud:index/loadBalancer:LoadBalancer": 0,
             "hcloud:index/loadBalancerNetwork:LoadBalancerNetwork": 1,
             "hcloud:index/loadBalancerService:LoadBalancerService": 0,
@@ -943,6 +1006,12 @@
             "hcloud:index/getFloatingIps:getFloatingIps": 0,
             "hcloud:index/getImage:getImage": 1,
             "hcloud:index/getImages:getImages": 1,
+            "hcloud:index/getInferenceModel:getInferenceModel": 1,
+            "hcloud:index/getInferenceModels:getInferenceModels": 1,
+            "hcloud:index/getInferenceToken:getInferenceToken": 1,
+            "hcloud:index/getInferenceTokenType:getInferenceTokenType": 1,
+            "hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes": 1,
+            "hcloud:index/getInferenceTokens:getInferenceTokens": 1,
             "hcloud:index/getLoadBalancer:getLoadBalancer": 0,
             "hcloud:index/getLoadBalancerType:getLoadBalancerType": 1,
             "hcloud:index/getLoadBalancerTypes:getLoadBalancerTypes": 1,
