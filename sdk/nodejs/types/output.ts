@@ -227,6 +227,129 @@ export interface GetImagesImage {
     unavailableAfter: string;
 }
 
+export interface GetInferenceModelsInferenceModel {
+    /**
+     * Category of the Inference Model.
+     */
+    category: string;
+    /**
+     * Context window of the Inference Model in tokens.
+     */
+    contextSize: number;
+    /**
+     * Date of the Inference Model deprecation announcement.
+     */
+    deprecationAnnounced: string;
+    /**
+     * Display name of the Inference Model.
+     */
+    description: string;
+    /**
+     * ID of the Inference Model.
+     */
+    id: number;
+    /**
+     * Whether the Inference Model is deprecated.
+     */
+    isDeprecated: boolean;
+    /**
+     * Name of the Inference Model.
+     */
+    name: string;
+    /**
+     * Parameter size of the Inference Model.
+     */
+    parameterSize: string;
+    /**
+     * Quantization of the Inference Model.
+     */
+    quantization: string;
+    /**
+     * Tasks of the Inference Model.
+     */
+    tasks: string[];
+    /**
+     * Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+     */
+    unavailableAfter: string;
+}
+
+export interface GetInferenceTokenCostCap {
+    /**
+     * Amount without VAT as a decimal string.
+     */
+    net: string;
+}
+
+export interface GetInferenceTokenTypesInferenceTokenType {
+    /**
+     * Whether Inference Tokens of this type can currently be created.
+     */
+    available: boolean;
+    /**
+     * Date of the Inference Token Type deprecation announcement.
+     */
+    deprecationAnnounced: string;
+    /**
+     * Description of the Inference Token Type.
+     */
+    description: string;
+    /**
+     * ID of the Inference Token Type.
+     */
+    id: number;
+    /**
+     * Whether the Inference Token Type is deprecated.
+     */
+    isDeprecated: boolean;
+    /**
+     * How an Inference Token of this type is billed.
+     */
+    kind: string;
+    /**
+     * Name of the Inference Token Type.
+     */
+    name: string;
+    /**
+     * Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+     */
+    unavailableAfter: string;
+}
+
+export interface GetInferenceTokensInferenceToken {
+    /**
+     * Monthly cost cap of the Inference Token.
+     */
+    costCap: outputs.GetInferenceTokensInferenceTokenCostCap;
+    /**
+     * ID of the Inference Token.
+     */
+    id: number;
+    /**
+     * Name of the Inference Token Type.
+     */
+    inferenceTokenType: string;
+    /**
+     * Prefix of the Inference Token key.
+     */
+    keyPrefix: string;
+    /**
+     * User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+     */
+    labels: {[key: string]: string};
+    /**
+     * Name of the Inference Token.
+     */
+    name: string;
+}
+
+export interface GetInferenceTokensInferenceTokenCostCap {
+    /**
+     * Amount without VAT as a decimal string.
+     */
+    net: string;
+}
+
 export interface GetLoadBalancerAlgorithm {
     /**
      * (string) Type of the target. `server` or `labelSelector`
@@ -1276,6 +1399,13 @@ export interface GetZonesZonePrimaryNameserver {
      * Transaction signature (TSIG) key
      */
     tsigKey: string;
+}
+
+export interface InferenceTokenCostCap {
+    /**
+     * Amount without VAT as a decimal string.
+     */
+    net: string;
 }
 
 export interface LoadBalancerAlgorithm {

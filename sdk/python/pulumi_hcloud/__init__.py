@@ -21,6 +21,12 @@ from .get_floating_ip import *
 from .get_floating_ips import *
 from .get_image import *
 from .get_images import *
+from .get_inference_model import *
+from .get_inference_models import *
+from .get_inference_token import *
+from .get_inference_token_type import *
+from .get_inference_token_types import *
+from .get_inference_tokens import *
 from .get_load_balancer import *
 from .get_load_balancer_type import *
 from .get_load_balancer_types import *
@@ -55,6 +61,7 @@ from .get_zone_rrset import *
 from .get_zone_rrsets import *
 from .get_zones import *
 from .idna import *
+from .inference_token import *
 from .load_balancer import *
 from .load_balancer_network import *
 from .load_balancer_service import *
@@ -132,6 +139,14 @@ _utilities.register(
   "fqn": "pulumi_hcloud",
   "classes": {
    "hcloud:index/floatingIpAssignment:FloatingIpAssignment": "FloatingIpAssignment"
+  }
+ },
+ {
+  "pkg": "hcloud",
+  "mod": "index/inferenceToken",
+  "fqn": "pulumi_hcloud",
+  "classes": {
+   "hcloud:index/inferenceToken:InferenceToken": "InferenceToken"
   }
  },
  {

@@ -135,6 +135,18 @@
                 "protocol"
             ]
         },
+        "hcloud:index/InferenceTokenCostCap:InferenceTokenCostCap": {
+            "properties": {
+                "net": {
+                    "type": "string",
+                    "description": "Amount without VAT as a decimal string.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "net"
+            ]
+        },
         "hcloud:index/LoadBalancerAlgorithm:LoadBalancerAlgorithm": {
             "properties": {
                 "type": {
@@ -921,6 +933,207 @@
                 "rapidDeploy",
                 "type",
                 "unavailableAfter"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "hcloud:index/getInferenceModelsInferenceModel:getInferenceModelsInferenceModel": {
+            "properties": {
+                "category": {
+                    "type": "string",
+                    "description": "Category of the Inference Model.\n"
+                },
+                "contextSize": {
+                    "type": "integer",
+                    "description": "Context window of the Inference Model in tokens.\n"
+                },
+                "deprecationAnnounced": {
+                    "type": "string",
+                    "description": "Date of the Inference Model deprecation announcement.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Display name of the Inference Model.\n"
+                },
+                "id": {
+                    "type": "integer",
+                    "description": "ID of the Inference Model.\n"
+                },
+                "isDeprecated": {
+                    "type": "boolean",
+                    "description": "Whether the Inference Model is deprecated.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the Inference Model.\n"
+                },
+                "parameterSize": {
+                    "type": "string",
+                    "description": "Parameter size of the Inference Model.\n"
+                },
+                "quantization": {
+                    "type": "string",
+                    "description": "Quantization of the Inference Model.\n"
+                },
+                "tasks": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tasks of the Inference Model.\n"
+                },
+                "unavailableAfter": {
+                    "type": "string",
+                    "description": "Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "category",
+                "contextSize",
+                "deprecationAnnounced",
+                "description",
+                "id",
+                "isDeprecated",
+                "name",
+                "parameterSize",
+                "quantization",
+                "tasks",
+                "unavailableAfter"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "hcloud:index/getInferenceTokenCostCap:getInferenceTokenCostCap": {
+            "properties": {
+                "net": {
+                    "type": "string",
+                    "description": "Amount without VAT as a decimal string.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "net"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "hcloud:index/getInferenceTokenTypesInferenceTokenType:getInferenceTokenTypesInferenceTokenType": {
+            "properties": {
+                "available": {
+                    "type": "boolean",
+                    "description": "Whether Inference Tokens of this type can currently be created.\n"
+                },
+                "deprecationAnnounced": {
+                    "type": "string",
+                    "description": "Date of the Inference Token Type deprecation announcement.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the Inference Token Type.\n"
+                },
+                "id": {
+                    "type": "integer",
+                    "description": "ID of the Inference Token Type.\n"
+                },
+                "isDeprecated": {
+                    "type": "boolean",
+                    "description": "Whether the Inference Token Type is deprecated.\n"
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "How an Inference Token of this type is billed.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the Inference Token Type.\n"
+                },
+                "unavailableAfter": {
+                    "type": "string",
+                    "description": "Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "available",
+                "deprecationAnnounced",
+                "description",
+                "id",
+                "isDeprecated",
+                "kind",
+                "name",
+                "unavailableAfter"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "hcloud:index/getInferenceTokensInferenceToken:getInferenceTokensInferenceToken": {
+            "properties": {
+                "costCap": {
+                    "$ref": "#/types/hcloud:index/getInferenceTokensInferenceTokenCostCap:getInferenceTokensInferenceTokenCostCap",
+                    "description": "Monthly cost cap of the Inference Token.\n"
+                },
+                "id": {
+                    "type": "integer",
+                    "description": "ID of the Inference Token.\n"
+                },
+                "inferenceTokenType": {
+                    "type": "string",
+                    "description": "Name of the Inference Token Type.\n"
+                },
+                "keyPrefix": {
+                    "type": "string",
+                    "description": "Prefix of the Inference Token key.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the Inference Token.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "costCap",
+                "id",
+                "inferenceTokenType",
+                "keyPrefix",
+                "labels",
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "hcloud:index/getInferenceTokensInferenceTokenCostCap:getInferenceTokensInferenceTokenCostCap": {
+            "properties": {
+                "net": {
+                    "type": "string",
+                    "description": "Amount without VAT as a decimal string.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "net"
             ],
             "language": {
                 "nodejs": {
@@ -3503,6 +3716,105 @@
                     "serverId": {
                         "type": "integer",
                         "description": "Server to assign the Floating IP to.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "hcloud:index/inferenceToken:InferenceToken": {
+            "description": "Provides a Hetzner Inference Token resource.\n\nThis can be used to create, modify, and delete Inference Tokens.\n\nIf the Inference Token resource was imported, the key value will be null because it is only returned by the API during creation.\n\nThe Inference Token per-model usage details are not supported in this provider.\n\nSee the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst usageBased = hcloud.getInferenceTokenType({\n    name: \"usgb\",\n});\nconst example = new hcloud.InferenceToken(\"example\", {\n    name: \"example1\",\n    inferenceTokenType: name,\n    labels: {\n        key: \"value\",\n    },\n    costCap: {\n        amount: \"20.00\",\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nusage_based = hcloud.get_inference_token_type(name=\"usgb\")\nexample = hcloud.InferenceToken(\"example\",\n    name=\"example1\",\n    inference_token_type=name,\n    labels={\n        \"key\": \"value\",\n    },\n    cost_cap={\n        \"amount\": \"20.00\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var usageBased = HCloud.GetInferenceTokenType.Invoke(new()\n    {\n        Name = \"usgb\",\n    });\n\n    var example = new HCloud.InferenceToken(\"example\", new()\n    {\n        Name = \"example1\",\n        InferenceTokenType = name,\n        Labels = \n        {\n            { \"key\", \"value\" },\n        },\n        CostCap = new HCloud.Inputs.InferenceTokenCostCapArgs\n        {\n            Amount = \"20.00\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceTokenType(ctx, \u0026hcloud.GetInferenceTokenTypeArgs{\n\t\t\tName: pulumi.StringRef(\"usgb\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewInferenceToken(ctx, \"example\", \u0026hcloud.InferenceTokenArgs{\n\t\t\tName:               pulumi.String(\"example1\"),\n\t\t\tInferenceTokenType: pulumi.Any(name),\n\t\t\tLabels: pulumi.StringMap{\n\t\t\t\t\"key\": pulumi.String(\"value\"),\n\t\t\t},\n\t\t\tCostCap: \u0026hcloud.InferenceTokenCostCapArgs{\n\t\t\t\tAmount: \"20.00\",\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_token_type\" \"usageBased\" {\n  name = \"usgb\"\n}\n\nresource \"hcloud_inference_token\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name                 = \"example1\"\n  inference_token_type = name\n  labels = {\n    \"key\" = \"value\"\n  }\n  cost_cap = {\n    amount = \"20.00\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;\nimport com.pulumi.hcloud.InferenceToken;\nimport com.pulumi.hcloud.InferenceTokenArgs;\nimport com.pulumi.hcloud.inputs.InferenceTokenCostCapArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var usageBased = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()\n            .name(\"usgb\")\n            .build());\n\n        var example = new InferenceToken(\"example\", InferenceTokenArgs.builder()\n            .name(\"example1\")\n            .inferenceTokenType(name)\n            .labels(Map.of(\"key\", \"value\"))\n            .costCap(InferenceTokenCostCapArgs.builder()\n                .amount(\"20.00\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: hcloud:InferenceToken\n    properties:\n      name: example1\n      inferenceTokenType: ${name}\n      labels:\n        key: value\n      costCap:\n        amount: '20.00'\nvariables:\n  usageBased:\n    fn::invoke:\n      function: hcloud:getInferenceTokenType\n      arguments:\n        name: usgb\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import hcloud:index/inferenceToken:InferenceToken example \"$INFERENCE_TOKEN_ID\"\n$ pulumi import hcloud:index/inferenceToken:InferenceToken example \"$INFERENCE_TOKEN_NAME\"\n```\n\n",
+            "properties": {
+                "costCap": {
+                    "$ref": "#/types/hcloud:index/InferenceTokenCostCap:InferenceTokenCostCap",
+                    "description": "Monthly cost cap of the Inference Token.\n"
+                },
+                "inferenceTokenType": {
+                    "type": "string",
+                    "description": "Name of the Inference Token Type.\n"
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Key of the Inference Token.\n",
+                    "secret": true
+                },
+                "keyPrefix": {
+                    "type": "string",
+                    "description": "Prefix of the Inference Token key.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the Inference Token.\n"
+                }
+            },
+            "required": [
+                "costCap",
+                "inferenceTokenType",
+                "key",
+                "keyPrefix",
+                "labels",
+                "name"
+            ],
+            "inputProperties": {
+                "costCap": {
+                    "$ref": "#/types/hcloud:index/InferenceTokenCostCap:InferenceTokenCostCap",
+                    "description": "Monthly cost cap of the Inference Token.\n"
+                },
+                "inferenceTokenType": {
+                    "type": "string",
+                    "description": "Name of the Inference Token Type.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the Inference Token.\n"
+                }
+            },
+            "requiredInputs": [
+                "inferenceTokenType"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering InferenceToken resources.\n",
+                "properties": {
+                    "costCap": {
+                        "$ref": "#/types/hcloud:index/InferenceTokenCostCap:InferenceTokenCostCap",
+                        "description": "Monthly cost cap of the Inference Token.\n"
+                    },
+                    "inferenceTokenType": {
+                        "type": "string",
+                        "description": "Name of the Inference Token Type.\n"
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "Key of the Inference Token.\n",
+                        "secret": true
+                    },
+                    "keyPrefix": {
+                        "type": "string",
+                        "description": "Prefix of the Inference Token key.\n"
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the Inference Token.\n"
                     }
                 },
                 "type": "object"
@@ -7202,6 +7514,282 @@
                 "required": [
                     "id",
                     "images"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceModel:getInferenceModel": {
+            "description": "Provides details about a Hetzner Inference Model.\n\nSee the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst byId = hcloud.getInferenceModel({\n    id: 2,\n});\nconst byName = hcloud.getInferenceModel({\n    name: \"zai-org/GLM-5.3-Flash\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nby_id = hcloud.get_inference_model(id=2)\nby_name = hcloud.get_inference_model(name=\"zai-org/GLM-5.3-Flash\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var byId = HCloud.GetInferenceModel.Invoke(new()\n    {\n        Id = 2,\n    });\n\n    var byName = HCloud.GetInferenceModel.Invoke(new()\n    {\n        Name = \"zai-org/GLM-5.3-Flash\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceModel(ctx, \u0026hcloud.GetInferenceModelArgs{\n\t\t\tId: pulumi.IntRef(2),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetInferenceModel(ctx, \u0026hcloud.GetInferenceModelArgs{\n\t\t\tName: pulumi.StringRef(\"zai-org/GLM-5.3-Flash\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_model\" \"byId\" {\n  id = 2\n}\ndata \"hcloud_inference_model\" \"byName\" {\n  name = \"zai-org/GLM-5.3-Flash\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetInferenceModelArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()\n            .id(2)\n            .build());\n\n        final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()\n            .name(\"zai-org/GLM-5.3-Flash\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  byId:\n    fn::invoke:\n      function: hcloud:getInferenceModel\n      arguments:\n        id: 2\n  byName:\n    fn::invoke:\n      function: hcloud:getInferenceModel\n      arguments:\n        name: zai-org/GLM-5.3-Flash\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getInferenceModel.\n",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "ID of the Inference Model.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the Inference Model.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getInferenceModel.\n",
+                "properties": {
+                    "category": {
+                        "description": "Category of the Inference Model.\n",
+                        "type": "string"
+                    },
+                    "contextSize": {
+                        "description": "Context window of the Inference Model in tokens.\n",
+                        "type": "integer"
+                    },
+                    "deprecationAnnounced": {
+                        "description": "Date of the Inference Model deprecation announcement.\n",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Display name of the Inference Model.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "ID of the Inference Model.\n",
+                        "type": "integer"
+                    },
+                    "isDeprecated": {
+                        "description": "Whether the Inference Model is deprecated.\n",
+                        "type": "boolean"
+                    },
+                    "name": {
+                        "description": "Name of the Inference Model.\n",
+                        "type": "string"
+                    },
+                    "parameterSize": {
+                        "description": "Parameter size of the Inference Model.\n",
+                        "type": "string"
+                    },
+                    "quantization": {
+                        "description": "Quantization of the Inference Model.\n",
+                        "type": "string"
+                    },
+                    "tasks": {
+                        "description": "Tasks of the Inference Model.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "unavailableAfter": {
+                        "description": "Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "category",
+                    "contextSize",
+                    "deprecationAnnounced",
+                    "description",
+                    "isDeprecated",
+                    "parameterSize",
+                    "quantization",
+                    "tasks",
+                    "unavailableAfter"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceModels:getInferenceModels": {
+            "description": "Provides a list of Hetzner Inference Models.\n\nSee the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst all = hcloud.getInferenceModels({});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nall = hcloud.get_inference_models()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = HCloud.GetInferenceModels.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceModels(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_models\" \"all\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: hcloud:getInferenceModels\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getInferenceModels.\n",
+                "properties": {
+                    "inferenceModels": {
+                        "items": {
+                            "$ref": "#/types/hcloud:index/getInferenceModelsInferenceModel:getInferenceModelsInferenceModel"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "inferenceModels"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceToken:getInferenceToken": {
+            "description": "Provides details about a Hetzner Inference Token.\n\nThe Inference Token per-model usage details are not supported in this provider.\n\nSee the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst byId = hcloud.getInferenceToken({\n    id: 1234,\n});\nconst byName = hcloud.getInferenceToken({\n    name: \"example\",\n});\nconst byLabel = hcloud.getInferenceToken({\n    withSelector: \"key=value\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nby_id = hcloud.get_inference_token(id=1234)\nby_name = hcloud.get_inference_token(name=\"example\")\nby_label = hcloud.get_inference_token(with_selector=\"key=value\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var byId = HCloud.GetInferenceToken.Invoke(new()\n    {\n        Id = 1234,\n    });\n\n    var byName = HCloud.GetInferenceToken.Invoke(new()\n    {\n        Name = \"example\",\n    });\n\n    var byLabel = HCloud.GetInferenceToken.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceToken(ctx, \u0026hcloud.LookupInferenceTokenArgs{\n\t\t\tId: pulumi.IntRef(1234),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetInferenceToken(ctx, \u0026hcloud.LookupInferenceTokenArgs{\n\t\t\tName: pulumi.StringRef(\"example\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetInferenceToken(ctx, \u0026hcloud.LookupInferenceTokenArgs{\n\t\t\tWithSelector: pulumi.StringRef(\"key=value\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_token\" \"byId\" {\n  id = 1234\n}\ndata \"hcloud_inference_token\" \"byName\" {\n  name = \"example\"\n}\ndata \"hcloud_inference_token\" \"byLabel\" {\n  with_selector = \"key=value\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetInferenceTokenArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()\n            .id(1234)\n            .build());\n\n        final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()\n            .name(\"example\")\n            .build());\n\n        final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()\n            .withSelector(\"key=value\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  byId:\n    fn::invoke:\n      function: hcloud:getInferenceToken\n      arguments:\n        id: 1234\n  byName:\n    fn::invoke:\n      function: hcloud:getInferenceToken\n      arguments:\n        name: example\n  byLabel:\n    fn::invoke:\n      function: hcloud:getInferenceToken\n      arguments:\n        withSelector: key=value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getInferenceToken.\n",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "ID of the Inference Token.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the Inference Token.\n"
+                    },
+                    "withSelector": {
+                        "type": "string",
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/hetzner#label-selector).\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getInferenceToken.\n",
+                "properties": {
+                    "costCap": {
+                        "$ref": "#/types/hcloud:index/getInferenceTokenCostCap:getInferenceTokenCostCap",
+                        "description": "Monthly cost cap of the Inference Token.\n"
+                    },
+                    "id": {
+                        "description": "ID of the Inference Token.\n",
+                        "type": "integer"
+                    },
+                    "inferenceTokenType": {
+                        "description": "Name of the Inference Token Type.\n",
+                        "type": "string"
+                    },
+                    "keyPrefix": {
+                        "description": "Prefix of the Inference Token key.\n",
+                        "type": "string"
+                    },
+                    "labels": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n",
+                        "type": "object"
+                    },
+                    "name": {
+                        "description": "Name of the Inference Token.\n",
+                        "type": "string"
+                    },
+                    "withSelector": {
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/hetzner#label-selector).\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "costCap",
+                    "inferenceTokenType",
+                    "keyPrefix",
+                    "labels"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceTokenType:getInferenceTokenType": {
+            "description": "Provides details about a Hetzner Inference Token Type.\n\nSee the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst byId = hcloud.getInferenceTokenType({\n    id: 1,\n});\nconst byName = hcloud.getInferenceTokenType({\n    name: \"usgb\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nby_id = hcloud.get_inference_token_type(id=1)\nby_name = hcloud.get_inference_token_type(name=\"usgb\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var byId = HCloud.GetInferenceTokenType.Invoke(new()\n    {\n        Id = 1,\n    });\n\n    var byName = HCloud.GetInferenceTokenType.Invoke(new()\n    {\n        Name = \"usgb\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceTokenType(ctx, \u0026hcloud.GetInferenceTokenTypeArgs{\n\t\t\tId: pulumi.IntRef(1),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetInferenceTokenType(ctx, \u0026hcloud.GetInferenceTokenTypeArgs{\n\t\t\tName: pulumi.StringRef(\"usgb\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_token_type\" \"byId\" {\n  id = 1\n}\ndata \"hcloud_inference_token_type\" \"byName\" {\n  name = \"usgb\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()\n            .id(1)\n            .build());\n\n        final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()\n            .name(\"usgb\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  byId:\n    fn::invoke:\n      function: hcloud:getInferenceTokenType\n      arguments:\n        id: 1\n  byName:\n    fn::invoke:\n      function: hcloud:getInferenceTokenType\n      arguments:\n        name: usgb\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getInferenceTokenType.\n",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "ID of the Inference Token Type.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the Inference Token Type.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getInferenceTokenType.\n",
+                "properties": {
+                    "available": {
+                        "description": "Whether Inference Tokens of this type can currently be created.\n",
+                        "type": "boolean"
+                    },
+                    "deprecationAnnounced": {
+                        "description": "Date of the Inference Token Type deprecation announcement.\n",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Description of the Inference Token Type.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "ID of the Inference Token Type.\n",
+                        "type": "integer"
+                    },
+                    "isDeprecated": {
+                        "description": "Whether the Inference Token Type is deprecated.\n",
+                        "type": "boolean"
+                    },
+                    "kind": {
+                        "description": "How an Inference Token of this type is billed.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Name of the Inference Token Type.\n",
+                        "type": "string"
+                    },
+                    "unavailableAfter": {
+                        "description": "Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "available",
+                    "deprecationAnnounced",
+                    "description",
+                    "isDeprecated",
+                    "kind",
+                    "unavailableAfter"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes": {
+            "description": "Provides a list of Hetzner Inference Token Types.\n\nSee the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst all = hcloud.getInferenceTokenTypes({});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nall = hcloud.get_inference_token_types()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = HCloud.GetInferenceTokenTypes.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetInferenceTokenTypes(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_token_types\" \"all\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: hcloud:getInferenceTokenTypes\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getInferenceTokenTypes.\n",
+                "properties": {
+                    "inferenceTokenTypes": {
+                        "items": {
+                            "$ref": "#/types/hcloud:index/getInferenceTokenTypesInferenceTokenType:getInferenceTokenTypesInferenceTokenType"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "inferenceTokenTypes"
+                ],
+                "type": "object"
+            }
+        },
+        "hcloud:index/getInferenceTokens:getInferenceTokens": {
+            "description": "Provides a list of Hetzner Inference Tokens.\n\nThe Inference Token per-model usage details are not supported in this provider.\n\nSee the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.\n\n**Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.\nSee https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst all = hcloud.getInferenceTokens({});\nconst byLabel = hcloud.getInferenceTokens({\n    withSelector: \"key=value\",\n});\nconst usageBasedTokens = all.then(all =\u003e .filter(o =\u003e o.inferenceTokenType == \"usgb\").map(o =\u003e (o)));\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nall = hcloud.get_inference_tokens()\nby_label = hcloud.get_inference_tokens(with_selector=\"key=value\")\nusage_based_tokens = [o for o in all.inference_tokens if o.inference_token_type == \"usgb\"]\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = HCloud.GetInferenceTokens.Invoke();\n\n    var byLabel = HCloud.GetInferenceTokens.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n    var usageBasedTokens = .Where(o =\u003e {\n        return o.InferenceTokenType == \"usgb\";\n    }).Select(o =\u003e {\n        return o;\n    }).ToList();\n\n});\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_inference_tokens\" \"all\" {\n}\ndata \"hcloud_inference_tokens\" \"byLabel\" {\n  with_selector = \"key=value\"\n}\n\nlocals {\n  usageBasedTokens = [for o in data.hcloud_inference_tokens.all.inference_tokens : o if o.inferenceTokenType == \"usgb\"]\n}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getInferenceTokens.\n",
+                "properties": {
+                    "withSelector": {
+                        "type": "string",
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getInferenceTokens.\n",
+                "properties": {
+                    "inferenceTokens": {
+                        "items": {
+                            "$ref": "#/types/hcloud:index/getInferenceTokensInferenceToken:getInferenceTokensInferenceToken"
+                        },
+                        "type": "array"
+                    },
+                    "withSelector": {
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "inferenceTokens"
                 ],
                 "type": "object"
             }

@@ -19,6 +19,8 @@ __all__ = [
     'FirewallApplyToArgsDict',
     'FirewallRuleArgs',
     'FirewallRuleArgsDict',
+    'InferenceTokenCostCapArgs',
+    'InferenceTokenCostCapArgsDict',
     'LoadBalancerAlgorithmArgs',
     'LoadBalancerAlgorithmArgsDict',
     'LoadBalancerServiceHealthCheckArgs',
@@ -242,6 +244,34 @@ class FirewallRuleArgs:
     @source_ips.setter
     def source_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_ips", value)
+
+
+class InferenceTokenCostCapArgsDict(TypedDict):
+    net: pulumi.Input[_builtins.str]
+    """
+    Amount without VAT as a decimal string.
+    """
+
+@pulumi.input_type
+class InferenceTokenCostCapArgs:
+    def __init__(__self__, *,
+                 net: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] net: Amount without VAT as a decimal string.
+        """
+        pulumi.set(__self__, "net", net)
+
+    @_builtins.property
+    @pulumi.getter
+    def net(self) -> pulumi.Input[_builtins.str]:
+        """
+        Amount without VAT as a decimal string.
+        """
+        return pulumi.get(self, "net")
+
+    @net.setter
+    def net(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "net", value)
 
 
 class LoadBalancerAlgorithmArgsDict(TypedDict):

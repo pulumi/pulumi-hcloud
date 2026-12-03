@@ -27,6 +27,14 @@ import com.pulumi.hcloud.inputs.GetImageArgs;
 import com.pulumi.hcloud.inputs.GetImagePlainArgs;
 import com.pulumi.hcloud.inputs.GetImagesArgs;
 import com.pulumi.hcloud.inputs.GetImagesPlainArgs;
+import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+import com.pulumi.hcloud.inputs.GetInferenceModelPlainArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokenPlainArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokenTypePlainArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokensArgs;
+import com.pulumi.hcloud.inputs.GetInferenceTokensPlainArgs;
 import com.pulumi.hcloud.inputs.GetLoadBalancerArgs;
 import com.pulumi.hcloud.inputs.GetLoadBalancerPlainArgs;
 import com.pulumi.hcloud.inputs.GetLoadBalancerTypeArgs;
@@ -99,6 +107,12 @@ import com.pulumi.hcloud.outputs.GetFloatingIpResult;
 import com.pulumi.hcloud.outputs.GetFloatingIpsResult;
 import com.pulumi.hcloud.outputs.GetImageResult;
 import com.pulumi.hcloud.outputs.GetImagesResult;
+import com.pulumi.hcloud.outputs.GetInferenceModelResult;
+import com.pulumi.hcloud.outputs.GetInferenceModelsResult;
+import com.pulumi.hcloud.outputs.GetInferenceTokenResult;
+import com.pulumi.hcloud.outputs.GetInferenceTokenTypeResult;
+import com.pulumi.hcloud.outputs.GetInferenceTokenTypesResult;
+import com.pulumi.hcloud.outputs.GetInferenceTokensResult;
 import com.pulumi.hcloud.outputs.GetLoadBalancerResult;
 import com.pulumi.hcloud.outputs.GetLoadBalancerTypeResult;
 import com.pulumi.hcloud.outputs.GetLoadBalancerTypesResult;
@@ -3469,6 +3483,1777 @@ public final class HcloudFunctions {
      */
     public static CompletableFuture<GetImagesResult> getImagesPlain(GetImagesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("hcloud:index/getImages:getImages", TypeShape.of(GetImagesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelResult> getInferenceModel() {
+        return getInferenceModel(GetInferenceModelArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelResult> getInferenceModelPlain() {
+        return getInferenceModelPlain(GetInferenceModelPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelResult> getInferenceModel(GetInferenceModelArgs args) {
+        return getInferenceModel(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelResult> getInferenceModelPlain(GetInferenceModelPlainArgs args) {
+        return getInferenceModelPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelResult> getInferenceModel(GetInferenceModelArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceModel:getInferenceModel", TypeShape.of(GetInferenceModelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelResult> getInferenceModel(GetInferenceModelArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceModel:getInferenceModel", TypeShape.of(GetInferenceModelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Model.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceModelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .id(2)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceModel(GetInferenceModelArgs.builder()
+     *             .name("zai-org/GLM-5.3-Flash")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelResult> getInferenceModelPlain(GetInferenceModelPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceModel:getInferenceModel", TypeShape.of(GetInferenceModelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelsResult> getInferenceModels() {
+        return getInferenceModels(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelsResult> getInferenceModelsPlain() {
+        return getInferenceModelsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelsResult> getInferenceModels(InvokeArgs args) {
+        return getInferenceModels(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelsResult> getInferenceModelsPlain(InvokeArgs args) {
+        return getInferenceModelsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelsResult> getInferenceModels(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceModels:getInferenceModels", TypeShape.of(GetInferenceModelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceModelsResult> getInferenceModels(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceModels:getInferenceModels", TypeShape.of(GetInferenceModelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Models.
+     * 
+     * See the [Inference Models API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-models) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceModels(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceModelsResult> getInferenceModelsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceModels:getInferenceModels", TypeShape.of(GetInferenceModelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenResult> getInferenceToken() {
+        return getInferenceToken(GetInferenceTokenArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenResult> getInferenceTokenPlain() {
+        return getInferenceTokenPlain(GetInferenceTokenPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenResult> getInferenceToken(GetInferenceTokenArgs args) {
+        return getInferenceToken(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenResult> getInferenceTokenPlain(GetInferenceTokenPlainArgs args) {
+        return getInferenceTokenPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenResult> getInferenceToken(GetInferenceTokenArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceToken:getInferenceToken", TypeShape.of(GetInferenceTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenResult> getInferenceToken(GetInferenceTokenArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceToken:getInferenceToken", TypeShape.of(GetInferenceTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .id(1234)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .name("example")
+     *             .build());
+     * 
+     *         final var byLabel = HcloudFunctions.getInferenceToken(GetInferenceTokenArgs.builder()
+     *             .withSelector("key=value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenResult> getInferenceTokenPlain(GetInferenceTokenPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceToken:getInferenceToken", TypeShape.of(GetInferenceTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypeResult> getInferenceTokenType() {
+        return getInferenceTokenType(GetInferenceTokenTypeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypeResult> getInferenceTokenTypePlain() {
+        return getInferenceTokenTypePlain(GetInferenceTokenTypePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypeResult> getInferenceTokenType(GetInferenceTokenTypeArgs args) {
+        return getInferenceTokenType(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypeResult> getInferenceTokenTypePlain(GetInferenceTokenTypePlainArgs args) {
+        return getInferenceTokenTypePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypeResult> getInferenceTokenType(GetInferenceTokenTypeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokenType:getInferenceTokenType", TypeShape.of(GetInferenceTokenTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypeResult> getInferenceTokenType(GetInferenceTokenTypeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokenType:getInferenceTokenType", TypeShape.of(GetInferenceTokenTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Hetzner Inference Token Type.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import com.pulumi.hcloud.inputs.GetInferenceTokenTypeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .id(1)
+     *             .build());
+     * 
+     *         final var byName = HcloudFunctions.getInferenceTokenType(GetInferenceTokenTypeArgs.builder()
+     *             .name("usgb")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypeResult> getInferenceTokenTypePlain(GetInferenceTokenTypePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceTokenType:getInferenceTokenType", TypeShape.of(GetInferenceTokenTypeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypesResult> getInferenceTokenTypes() {
+        return getInferenceTokenTypes(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypesResult> getInferenceTokenTypesPlain() {
+        return getInferenceTokenTypesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypesResult> getInferenceTokenTypes(InvokeArgs args) {
+        return getInferenceTokenTypes(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypesResult> getInferenceTokenTypesPlain(InvokeArgs args) {
+        return getInferenceTokenTypesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypesResult> getInferenceTokenTypes(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes", TypeShape.of(GetInferenceTokenTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetInferenceTokenTypesResult> getInferenceTokenTypes(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes", TypeShape.of(GetInferenceTokenTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Token Types.
+     * 
+     * See the [Inference Token Types API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-token-types) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.hcloud.HcloudFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = HcloudFunctions.getInferenceTokenTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokenTypesResult> getInferenceTokenTypesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes", TypeShape.of(GetInferenceTokenTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetInferenceTokensResult> getInferenceTokens() {
+        return getInferenceTokens(GetInferenceTokensArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokensResult> getInferenceTokensPlain() {
+        return getInferenceTokensPlain(GetInferenceTokensPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetInferenceTokensResult> getInferenceTokens(GetInferenceTokensArgs args) {
+        return getInferenceTokens(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokensResult> getInferenceTokensPlain(GetInferenceTokensPlainArgs args) {
+        return getInferenceTokensPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetInferenceTokensResult> getInferenceTokens(GetInferenceTokensArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokens:getInferenceTokens", TypeShape.of(GetInferenceTokensResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetInferenceTokensResult> getInferenceTokens(GetInferenceTokensArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("hcloud:index/getInferenceTokens:getInferenceTokens", TypeShape.of(GetInferenceTokensResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of Hetzner Inference Tokens.
+     * 
+     * The Inference Token per-model usage details are not supported in this provider.
+     * 
+     * See the [Inference Tokens API documentation](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) for more details.
+     * 
+     * **Experimental:** Support for the Inference API is experimental, breaking changes may occur within minor releases.
+     * See https://github.com/hetznercloud/terraform-provider-hcloud/issues/1574 for more details.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetInferenceTokensResult> getInferenceTokensPlain(GetInferenceTokensPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("hcloud:index/getInferenceTokens:getInferenceTokens", TypeShape.of(GetInferenceTokensResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides details about a specific Hetzner Cloud Load Balancer.
