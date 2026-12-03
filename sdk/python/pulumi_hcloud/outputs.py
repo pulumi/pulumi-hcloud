@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'FirewallApplyTo',
     'FirewallRule',
+    'InferenceTokenCostCap',
     'LoadBalancerAlgorithm',
     'LoadBalancerServiceHealthCheck',
     'LoadBalancerServiceHealthCheckHttp',
@@ -40,6 +41,11 @@ __all__ = [
     'GetFirewallsFirewallRuleResult',
     'GetFloatingIpsFloatingIpResult',
     'GetImagesImageResult',
+    'GetInferenceModelsInferenceModelResult',
+    'GetInferenceTokenCostCapResult',
+    'GetInferenceTokenTypesInferenceTokenTypeResult',
+    'GetInferenceTokensInferenceTokenResult',
+    'GetInferenceTokensInferenceTokenCostCapResult',
     'GetLoadBalancerAlgorithmResult',
     'GetLoadBalancerServiceResult',
     'GetLoadBalancerServiceHealthCheckResult',
@@ -241,6 +247,24 @@ class FirewallRule(dict):
         is `in`)
         """
         return pulumi.get(self, "source_ips")
+
+
+@pulumi.output_type
+class InferenceTokenCostCap(dict):
+    def __init__(__self__, *,
+                 net: _builtins.str):
+        """
+        :param _builtins.str net: Amount without VAT as a decimal string.
+        """
+        pulumi.set(__self__, "net", net)
+
+    @_builtins.property
+    @pulumi.getter
+    def net(self) -> _builtins.str:
+        """
+        Amount without VAT as a decimal string.
+        """
+        return pulumi.get(self, "net")
 
 
 @pulumi.output_type
@@ -1728,6 +1752,338 @@ class GetImagesImageResult(dict):
         Date of the Image removal. After this date, the Image cannot be used anymore.
         """
         return pulumi.get(self, "unavailable_after")
+
+
+@pulumi.output_type
+class GetInferenceModelsInferenceModelResult(dict):
+    def __init__(__self__, *,
+                 category: _builtins.str,
+                 context_size: _builtins.int,
+                 deprecation_announced: _builtins.str,
+                 description: _builtins.str,
+                 id: _builtins.int,
+                 is_deprecated: _builtins.bool,
+                 name: _builtins.str,
+                 parameter_size: _builtins.str,
+                 quantization: _builtins.str,
+                 tasks: Sequence[_builtins.str],
+                 unavailable_after: _builtins.str):
+        """
+        :param _builtins.str category: Category of the Inference Model.
+        :param _builtins.int context_size: Context window of the Inference Model in tokens.
+        :param _builtins.str deprecation_announced: Date of the Inference Model deprecation announcement.
+        :param _builtins.str description: Display name of the Inference Model.
+        :param _builtins.int id: ID of the Inference Model.
+        :param _builtins.bool is_deprecated: Whether the Inference Model is deprecated.
+        :param _builtins.str name: Name of the Inference Model.
+        :param _builtins.str parameter_size: Parameter size of the Inference Model.
+        :param _builtins.str quantization: Quantization of the Inference Model.
+        :param Sequence[_builtins.str] tasks: Tasks of the Inference Model.
+        :param _builtins.str unavailable_after: Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+        """
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "context_size", context_size)
+        pulumi.set(__self__, "deprecation_announced", deprecation_announced)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_deprecated", is_deprecated)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "parameter_size", parameter_size)
+        pulumi.set(__self__, "quantization", quantization)
+        pulumi.set(__self__, "tasks", tasks)
+        pulumi.set(__self__, "unavailable_after", unavailable_after)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        Category of the Inference Model.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="contextSize")
+    def context_size(self) -> _builtins.int:
+        """
+        Context window of the Inference Model in tokens.
+        """
+        return pulumi.get(self, "context_size")
+
+    @_builtins.property
+    @pulumi.getter(name="deprecationAnnounced")
+    def deprecation_announced(self) -> _builtins.str:
+        """
+        Date of the Inference Model deprecation announcement.
+        """
+        return pulumi.get(self, "deprecation_announced")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Display name of the Inference Model.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.int:
+        """
+        ID of the Inference Model.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isDeprecated")
+    def is_deprecated(self) -> _builtins.bool:
+        """
+        Whether the Inference Model is deprecated.
+        """
+        return pulumi.get(self, "is_deprecated")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the Inference Model.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterSize")
+    def parameter_size(self) -> _builtins.str:
+        """
+        Parameter size of the Inference Model.
+        """
+        return pulumi.get(self, "parameter_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def quantization(self) -> _builtins.str:
+        """
+        Quantization of the Inference Model.
+        """
+        return pulumi.get(self, "quantization")
+
+    @_builtins.property
+    @pulumi.getter
+    def tasks(self) -> Sequence[_builtins.str]:
+        """
+        Tasks of the Inference Model.
+        """
+        return pulumi.get(self, "tasks")
+
+    @_builtins.property
+    @pulumi.getter(name="unavailableAfter")
+    def unavailable_after(self) -> _builtins.str:
+        """
+        Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+        """
+        return pulumi.get(self, "unavailable_after")
+
+
+@pulumi.output_type
+class GetInferenceTokenCostCapResult(dict):
+    def __init__(__self__, *,
+                 net: _builtins.str):
+        """
+        :param _builtins.str net: Amount without VAT as a decimal string.
+        """
+        pulumi.set(__self__, "net", net)
+
+    @_builtins.property
+    @pulumi.getter
+    def net(self) -> _builtins.str:
+        """
+        Amount without VAT as a decimal string.
+        """
+        return pulumi.get(self, "net")
+
+
+@pulumi.output_type
+class GetInferenceTokenTypesInferenceTokenTypeResult(dict):
+    def __init__(__self__, *,
+                 available: _builtins.bool,
+                 deprecation_announced: _builtins.str,
+                 description: _builtins.str,
+                 id: _builtins.int,
+                 is_deprecated: _builtins.bool,
+                 kind: _builtins.str,
+                 name: _builtins.str,
+                 unavailable_after: _builtins.str):
+        """
+        :param _builtins.bool available: Whether Inference Tokens of this type can currently be created.
+        :param _builtins.str deprecation_announced: Date of the Inference Token Type deprecation announcement.
+        :param _builtins.str description: Description of the Inference Token Type.
+        :param _builtins.int id: ID of the Inference Token Type.
+        :param _builtins.bool is_deprecated: Whether the Inference Token Type is deprecated.
+        :param _builtins.str kind: How an Inference Token of this type is billed.
+        :param _builtins.str name: Name of the Inference Token Type.
+        :param _builtins.str unavailable_after: Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+        """
+        pulumi.set(__self__, "available", available)
+        pulumi.set(__self__, "deprecation_announced", deprecation_announced)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_deprecated", is_deprecated)
+        pulumi.set(__self__, "kind", kind)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "unavailable_after", unavailable_after)
+
+    @_builtins.property
+    @pulumi.getter
+    def available(self) -> _builtins.bool:
+        """
+        Whether Inference Tokens of this type can currently be created.
+        """
+        return pulumi.get(self, "available")
+
+    @_builtins.property
+    @pulumi.getter(name="deprecationAnnounced")
+    def deprecation_announced(self) -> _builtins.str:
+        """
+        Date of the Inference Token Type deprecation announcement.
+        """
+        return pulumi.get(self, "deprecation_announced")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Description of the Inference Token Type.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.int:
+        """
+        ID of the Inference Token Type.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isDeprecated")
+    def is_deprecated(self) -> _builtins.bool:
+        """
+        Whether the Inference Token Type is deprecated.
+        """
+        return pulumi.get(self, "is_deprecated")
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> _builtins.str:
+        """
+        How an Inference Token of this type is billed.
+        """
+        return pulumi.get(self, "kind")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the Inference Token Type.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="unavailableAfter")
+    def unavailable_after(self) -> _builtins.str:
+        """
+        Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+        """
+        return pulumi.get(self, "unavailable_after")
+
+
+@pulumi.output_type
+class GetInferenceTokensInferenceTokenResult(dict):
+    def __init__(__self__, *,
+                 cost_cap: 'outputs.GetInferenceTokensInferenceTokenCostCapResult',
+                 id: _builtins.int,
+                 inference_token_type: _builtins.str,
+                 key_prefix: _builtins.str,
+                 labels: Mapping[str, _builtins.str],
+                 name: _builtins.str):
+        """
+        :param 'GetInferenceTokensInferenceTokenCostCapArgs' cost_cap: Monthly cost cap of the Inference Token.
+        :param _builtins.int id: ID of the Inference Token.
+        :param _builtins.str inference_token_type: Name of the Inference Token Type.
+        :param _builtins.str key_prefix: Prefix of the Inference Token key.
+        :param Mapping[str, _builtins.str] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+        :param _builtins.str name: Name of the Inference Token.
+        """
+        pulumi.set(__self__, "cost_cap", cost_cap)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "inference_token_type", inference_token_type)
+        pulumi.set(__self__, "key_prefix", key_prefix)
+        pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="costCap")
+    def cost_cap(self) -> 'outputs.GetInferenceTokensInferenceTokenCostCapResult':
+        """
+        Monthly cost cap of the Inference Token.
+        """
+        return pulumi.get(self, "cost_cap")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.int:
+        """
+        ID of the Inference Token.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="inferenceTokenType")
+    def inference_token_type(self) -> _builtins.str:
+        """
+        Name of the Inference Token Type.
+        """
+        return pulumi.get(self, "inference_token_type")
+
+    @_builtins.property
+    @pulumi.getter(name="keyPrefix")
+    def key_prefix(self) -> _builtins.str:
+        """
+        Prefix of the Inference Token key.
+        """
+        return pulumi.get(self, "key_prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Mapping[str, _builtins.str]:
+        """
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the Inference Token.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetInferenceTokensInferenceTokenCostCapResult(dict):
+    def __init__(__self__, *,
+                 net: _builtins.str):
+        """
+        :param _builtins.str net: Amount without VAT as a decimal string.
+        """
+        pulumi.set(__self__, "net", net)
+
+    @_builtins.property
+    @pulumi.getter
+    def net(self) -> _builtins.str:
+        """
+        Amount without VAT as a decimal string.
+        """
+        return pulumi.get(self, "net")
 
 
 @pulumi.output_type

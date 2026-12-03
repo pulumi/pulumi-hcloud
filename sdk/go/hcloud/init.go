@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &FloatingIp{}
 	case "hcloud:index/floatingIpAssignment:FloatingIpAssignment":
 		r = &FloatingIpAssignment{}
+	case "hcloud:index/inferenceToken:InferenceToken":
+		r = &InferenceToken{}
 	case "hcloud:index/loadBalancer:LoadBalancer":
 		r = &LoadBalancer{}
 	case "hcloud:index/loadBalancerNetwork:LoadBalancerNetwork":
@@ -133,6 +135,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"hcloud",
 		"index/floatingIpAssignment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"hcloud",
+		"index/inferenceToken",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

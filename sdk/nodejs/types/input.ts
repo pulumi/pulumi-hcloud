@@ -164,6 +164,13 @@ export interface GetServerNetworkArgs {
     networkId?: pulumi.Input<number | undefined>;
 }
 
+export interface InferenceTokenCostCap {
+    /**
+     * Amount without VAT as a decimal string.
+     */
+    net: pulumi.Input<string>;
+}
+
 export interface LoadBalancerAlgorithm {
     /**
      * Type of the Load Balancer Algorithm. `roundRobin` or `leastConnections`

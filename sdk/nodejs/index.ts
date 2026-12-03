@@ -80,6 +80,36 @@ export const getImages: typeof import("./getImages").getImages = null as any;
 export const getImagesOutput: typeof import("./getImages").getImagesOutput = null as any;
 utilities.lazyLoad(exports, ["getImages","getImagesOutput"], () => require("./getImages"));
 
+export { GetInferenceModelArgs, GetInferenceModelResult, GetInferenceModelOutputArgs } from "./getInferenceModel";
+export const getInferenceModel: typeof import("./getInferenceModel").getInferenceModel = null as any;
+export const getInferenceModelOutput: typeof import("./getInferenceModel").getInferenceModelOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceModel","getInferenceModelOutput"], () => require("./getInferenceModel"));
+
+export { GetInferenceModelsResult } from "./getInferenceModels";
+export const getInferenceModels: typeof import("./getInferenceModels").getInferenceModels = null as any;
+export const getInferenceModelsOutput: typeof import("./getInferenceModels").getInferenceModelsOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceModels","getInferenceModelsOutput"], () => require("./getInferenceModels"));
+
+export { GetInferenceTokenArgs, GetInferenceTokenResult, GetInferenceTokenOutputArgs } from "./getInferenceToken";
+export const getInferenceToken: typeof import("./getInferenceToken").getInferenceToken = null as any;
+export const getInferenceTokenOutput: typeof import("./getInferenceToken").getInferenceTokenOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceToken","getInferenceTokenOutput"], () => require("./getInferenceToken"));
+
+export { GetInferenceTokenTypeArgs, GetInferenceTokenTypeResult, GetInferenceTokenTypeOutputArgs } from "./getInferenceTokenType";
+export const getInferenceTokenType: typeof import("./getInferenceTokenType").getInferenceTokenType = null as any;
+export const getInferenceTokenTypeOutput: typeof import("./getInferenceTokenType").getInferenceTokenTypeOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceTokenType","getInferenceTokenTypeOutput"], () => require("./getInferenceTokenType"));
+
+export { GetInferenceTokenTypesResult } from "./getInferenceTokenTypes";
+export const getInferenceTokenTypes: typeof import("./getInferenceTokenTypes").getInferenceTokenTypes = null as any;
+export const getInferenceTokenTypesOutput: typeof import("./getInferenceTokenTypes").getInferenceTokenTypesOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceTokenTypes","getInferenceTokenTypesOutput"], () => require("./getInferenceTokenTypes"));
+
+export { GetInferenceTokensArgs, GetInferenceTokensResult, GetInferenceTokensOutputArgs } from "./getInferenceTokens";
+export const getInferenceTokens: typeof import("./getInferenceTokens").getInferenceTokens = null as any;
+export const getInferenceTokensOutput: typeof import("./getInferenceTokens").getInferenceTokensOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceTokens","getInferenceTokensOutput"], () => require("./getInferenceTokens"));
+
 export { GetLoadBalancerArgs, GetLoadBalancerResult, GetLoadBalancerOutputArgs } from "./getLoadBalancer";
 export const getLoadBalancer: typeof import("./getLoadBalancer").getLoadBalancer = null as any;
 export const getLoadBalancerOutput: typeof import("./getLoadBalancer").getLoadBalancerOutput = null as any;
@@ -249,6 +279,11 @@ export const idna: typeof import("./idna").idna = null as any;
 export const idnaOutput: typeof import("./idna").idnaOutput = null as any;
 utilities.lazyLoad(exports, ["idna","idnaOutput"], () => require("./idna"));
 
+export { InferenceTokenArgs, InferenceTokenState } from "./inferenceToken";
+export type InferenceToken = import("./inferenceToken").InferenceToken;
+export const InferenceToken: typeof import("./inferenceToken").InferenceToken = null as any;
+utilities.lazyLoad(exports, ["InferenceToken"], () => require("./inferenceToken"));
+
 export { LoadBalancerArgs, LoadBalancerState } from "./loadBalancer";
 export type LoadBalancer = import("./loadBalancer").LoadBalancer;
 export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
@@ -400,6 +435,8 @@ const _module = {
                 return new FloatingIp(name, <any>undefined, { urn })
             case "hcloud:index/floatingIpAssignment:FloatingIpAssignment":
                 return new FloatingIpAssignment(name, <any>undefined, { urn })
+            case "hcloud:index/inferenceToken:InferenceToken":
+                return new InferenceToken(name, <any>undefined, { urn })
             case "hcloud:index/loadBalancer:LoadBalancer":
                 return new LoadBalancer(name, <any>undefined, { urn })
             case "hcloud:index/loadBalancerNetwork:LoadBalancerNetwork":
@@ -458,6 +495,7 @@ pulumi.runtime.registerResourceModule("hcloud", "index/firewall", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/firewallAttachment", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/floatingIp", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/floatingIpAssignment", _module)
+pulumi.runtime.registerResourceModule("hcloud", "index/inferenceToken", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/loadBalancer", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/loadBalancerNetwork", _module)
 pulumi.runtime.registerResourceModule("hcloud", "index/loadBalancerService", _module)

@@ -276,6 +276,143 @@ func (o FirewallRuleArrayOutput) Index(i pulumi.IntInput) FirewallRuleOutput {
 	}).(FirewallRuleOutput)
 }
 
+type InferenceTokenCostCap struct {
+	// Amount without VAT as a decimal string.
+	Net string `pulumi:"net"`
+}
+
+// InferenceTokenCostCapInput is an input type that accepts InferenceTokenCostCapArgs and InferenceTokenCostCapOutput values.
+// You can construct a concrete instance of `InferenceTokenCostCapInput` via:
+//
+//	InferenceTokenCostCapArgs{...}
+type InferenceTokenCostCapInput interface {
+	pulumi.Input
+
+	ToInferenceTokenCostCapOutput() InferenceTokenCostCapOutput
+	ToInferenceTokenCostCapOutputWithContext(context.Context) InferenceTokenCostCapOutput
+}
+
+type InferenceTokenCostCapArgs struct {
+	// Amount without VAT as a decimal string.
+	Net pulumi.StringInput `pulumi:"net"`
+}
+
+func (InferenceTokenCostCapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InferenceTokenCostCap)(nil)).Elem()
+}
+
+func (i InferenceTokenCostCapArgs) ToInferenceTokenCostCapOutput() InferenceTokenCostCapOutput {
+	return i.ToInferenceTokenCostCapOutputWithContext(context.Background())
+}
+
+func (i InferenceTokenCostCapArgs) ToInferenceTokenCostCapOutputWithContext(ctx context.Context) InferenceTokenCostCapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InferenceTokenCostCapOutput)
+}
+
+func (i InferenceTokenCostCapArgs) ToInferenceTokenCostCapPtrOutput() InferenceTokenCostCapPtrOutput {
+	return i.ToInferenceTokenCostCapPtrOutputWithContext(context.Background())
+}
+
+func (i InferenceTokenCostCapArgs) ToInferenceTokenCostCapPtrOutputWithContext(ctx context.Context) InferenceTokenCostCapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InferenceTokenCostCapOutput).ToInferenceTokenCostCapPtrOutputWithContext(ctx)
+}
+
+// InferenceTokenCostCapPtrInput is an input type that accepts InferenceTokenCostCapArgs, InferenceTokenCostCapPtr and InferenceTokenCostCapPtrOutput values.
+// You can construct a concrete instance of `InferenceTokenCostCapPtrInput` via:
+//
+//	        InferenceTokenCostCapArgs{...}
+//
+//	or:
+//
+//	        nil
+type InferenceTokenCostCapPtrInput interface {
+	pulumi.Input
+
+	ToInferenceTokenCostCapPtrOutput() InferenceTokenCostCapPtrOutput
+	ToInferenceTokenCostCapPtrOutputWithContext(context.Context) InferenceTokenCostCapPtrOutput
+}
+
+type inferenceTokenCostCapPtrType InferenceTokenCostCapArgs
+
+func InferenceTokenCostCapPtr(v *InferenceTokenCostCapArgs) InferenceTokenCostCapPtrInput {
+	return (*inferenceTokenCostCapPtrType)(v)
+}
+
+func (*inferenceTokenCostCapPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InferenceTokenCostCap)(nil)).Elem()
+}
+
+func (i *inferenceTokenCostCapPtrType) ToInferenceTokenCostCapPtrOutput() InferenceTokenCostCapPtrOutput {
+	return i.ToInferenceTokenCostCapPtrOutputWithContext(context.Background())
+}
+
+func (i *inferenceTokenCostCapPtrType) ToInferenceTokenCostCapPtrOutputWithContext(ctx context.Context) InferenceTokenCostCapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InferenceTokenCostCapPtrOutput)
+}
+
+type InferenceTokenCostCapOutput struct{ *pulumi.OutputState }
+
+func (InferenceTokenCostCapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InferenceTokenCostCap)(nil)).Elem()
+}
+
+func (o InferenceTokenCostCapOutput) ToInferenceTokenCostCapOutput() InferenceTokenCostCapOutput {
+	return o
+}
+
+func (o InferenceTokenCostCapOutput) ToInferenceTokenCostCapOutputWithContext(ctx context.Context) InferenceTokenCostCapOutput {
+	return o
+}
+
+func (o InferenceTokenCostCapOutput) ToInferenceTokenCostCapPtrOutput() InferenceTokenCostCapPtrOutput {
+	return o.ToInferenceTokenCostCapPtrOutputWithContext(context.Background())
+}
+
+func (o InferenceTokenCostCapOutput) ToInferenceTokenCostCapPtrOutputWithContext(ctx context.Context) InferenceTokenCostCapPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InferenceTokenCostCap) *InferenceTokenCostCap {
+		return &v
+	}).(InferenceTokenCostCapPtrOutput)
+}
+
+// Amount without VAT as a decimal string.
+func (o InferenceTokenCostCapOutput) Net() pulumi.StringOutput {
+	return o.ApplyT(func(v InferenceTokenCostCap) string { return v.Net }).(pulumi.StringOutput)
+}
+
+type InferenceTokenCostCapPtrOutput struct{ *pulumi.OutputState }
+
+func (InferenceTokenCostCapPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InferenceTokenCostCap)(nil)).Elem()
+}
+
+func (o InferenceTokenCostCapPtrOutput) ToInferenceTokenCostCapPtrOutput() InferenceTokenCostCapPtrOutput {
+	return o
+}
+
+func (o InferenceTokenCostCapPtrOutput) ToInferenceTokenCostCapPtrOutputWithContext(ctx context.Context) InferenceTokenCostCapPtrOutput {
+	return o
+}
+
+func (o InferenceTokenCostCapPtrOutput) Elem() InferenceTokenCostCapOutput {
+	return o.ApplyT(func(v *InferenceTokenCostCap) InferenceTokenCostCap {
+		if v != nil {
+			return *v
+		}
+		var ret InferenceTokenCostCap
+		return ret
+	}).(InferenceTokenCostCapOutput)
+}
+
+// Amount without VAT as a decimal string.
+func (o InferenceTokenCostCapPtrOutput) Net() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InferenceTokenCostCap) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Net
+	}).(pulumi.StringPtrOutput)
+}
+
 type LoadBalancerAlgorithm struct {
 	// Type of the Load Balancer Algorithm. `roundRobin` or `leastConnections`
 	Type *string `pulumi:"type"`
@@ -3720,6 +3857,599 @@ func (o GetImagesImageArrayOutput) Index(i pulumi.IntInput) GetImagesImageOutput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetImagesImage {
 		return vs[0].([]GetImagesImage)[vs[1].(int)]
 	}).(GetImagesImageOutput)
+}
+
+type GetInferenceModelsInferenceModel struct {
+	// Category of the Inference Model.
+	Category string `pulumi:"category"`
+	// Context window of the Inference Model in tokens.
+	ContextSize int `pulumi:"contextSize"`
+	// Date of the Inference Model deprecation announcement.
+	DeprecationAnnounced string `pulumi:"deprecationAnnounced"`
+	// Display name of the Inference Model.
+	Description string `pulumi:"description"`
+	// ID of the Inference Model.
+	Id int `pulumi:"id"`
+	// Whether the Inference Model is deprecated.
+	IsDeprecated bool `pulumi:"isDeprecated"`
+	// Name of the Inference Model.
+	Name string `pulumi:"name"`
+	// Parameter size of the Inference Model.
+	ParameterSize string `pulumi:"parameterSize"`
+	// Quantization of the Inference Model.
+	Quantization string `pulumi:"quantization"`
+	// Tasks of the Inference Model.
+	Tasks []string `pulumi:"tasks"`
+	// Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+	UnavailableAfter string `pulumi:"unavailableAfter"`
+}
+
+// GetInferenceModelsInferenceModelInput is an input type that accepts GetInferenceModelsInferenceModelArgs and GetInferenceModelsInferenceModelOutput values.
+// You can construct a concrete instance of `GetInferenceModelsInferenceModelInput` via:
+//
+//	GetInferenceModelsInferenceModelArgs{...}
+type GetInferenceModelsInferenceModelInput interface {
+	pulumi.Input
+
+	ToGetInferenceModelsInferenceModelOutput() GetInferenceModelsInferenceModelOutput
+	ToGetInferenceModelsInferenceModelOutputWithContext(context.Context) GetInferenceModelsInferenceModelOutput
+}
+
+type GetInferenceModelsInferenceModelArgs struct {
+	// Category of the Inference Model.
+	Category pulumi.StringInput `pulumi:"category"`
+	// Context window of the Inference Model in tokens.
+	ContextSize pulumi.IntInput `pulumi:"contextSize"`
+	// Date of the Inference Model deprecation announcement.
+	DeprecationAnnounced pulumi.StringInput `pulumi:"deprecationAnnounced"`
+	// Display name of the Inference Model.
+	Description pulumi.StringInput `pulumi:"description"`
+	// ID of the Inference Model.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Whether the Inference Model is deprecated.
+	IsDeprecated pulumi.BoolInput `pulumi:"isDeprecated"`
+	// Name of the Inference Model.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Parameter size of the Inference Model.
+	ParameterSize pulumi.StringInput `pulumi:"parameterSize"`
+	// Quantization of the Inference Model.
+	Quantization pulumi.StringInput `pulumi:"quantization"`
+	// Tasks of the Inference Model.
+	Tasks pulumi.StringArrayInput `pulumi:"tasks"`
+	// Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+	UnavailableAfter pulumi.StringInput `pulumi:"unavailableAfter"`
+}
+
+func (GetInferenceModelsInferenceModelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceModelsInferenceModel)(nil)).Elem()
+}
+
+func (i GetInferenceModelsInferenceModelArgs) ToGetInferenceModelsInferenceModelOutput() GetInferenceModelsInferenceModelOutput {
+	return i.ToGetInferenceModelsInferenceModelOutputWithContext(context.Background())
+}
+
+func (i GetInferenceModelsInferenceModelArgs) ToGetInferenceModelsInferenceModelOutputWithContext(ctx context.Context) GetInferenceModelsInferenceModelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceModelsInferenceModelOutput)
+}
+
+// GetInferenceModelsInferenceModelArrayInput is an input type that accepts GetInferenceModelsInferenceModelArray and GetInferenceModelsInferenceModelArrayOutput values.
+// You can construct a concrete instance of `GetInferenceModelsInferenceModelArrayInput` via:
+//
+//	GetInferenceModelsInferenceModelArray{ GetInferenceModelsInferenceModelArgs{...} }
+type GetInferenceModelsInferenceModelArrayInput interface {
+	pulumi.Input
+
+	ToGetInferenceModelsInferenceModelArrayOutput() GetInferenceModelsInferenceModelArrayOutput
+	ToGetInferenceModelsInferenceModelArrayOutputWithContext(context.Context) GetInferenceModelsInferenceModelArrayOutput
+}
+
+type GetInferenceModelsInferenceModelArray []GetInferenceModelsInferenceModelInput
+
+func (GetInferenceModelsInferenceModelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceModelsInferenceModel)(nil)).Elem()
+}
+
+func (i GetInferenceModelsInferenceModelArray) ToGetInferenceModelsInferenceModelArrayOutput() GetInferenceModelsInferenceModelArrayOutput {
+	return i.ToGetInferenceModelsInferenceModelArrayOutputWithContext(context.Background())
+}
+
+func (i GetInferenceModelsInferenceModelArray) ToGetInferenceModelsInferenceModelArrayOutputWithContext(ctx context.Context) GetInferenceModelsInferenceModelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceModelsInferenceModelArrayOutput)
+}
+
+type GetInferenceModelsInferenceModelOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceModelsInferenceModelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceModelsInferenceModel)(nil)).Elem()
+}
+
+func (o GetInferenceModelsInferenceModelOutput) ToGetInferenceModelsInferenceModelOutput() GetInferenceModelsInferenceModelOutput {
+	return o
+}
+
+func (o GetInferenceModelsInferenceModelOutput) ToGetInferenceModelsInferenceModelOutputWithContext(ctx context.Context) GetInferenceModelsInferenceModelOutput {
+	return o
+}
+
+// Category of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// Context window of the Inference Model in tokens.
+func (o GetInferenceModelsInferenceModelOutput) ContextSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) int { return v.ContextSize }).(pulumi.IntOutput)
+}
+
+// Date of the Inference Model deprecation announcement.
+func (o GetInferenceModelsInferenceModelOutput) DeprecationAnnounced() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.DeprecationAnnounced }).(pulumi.StringOutput)
+}
+
+// Display name of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// ID of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Whether the Inference Model is deprecated.
+func (o GetInferenceModelsInferenceModelOutput) IsDeprecated() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) bool { return v.IsDeprecated }).(pulumi.BoolOutput)
+}
+
+// Name of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Parameter size of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) ParameterSize() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.ParameterSize }).(pulumi.StringOutput)
+}
+
+// Quantization of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Quantization() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.Quantization }).(pulumi.StringOutput)
+}
+
+// Tasks of the Inference Model.
+func (o GetInferenceModelsInferenceModelOutput) Tasks() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) []string { return v.Tasks }).(pulumi.StringArrayOutput)
+}
+
+// Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.
+func (o GetInferenceModelsInferenceModelOutput) UnavailableAfter() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceModelsInferenceModel) string { return v.UnavailableAfter }).(pulumi.StringOutput)
+}
+
+type GetInferenceModelsInferenceModelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceModelsInferenceModelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceModelsInferenceModel)(nil)).Elem()
+}
+
+func (o GetInferenceModelsInferenceModelArrayOutput) ToGetInferenceModelsInferenceModelArrayOutput() GetInferenceModelsInferenceModelArrayOutput {
+	return o
+}
+
+func (o GetInferenceModelsInferenceModelArrayOutput) ToGetInferenceModelsInferenceModelArrayOutputWithContext(ctx context.Context) GetInferenceModelsInferenceModelArrayOutput {
+	return o
+}
+
+func (o GetInferenceModelsInferenceModelArrayOutput) Index(i pulumi.IntInput) GetInferenceModelsInferenceModelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInferenceModelsInferenceModel {
+		return vs[0].([]GetInferenceModelsInferenceModel)[vs[1].(int)]
+	}).(GetInferenceModelsInferenceModelOutput)
+}
+
+type GetInferenceTokenCostCap struct {
+	// Amount without VAT as a decimal string.
+	Net string `pulumi:"net"`
+}
+
+// GetInferenceTokenCostCapInput is an input type that accepts GetInferenceTokenCostCapArgs and GetInferenceTokenCostCapOutput values.
+// You can construct a concrete instance of `GetInferenceTokenCostCapInput` via:
+//
+//	GetInferenceTokenCostCapArgs{...}
+type GetInferenceTokenCostCapInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokenCostCapOutput() GetInferenceTokenCostCapOutput
+	ToGetInferenceTokenCostCapOutputWithContext(context.Context) GetInferenceTokenCostCapOutput
+}
+
+type GetInferenceTokenCostCapArgs struct {
+	// Amount without VAT as a decimal string.
+	Net pulumi.StringInput `pulumi:"net"`
+}
+
+func (GetInferenceTokenCostCapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokenCostCap)(nil)).Elem()
+}
+
+func (i GetInferenceTokenCostCapArgs) ToGetInferenceTokenCostCapOutput() GetInferenceTokenCostCapOutput {
+	return i.ToGetInferenceTokenCostCapOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokenCostCapArgs) ToGetInferenceTokenCostCapOutputWithContext(ctx context.Context) GetInferenceTokenCostCapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokenCostCapOutput)
+}
+
+type GetInferenceTokenCostCapOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokenCostCapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokenCostCap)(nil)).Elem()
+}
+
+func (o GetInferenceTokenCostCapOutput) ToGetInferenceTokenCostCapOutput() GetInferenceTokenCostCapOutput {
+	return o
+}
+
+func (o GetInferenceTokenCostCapOutput) ToGetInferenceTokenCostCapOutputWithContext(ctx context.Context) GetInferenceTokenCostCapOutput {
+	return o
+}
+
+// Amount without VAT as a decimal string.
+func (o GetInferenceTokenCostCapOutput) Net() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenCostCap) string { return v.Net }).(pulumi.StringOutput)
+}
+
+type GetInferenceTokenTypesInferenceTokenType struct {
+	// Whether Inference Tokens of this type can currently be created.
+	Available bool `pulumi:"available"`
+	// Date of the Inference Token Type deprecation announcement.
+	DeprecationAnnounced string `pulumi:"deprecationAnnounced"`
+	// Description of the Inference Token Type.
+	Description string `pulumi:"description"`
+	// ID of the Inference Token Type.
+	Id int `pulumi:"id"`
+	// Whether the Inference Token Type is deprecated.
+	IsDeprecated bool `pulumi:"isDeprecated"`
+	// How an Inference Token of this type is billed.
+	Kind string `pulumi:"kind"`
+	// Name of the Inference Token Type.
+	Name string `pulumi:"name"`
+	// Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+	UnavailableAfter string `pulumi:"unavailableAfter"`
+}
+
+// GetInferenceTokenTypesInferenceTokenTypeInput is an input type that accepts GetInferenceTokenTypesInferenceTokenTypeArgs and GetInferenceTokenTypesInferenceTokenTypeOutput values.
+// You can construct a concrete instance of `GetInferenceTokenTypesInferenceTokenTypeInput` via:
+//
+//	GetInferenceTokenTypesInferenceTokenTypeArgs{...}
+type GetInferenceTokenTypesInferenceTokenTypeInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokenTypesInferenceTokenTypeOutput() GetInferenceTokenTypesInferenceTokenTypeOutput
+	ToGetInferenceTokenTypesInferenceTokenTypeOutputWithContext(context.Context) GetInferenceTokenTypesInferenceTokenTypeOutput
+}
+
+type GetInferenceTokenTypesInferenceTokenTypeArgs struct {
+	// Whether Inference Tokens of this type can currently be created.
+	Available pulumi.BoolInput `pulumi:"available"`
+	// Date of the Inference Token Type deprecation announcement.
+	DeprecationAnnounced pulumi.StringInput `pulumi:"deprecationAnnounced"`
+	// Description of the Inference Token Type.
+	Description pulumi.StringInput `pulumi:"description"`
+	// ID of the Inference Token Type.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Whether the Inference Token Type is deprecated.
+	IsDeprecated pulumi.BoolInput `pulumi:"isDeprecated"`
+	// How an Inference Token of this type is billed.
+	Kind pulumi.StringInput `pulumi:"kind"`
+	// Name of the Inference Token Type.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+	UnavailableAfter pulumi.StringInput `pulumi:"unavailableAfter"`
+}
+
+func (GetInferenceTokenTypesInferenceTokenTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokenTypesInferenceTokenType)(nil)).Elem()
+}
+
+func (i GetInferenceTokenTypesInferenceTokenTypeArgs) ToGetInferenceTokenTypesInferenceTokenTypeOutput() GetInferenceTokenTypesInferenceTokenTypeOutput {
+	return i.ToGetInferenceTokenTypesInferenceTokenTypeOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokenTypesInferenceTokenTypeArgs) ToGetInferenceTokenTypesInferenceTokenTypeOutputWithContext(ctx context.Context) GetInferenceTokenTypesInferenceTokenTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokenTypesInferenceTokenTypeOutput)
+}
+
+// GetInferenceTokenTypesInferenceTokenTypeArrayInput is an input type that accepts GetInferenceTokenTypesInferenceTokenTypeArray and GetInferenceTokenTypesInferenceTokenTypeArrayOutput values.
+// You can construct a concrete instance of `GetInferenceTokenTypesInferenceTokenTypeArrayInput` via:
+//
+//	GetInferenceTokenTypesInferenceTokenTypeArray{ GetInferenceTokenTypesInferenceTokenTypeArgs{...} }
+type GetInferenceTokenTypesInferenceTokenTypeArrayInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokenTypesInferenceTokenTypeArrayOutput() GetInferenceTokenTypesInferenceTokenTypeArrayOutput
+	ToGetInferenceTokenTypesInferenceTokenTypeArrayOutputWithContext(context.Context) GetInferenceTokenTypesInferenceTokenTypeArrayOutput
+}
+
+type GetInferenceTokenTypesInferenceTokenTypeArray []GetInferenceTokenTypesInferenceTokenTypeInput
+
+func (GetInferenceTokenTypesInferenceTokenTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceTokenTypesInferenceTokenType)(nil)).Elem()
+}
+
+func (i GetInferenceTokenTypesInferenceTokenTypeArray) ToGetInferenceTokenTypesInferenceTokenTypeArrayOutput() GetInferenceTokenTypesInferenceTokenTypeArrayOutput {
+	return i.ToGetInferenceTokenTypesInferenceTokenTypeArrayOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokenTypesInferenceTokenTypeArray) ToGetInferenceTokenTypesInferenceTokenTypeArrayOutputWithContext(ctx context.Context) GetInferenceTokenTypesInferenceTokenTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokenTypesInferenceTokenTypeArrayOutput)
+}
+
+type GetInferenceTokenTypesInferenceTokenTypeOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokenTypesInferenceTokenTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokenTypesInferenceTokenType)(nil)).Elem()
+}
+
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) ToGetInferenceTokenTypesInferenceTokenTypeOutput() GetInferenceTokenTypesInferenceTokenTypeOutput {
+	return o
+}
+
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) ToGetInferenceTokenTypesInferenceTokenTypeOutputWithContext(ctx context.Context) GetInferenceTokenTypesInferenceTokenTypeOutput {
+	return o
+}
+
+// Whether Inference Tokens of this type can currently be created.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) Available() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) bool { return v.Available }).(pulumi.BoolOutput)
+}
+
+// Date of the Inference Token Type deprecation announcement.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) DeprecationAnnounced() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) string { return v.DeprecationAnnounced }).(pulumi.StringOutput)
+}
+
+// Description of the Inference Token Type.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// ID of the Inference Token Type.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Whether the Inference Token Type is deprecated.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) IsDeprecated() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) bool { return v.IsDeprecated }).(pulumi.BoolOutput)
+}
+
+// How an Inference Token of this type is billed.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+// Name of the Inference Token Type.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.
+func (o GetInferenceTokenTypesInferenceTokenTypeOutput) UnavailableAfter() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokenTypesInferenceTokenType) string { return v.UnavailableAfter }).(pulumi.StringOutput)
+}
+
+type GetInferenceTokenTypesInferenceTokenTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokenTypesInferenceTokenTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceTokenTypesInferenceTokenType)(nil)).Elem()
+}
+
+func (o GetInferenceTokenTypesInferenceTokenTypeArrayOutput) ToGetInferenceTokenTypesInferenceTokenTypeArrayOutput() GetInferenceTokenTypesInferenceTokenTypeArrayOutput {
+	return o
+}
+
+func (o GetInferenceTokenTypesInferenceTokenTypeArrayOutput) ToGetInferenceTokenTypesInferenceTokenTypeArrayOutputWithContext(ctx context.Context) GetInferenceTokenTypesInferenceTokenTypeArrayOutput {
+	return o
+}
+
+func (o GetInferenceTokenTypesInferenceTokenTypeArrayOutput) Index(i pulumi.IntInput) GetInferenceTokenTypesInferenceTokenTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInferenceTokenTypesInferenceTokenType {
+		return vs[0].([]GetInferenceTokenTypesInferenceTokenType)[vs[1].(int)]
+	}).(GetInferenceTokenTypesInferenceTokenTypeOutput)
+}
+
+type GetInferenceTokensInferenceToken struct {
+	// Monthly cost cap of the Inference Token.
+	CostCap GetInferenceTokensInferenceTokenCostCap `pulumi:"costCap"`
+	// ID of the Inference Token.
+	Id int `pulumi:"id"`
+	// Name of the Inference Token Type.
+	InferenceTokenType string `pulumi:"inferenceTokenType"`
+	// Prefix of the Inference Token key.
+	KeyPrefix string `pulumi:"keyPrefix"`
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+	Labels map[string]string `pulumi:"labels"`
+	// Name of the Inference Token.
+	Name string `pulumi:"name"`
+}
+
+// GetInferenceTokensInferenceTokenInput is an input type that accepts GetInferenceTokensInferenceTokenArgs and GetInferenceTokensInferenceTokenOutput values.
+// You can construct a concrete instance of `GetInferenceTokensInferenceTokenInput` via:
+//
+//	GetInferenceTokensInferenceTokenArgs{...}
+type GetInferenceTokensInferenceTokenInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokensInferenceTokenOutput() GetInferenceTokensInferenceTokenOutput
+	ToGetInferenceTokensInferenceTokenOutputWithContext(context.Context) GetInferenceTokensInferenceTokenOutput
+}
+
+type GetInferenceTokensInferenceTokenArgs struct {
+	// Monthly cost cap of the Inference Token.
+	CostCap GetInferenceTokensInferenceTokenCostCapInput `pulumi:"costCap"`
+	// ID of the Inference Token.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Name of the Inference Token Type.
+	InferenceTokenType pulumi.StringInput `pulumi:"inferenceTokenType"`
+	// Prefix of the Inference Token key.
+	KeyPrefix pulumi.StringInput `pulumi:"keyPrefix"`
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+	Labels pulumi.StringMapInput `pulumi:"labels"`
+	// Name of the Inference Token.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetInferenceTokensInferenceTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokensInferenceToken)(nil)).Elem()
+}
+
+func (i GetInferenceTokensInferenceTokenArgs) ToGetInferenceTokensInferenceTokenOutput() GetInferenceTokensInferenceTokenOutput {
+	return i.ToGetInferenceTokensInferenceTokenOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokensInferenceTokenArgs) ToGetInferenceTokensInferenceTokenOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokensInferenceTokenOutput)
+}
+
+// GetInferenceTokensInferenceTokenArrayInput is an input type that accepts GetInferenceTokensInferenceTokenArray and GetInferenceTokensInferenceTokenArrayOutput values.
+// You can construct a concrete instance of `GetInferenceTokensInferenceTokenArrayInput` via:
+//
+//	GetInferenceTokensInferenceTokenArray{ GetInferenceTokensInferenceTokenArgs{...} }
+type GetInferenceTokensInferenceTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokensInferenceTokenArrayOutput() GetInferenceTokensInferenceTokenArrayOutput
+	ToGetInferenceTokensInferenceTokenArrayOutputWithContext(context.Context) GetInferenceTokensInferenceTokenArrayOutput
+}
+
+type GetInferenceTokensInferenceTokenArray []GetInferenceTokensInferenceTokenInput
+
+func (GetInferenceTokensInferenceTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceTokensInferenceToken)(nil)).Elem()
+}
+
+func (i GetInferenceTokensInferenceTokenArray) ToGetInferenceTokensInferenceTokenArrayOutput() GetInferenceTokensInferenceTokenArrayOutput {
+	return i.ToGetInferenceTokensInferenceTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokensInferenceTokenArray) ToGetInferenceTokensInferenceTokenArrayOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokensInferenceTokenArrayOutput)
+}
+
+type GetInferenceTokensInferenceTokenOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokensInferenceTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokensInferenceToken)(nil)).Elem()
+}
+
+func (o GetInferenceTokensInferenceTokenOutput) ToGetInferenceTokensInferenceTokenOutput() GetInferenceTokensInferenceTokenOutput {
+	return o
+}
+
+func (o GetInferenceTokensInferenceTokenOutput) ToGetInferenceTokensInferenceTokenOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenOutput {
+	return o
+}
+
+// Monthly cost cap of the Inference Token.
+func (o GetInferenceTokensInferenceTokenOutput) CostCap() GetInferenceTokensInferenceTokenCostCapOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) GetInferenceTokensInferenceTokenCostCap { return v.CostCap }).(GetInferenceTokensInferenceTokenCostCapOutput)
+}
+
+// ID of the Inference Token.
+func (o GetInferenceTokensInferenceTokenOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Name of the Inference Token Type.
+func (o GetInferenceTokensInferenceTokenOutput) InferenceTokenType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) string { return v.InferenceTokenType }).(pulumi.StringOutput)
+}
+
+// Prefix of the Inference Token key.
+func (o GetInferenceTokensInferenceTokenOutput) KeyPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) string { return v.KeyPrefix }).(pulumi.StringOutput)
+}
+
+// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+func (o GetInferenceTokensInferenceTokenOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
+}
+
+// Name of the Inference Token.
+func (o GetInferenceTokensInferenceTokenOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceToken) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetInferenceTokensInferenceTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokensInferenceTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInferenceTokensInferenceToken)(nil)).Elem()
+}
+
+func (o GetInferenceTokensInferenceTokenArrayOutput) ToGetInferenceTokensInferenceTokenArrayOutput() GetInferenceTokensInferenceTokenArrayOutput {
+	return o
+}
+
+func (o GetInferenceTokensInferenceTokenArrayOutput) ToGetInferenceTokensInferenceTokenArrayOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenArrayOutput {
+	return o
+}
+
+func (o GetInferenceTokensInferenceTokenArrayOutput) Index(i pulumi.IntInput) GetInferenceTokensInferenceTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInferenceTokensInferenceToken {
+		return vs[0].([]GetInferenceTokensInferenceToken)[vs[1].(int)]
+	}).(GetInferenceTokensInferenceTokenOutput)
+}
+
+type GetInferenceTokensInferenceTokenCostCap struct {
+	// Amount without VAT as a decimal string.
+	Net string `pulumi:"net"`
+}
+
+// GetInferenceTokensInferenceTokenCostCapInput is an input type that accepts GetInferenceTokensInferenceTokenCostCapArgs and GetInferenceTokensInferenceTokenCostCapOutput values.
+// You can construct a concrete instance of `GetInferenceTokensInferenceTokenCostCapInput` via:
+//
+//	GetInferenceTokensInferenceTokenCostCapArgs{...}
+type GetInferenceTokensInferenceTokenCostCapInput interface {
+	pulumi.Input
+
+	ToGetInferenceTokensInferenceTokenCostCapOutput() GetInferenceTokensInferenceTokenCostCapOutput
+	ToGetInferenceTokensInferenceTokenCostCapOutputWithContext(context.Context) GetInferenceTokensInferenceTokenCostCapOutput
+}
+
+type GetInferenceTokensInferenceTokenCostCapArgs struct {
+	// Amount without VAT as a decimal string.
+	Net pulumi.StringInput `pulumi:"net"`
+}
+
+func (GetInferenceTokensInferenceTokenCostCapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokensInferenceTokenCostCap)(nil)).Elem()
+}
+
+func (i GetInferenceTokensInferenceTokenCostCapArgs) ToGetInferenceTokensInferenceTokenCostCapOutput() GetInferenceTokensInferenceTokenCostCapOutput {
+	return i.ToGetInferenceTokensInferenceTokenCostCapOutputWithContext(context.Background())
+}
+
+func (i GetInferenceTokensInferenceTokenCostCapArgs) ToGetInferenceTokensInferenceTokenCostCapOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenCostCapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInferenceTokensInferenceTokenCostCapOutput)
+}
+
+type GetInferenceTokensInferenceTokenCostCapOutput struct{ *pulumi.OutputState }
+
+func (GetInferenceTokensInferenceTokenCostCapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInferenceTokensInferenceTokenCostCap)(nil)).Elem()
+}
+
+func (o GetInferenceTokensInferenceTokenCostCapOutput) ToGetInferenceTokensInferenceTokenCostCapOutput() GetInferenceTokensInferenceTokenCostCapOutput {
+	return o
+}
+
+func (o GetInferenceTokensInferenceTokenCostCapOutput) ToGetInferenceTokensInferenceTokenCostCapOutputWithContext(ctx context.Context) GetInferenceTokensInferenceTokenCostCapOutput {
+	return o
+}
+
+// Amount without VAT as a decimal string.
+func (o GetInferenceTokensInferenceTokenCostCapOutput) Net() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInferenceTokensInferenceTokenCostCap) string { return v.Net }).(pulumi.StringOutput)
 }
 
 type GetLoadBalancerAlgorithm struct {
@@ -9795,6 +10525,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallApplyToArrayInput)(nil)).Elem(), FirewallApplyToArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleInput)(nil)).Elem(), FirewallRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleArrayInput)(nil)).Elem(), FirewallRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InferenceTokenCostCapInput)(nil)).Elem(), InferenceTokenCostCapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InferenceTokenCostCapPtrInput)(nil)).Elem(), InferenceTokenCostCapArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAlgorithmInput)(nil)).Elem(), LoadBalancerAlgorithmArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAlgorithmPtrInput)(nil)).Elem(), LoadBalancerAlgorithmArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerServiceHealthCheckInput)(nil)).Elem(), LoadBalancerServiceHealthCheckArgs{})
@@ -9839,6 +10571,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFloatingIpsFloatingIpArrayInput)(nil)).Elem(), GetFloatingIpsFloatingIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageInput)(nil)).Elem(), GetImagesImageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImagesImageArrayInput)(nil)).Elem(), GetImagesImageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceModelsInferenceModelInput)(nil)).Elem(), GetInferenceModelsInferenceModelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceModelsInferenceModelArrayInput)(nil)).Elem(), GetInferenceModelsInferenceModelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokenCostCapInput)(nil)).Elem(), GetInferenceTokenCostCapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokenTypesInferenceTokenTypeInput)(nil)).Elem(), GetInferenceTokenTypesInferenceTokenTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokenTypesInferenceTokenTypeArrayInput)(nil)).Elem(), GetInferenceTokenTypesInferenceTokenTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokensInferenceTokenInput)(nil)).Elem(), GetInferenceTokensInferenceTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokensInferenceTokenArrayInput)(nil)).Elem(), GetInferenceTokensInferenceTokenArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInferenceTokensInferenceTokenCostCapInput)(nil)).Elem(), GetInferenceTokensInferenceTokenCostCapArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerAlgorithmInput)(nil)).Elem(), GetLoadBalancerAlgorithmArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerAlgorithmArrayInput)(nil)).Elem(), GetLoadBalancerAlgorithmArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerServiceTypeInput)(nil)).Elem(), GetLoadBalancerServiceTypeArgs{})
@@ -9927,6 +10667,8 @@ func init() {
 	pulumi.RegisterOutputType(FirewallApplyToArrayOutput{})
 	pulumi.RegisterOutputType(FirewallRuleOutput{})
 	pulumi.RegisterOutputType(FirewallRuleArrayOutput{})
+	pulumi.RegisterOutputType(InferenceTokenCostCapOutput{})
+	pulumi.RegisterOutputType(InferenceTokenCostCapPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerAlgorithmOutput{})
 	pulumi.RegisterOutputType(LoadBalancerAlgorithmPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerServiceHealthCheckOutput{})
@@ -9971,6 +10713,14 @@ func init() {
 	pulumi.RegisterOutputType(GetFloatingIpsFloatingIpArrayOutput{})
 	pulumi.RegisterOutputType(GetImagesImageOutput{})
 	pulumi.RegisterOutputType(GetImagesImageArrayOutput{})
+	pulumi.RegisterOutputType(GetInferenceModelsInferenceModelOutput{})
+	pulumi.RegisterOutputType(GetInferenceModelsInferenceModelArrayOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokenCostCapOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokenTypesInferenceTokenTypeOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokenTypesInferenceTokenTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokensInferenceTokenOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokensInferenceTokenArrayOutput{})
+	pulumi.RegisterOutputType(GetInferenceTokensInferenceTokenCostCapOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancerAlgorithmOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancerAlgorithmArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancerServiceTypeOutput{})
