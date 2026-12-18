@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * Use this resource to get detailed information about a specific Load Balancer Type.
  *
+ * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -66,7 +68,7 @@ export interface GetLoadBalancerTypeResult {
     /**
      * ID of the Load Balancer Type.
      */
-    readonly id: number;
+    readonly id?: number;
     /**
      * Whether the Load Balancer Type is deprecated.
      */
@@ -90,7 +92,7 @@ export interface GetLoadBalancerTypeResult {
     /**
      * Name of the Load Balancer Type.
      */
-    readonly name: string;
+    readonly name?: string;
     /**
      * Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.
      */
@@ -100,6 +102,8 @@ export interface GetLoadBalancerTypeResult {
  * Provides details about a specific Hetzner Cloud Load Balancer Type.
  *
  * Use this resource to get detailed information about a specific Load Balancer Type.
+ *
+ * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
  *
  * ## Example Usage
  *

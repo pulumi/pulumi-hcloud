@@ -11,7 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides details about multiple Hetzner Cloud Floating IPs.
+// Provides a list of Hetzner Cloud Floating IPs.
+//
+// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 //
 // ## Example Usage
 //
@@ -50,16 +52,18 @@ func GetFloatingIps(ctx *pulumi.Context, args *GetFloatingIpsArgs, opts ...pulum
 
 // A collection of arguments for invoking getFloatingIps.
 type GetFloatingIpsArgs struct {
-	// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+	// The ID of this resource.
+	Id *string `pulumi:"id"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
 	WithSelector *string `pulumi:"withSelector"`
 }
 
 // A collection of values returned by getFloatingIps.
 type GetFloatingIpsResult struct {
-	// (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
 	FloatingIps []GetFloatingIpsFloatingIp `pulumi:"floatingIps"`
-	// The provider-assigned unique ID for this managed resource.
-	Id           string  `pulumi:"id"`
+	// The ID of this resource.
+	Id string `pulumi:"id"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
 	WithSelector *string `pulumi:"withSelector"`
 }
 
@@ -70,7 +74,9 @@ func GetFloatingIpsOutput(ctx *pulumi.Context, args GetFloatingIpsOutputArgs, op
 
 // A collection of arguments for invoking getFloatingIps.
 type GetFloatingIpsOutputArgs struct {
-	// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+	// The ID of this resource.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
 	WithSelector pulumi.StringPtrInput `pulumi:"withSelector"`
 }
 
@@ -93,16 +99,16 @@ func (o GetFloatingIpsResultOutput) ToGetFloatingIpsResultOutputWithContext(ctx 
 	return o
 }
 
-// (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
 func (o GetFloatingIpsResultOutput) FloatingIps() GetFloatingIpsFloatingIpArrayOutput {
 	return o.ApplyT(func(v GetFloatingIpsResult) []GetFloatingIpsFloatingIp { return v.FloatingIps }).(GetFloatingIpsFloatingIpArrayOutput)
 }
 
-// The provider-assigned unique ID for this managed resource.
+// The ID of this resource.
 func (o GetFloatingIpsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFloatingIpsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
 func (o GetFloatingIpsResultOutput) WithSelector() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFloatingIpsResult) *string { return v.WithSelector }).(pulumi.StringPtrOutput)
 }

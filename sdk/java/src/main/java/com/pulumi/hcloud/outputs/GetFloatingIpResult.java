@@ -16,121 +16,129 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFloatingIpResult {
     /**
-     * @return (bool) Whether delete protection is enabled.
+     * @return Whether delete protection is enabled.
      * 
      */
     private Boolean deleteProtection;
     /**
-     * @return (string) Description of the Floating IP.
+     * @return Description of the Floating IP.
      * 
      */
     private String description;
     /**
-     * @return (string) Home location.
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     private String homeLocation;
     /**
-     * @return (int) Unique ID of the Floating IP.
+     * @return ID of the Floating IP.
      * 
      */
-    private Integer id;
+    private @Nullable Integer id;
     /**
-     * @return (string) IP Address of the Floating IP.
+     * @return IP address of the Floating IP.
      * 
      */
-    private String ipAddress;
+    private @Nullable String ipAddress;
     /**
-     * @return (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     private String ipNetwork;
     /**
-     * @return (map) User-defined labels (key-value pairs).
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
     private Map<String,String> labels;
     /**
-     * @return (string) Name of the Floating IP.
+     * @return Name of the Floating IP.
      * 
      */
     private @Nullable String name;
     /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
     @Deprecated
     private @Nullable String selector;
     /**
-     * @return (int) Server to assign the Floating IP is assigned to.
+     * @return ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
      * 
      */
     private Integer serverId;
     /**
-     * @return (string) Type of the Floating IP.
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     private String type;
+    /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
+     */
     private @Nullable String withSelector;
 
     private GetFloatingIpResult() {}
     /**
-     * @return (bool) Whether delete protection is enabled.
+     * @return Whether delete protection is enabled.
      * 
      */
     public Boolean deleteProtection() {
         return this.deleteProtection;
     }
     /**
-     * @return (string) Description of the Floating IP.
+     * @return Description of the Floating IP.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return (string) Home location.
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     public String homeLocation() {
         return this.homeLocation;
     }
     /**
-     * @return (int) Unique ID of the Floating IP.
+     * @return ID of the Floating IP.
      * 
      */
-    public Integer id() {
-        return this.id;
+    public Optional<Integer> id() {
+        return Optional.ofNullable(this.id);
     }
     /**
-     * @return (string) IP Address of the Floating IP.
+     * @return IP address of the Floating IP.
      * 
      */
-    public String ipAddress() {
-        return this.ipAddress;
+    public Optional<String> ipAddress() {
+        return Optional.ofNullable(this.ipAddress);
     }
     /**
-     * @return (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     public String ipNetwork() {
         return this.ipNetwork;
     }
     /**
-     * @return (map) User-defined labels (key-value pairs).
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
     public Map<String,String> labels() {
         return this.labels;
     }
     /**
-     * @return (string) Name of the Floating IP.
+     * @return Name of the Floating IP.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
@@ -139,19 +147,23 @@ public final class GetFloatingIpResult {
         return Optional.ofNullable(this.selector);
     }
     /**
-     * @return (int) Server to assign the Floating IP is assigned to.
+     * @return ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
      * 
      */
     public Integer serverId() {
         return this.serverId;
     }
     /**
-     * @return (string) Type of the Floating IP.
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     public String type() {
         return this.type;
     }
+    /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
+     */
     public Optional<String> withSelector() {
         return Optional.ofNullable(this.withSelector);
     }
@@ -168,8 +180,8 @@ public final class GetFloatingIpResult {
         private Boolean deleteProtection;
         private String description;
         private String homeLocation;
-        private Integer id;
-        private String ipAddress;
+        private @Nullable Integer id;
+        private @Nullable String ipAddress;
         private String ipNetwork;
         private Map<String,String> labels;
         private @Nullable String name;
@@ -219,18 +231,14 @@ public final class GetFloatingIpResult {
             return this;
         }
         @CustomType.Setter
-        public Builder id(Integer id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetFloatingIpResult", "id");
-            }
+        public Builder id(@Nullable Integer id) {
+
             this.id = id;
             return this;
         }
         @CustomType.Setter
-        public Builder ipAddress(String ipAddress) {
-            if (ipAddress == null) {
-              throw new MissingRequiredPropertyException("GetFloatingIpResult", "ipAddress");
-            }
+        public Builder ipAddress(@Nullable String ipAddress) {
+
             this.ipAddress = ipAddress;
             return this;
         }

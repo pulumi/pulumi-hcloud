@@ -154,15 +154,45 @@ export interface GetFirewallsFirewallRule {
 }
 
 export interface GetFloatingIpsFloatingIp {
+    /**
+     * Whether delete protection is enabled.
+     */
     deleteProtection: boolean;
+    /**
+     * Description of the Floating IP.
+     */
     description: string;
+    /**
+     * Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+     */
     homeLocation: string;
+    /**
+     * ID of the Floating IP.
+     */
     id: number;
+    /**
+     * IP address of the Floating IP.
+     */
     ipAddress: string;
+    /**
+     * IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+     */
     ipNetwork: string;
+    /**
+     * User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+     */
     labels: {[key: string]: string};
-    name?: string;
+    /**
+     * Name of the Floating IP.
+     */
+    name: string;
+    /**
+     * ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
+     */
     serverId: number;
+    /**
+     * Type of the Floating IP (`ipv4` or `ipv6`).
+     */
     type: string;
 }
 

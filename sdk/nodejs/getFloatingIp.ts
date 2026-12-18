@@ -7,16 +7,9 @@ import * as utilities from "./utilities";
 /**
  * Provides details about a Hetzner Cloud Floating IP.
  *
- * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+ * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  *
  * ## Example Usage
- *
- * # Data Source: hcloud.FloatingIp
- *
- * Provides details about a Hetzner Cloud Floating IP.
- * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
- *
- * ### Additional Examples
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -66,11 +59,13 @@ export interface GetFloatingIpArgs {
      */
     name?: string;
     /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     *
      * @deprecated Please use the withSelector property instead.
      */
     selector?: string;
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      */
     withSelector?: string;
 }
@@ -80,64 +75,62 @@ export interface GetFloatingIpArgs {
  */
 export interface GetFloatingIpResult {
     /**
-     * (bool) Whether delete protection is enabled.
+     * Whether delete protection is enabled.
      */
     readonly deleteProtection: boolean;
     /**
-     * (string) Description of the Floating IP.
+     * Description of the Floating IP.
      */
     readonly description: string;
     /**
-     * (string) Home location.
+     * Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      */
     readonly homeLocation: string;
     /**
-     * (int) Unique ID of the Floating IP.
+     * ID of the Floating IP.
      */
-    readonly id: number;
+    readonly id?: number;
     /**
-     * (string) IP Address of the Floating IP.
+     * IP address of the Floating IP.
      */
-    readonly ipAddress: string;
+    readonly ipAddress?: string;
     /**
-     * (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      */
     readonly ipNetwork: string;
     /**
-     * (map) User-defined labels (key-value pairs).
+     * User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      */
     readonly labels: {[key: string]: string};
     /**
-     * (string) Name of the Floating IP.
+     * Name of the Floating IP.
      */
     readonly name?: string;
     /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     *
      * @deprecated Please use the withSelector property instead.
      */
     readonly selector?: string;
     /**
-     * (int) Server to assign the Floating IP is assigned to.
+     * ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
      */
     readonly serverId: number;
     /**
-     * (string) Type of the Floating IP.
+     * Type of the Floating IP (`ipv4` or `ipv6`).
      */
     readonly type: string;
+    /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     */
     readonly withSelector?: string;
 }
 /**
  * Provides details about a Hetzner Cloud Floating IP.
  *
- * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+ * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  *
  * ## Example Usage
- *
- * # Data Source: hcloud.FloatingIp
- *
- * Provides details about a Hetzner Cloud Floating IP.
- * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
- *
- * ### Additional Examples
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -187,11 +180,13 @@ export interface GetFloatingIpOutputArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     *
      * @deprecated Please use the withSelector property instead.
      */
     selector?: pulumi.Input<string | undefined>;
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      */
     withSelector?: pulumi.Input<string | undefined>;
 }

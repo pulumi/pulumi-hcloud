@@ -15,14 +15,29 @@ public final class GetFloatingIpsPlainArgs extends com.pulumi.resources.InvokeAr
     public static final GetFloatingIpsPlainArgs Empty = new GetFloatingIpsPlainArgs();
 
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * The ID of this resource.
+     * 
+     */
+    @Import(name="id")
+    private @Nullable String id;
+
+    /**
+     * @return The ID of this resource.
+     * 
+     */
+    public Optional<String> id() {
+        return Optional.ofNullable(this.id);
+    }
+
+    /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
      * 
      */
     @Import(name="withSelector")
     private @Nullable String withSelector;
 
     /**
-     * @return [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
      * 
      */
     public Optional<String> withSelector() {
@@ -32,6 +47,7 @@ public final class GetFloatingIpsPlainArgs extends com.pulumi.resources.InvokeAr
     private GetFloatingIpsPlainArgs() {}
 
     private GetFloatingIpsPlainArgs(GetFloatingIpsPlainArgs $) {
+        this.id = $.id;
         this.withSelector = $.withSelector;
     }
 
@@ -54,7 +70,18 @@ public final class GetFloatingIpsPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param withSelector [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+         * @param id The ID of this resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder id(@Nullable String id) {
+            $.id = id;
+            return this;
+        }
+
+        /**
+         * @param withSelector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
          * 
          * @return builder
          * 

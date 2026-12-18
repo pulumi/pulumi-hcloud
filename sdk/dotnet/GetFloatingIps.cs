@@ -12,7 +12,9 @@ namespace Pulumi.HCloud
     public static class GetFloatingIps
     {
         /// <summary>
-        /// Provides details about multiple Hetzner Cloud Floating IPs.
+        /// Provides a list of Hetzner Cloud Floating IPs.
+        /// 
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
         /// 
@@ -36,7 +38,9 @@ namespace Pulumi.HCloud
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFloatingIpsResult>("hcloud:index/getFloatingIps:getFloatingIps", args ?? new GetFloatingIpsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Provides details about multiple Hetzner Cloud Floating IPs.
+        /// Provides a list of Hetzner Cloud Floating IPs.
+        /// 
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
         /// 
@@ -60,7 +64,9 @@ namespace Pulumi.HCloud
             => global::Pulumi.Deployment.Instance.Invoke<GetFloatingIpsResult>("hcloud:index/getFloatingIps:getFloatingIps", args ?? new GetFloatingIpsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Provides details about multiple Hetzner Cloud Floating IPs.
+        /// Provides a list of Hetzner Cloud Floating IPs.
+        /// 
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
         /// 
@@ -88,7 +94,13 @@ namespace Pulumi.HCloud
     public sealed class GetFloatingIpsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        /// The ID of this resource.
+        /// </summary>
+        [Input("id")]
+        public string? Id { get; set; }
+
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
         /// </summary>
         [Input("withSelector")]
         public string? WithSelector { get; set; }
@@ -102,7 +114,13 @@ namespace Pulumi.HCloud
     public sealed class GetFloatingIpsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        /// The ID of this resource.
+        /// </summary>
+        [Input("id")]
+        public Input<string>? Id { get; set; }
+
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
         /// </summary>
         [Input("withSelector")]
         public Input<string>? WithSelector { get; set; }
@@ -117,14 +135,14 @@ namespace Pulumi.HCloud
     [OutputType]
     public sealed class GetFloatingIpsResult
     {
-        /// <summary>
-        /// (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetFloatingIpsFloatingIpResult> FloatingIps;
         /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
+        /// The ID of this resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        /// </summary>
         public readonly string? WithSelector;
 
         [OutputConstructor]

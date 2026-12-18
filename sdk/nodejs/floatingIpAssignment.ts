@@ -5,7 +5,9 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+ * Provides a Hetzner Cloud Floating IP Assignment resource.
+ *
+ * See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  *
  * ## Example Usage
  *
@@ -13,25 +15,29 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as hcloud from "@pulumi/hcloud";
  *
- * const node1 = new hcloud.Server("node1", {
- *     name: "node1",
- *     image: "debian-12",
+ * const mainServer = new hcloud.Server("main", {
+ *     name: "server",
+ *     image: "ubuntu-24.04",
  *     serverType: "cx23",
- *     location: "fsn1",
+ *     location: "hel1",
  * });
- * const master = new hcloud.FloatingIp("master", {
+ * const mainFloatingIp = new hcloud.FloatingIp("main", {
+ *     name: "floating-ip",
  *     type: "ipv4",
- *     homeLocation: "nbg1",
+ *     homeLocation: "hel1",
+ *     labels: {
+ *         key: "value",
+ *     },
  * });
  * const main = new hcloud.FloatingIpAssignment("main", {
- *     floatingIpId: master.id.apply(x =>Number(x)),
- *     serverId: node1.id.apply(x =>Number(x)),
+ *     floatingIpId: mainFloatingIp.id.apply(x =>Number(x)),
+ *     serverId: mainServer.id.apply(x =>Number(x)),
  * });
  * ```
  *
  * ## Import
  *
- * Floating IP Assignments can be imported using the `floatingIpId`:
+ * The `pulumi import` command can be used, for example:
  *
  * ```sh
  * $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -81,7 +87,7 @@ export class FloatingIpAssignment extends pulumi.CustomResource {
      */
     declare public readonly floatingIpId: pulumi.Output<number>;
     /**
-     * Server to assign the Floating IP to.
+     * ID of the Server the Floating IP is assigned to.
      */
     declare public readonly serverId: pulumi.Output<number>;
 
@@ -125,7 +131,7 @@ export interface FloatingIpAssignmentState {
      */
     floatingIpId?: pulumi.Input<number | undefined>;
     /**
-     * Server to assign the Floating IP to.
+     * ID of the Server the Floating IP is assigned to.
      */
     serverId?: pulumi.Input<number | undefined>;
 }
@@ -139,7 +145,7 @@ export interface FloatingIpAssignmentArgs {
      */
     floatingIpId: pulumi.Input<number>;
     /**
-     * Server to assign the Floating IP to.
+     * ID of the Server the Floating IP is assigned to.
      */
     serverId: pulumi.Input<number>;
 }

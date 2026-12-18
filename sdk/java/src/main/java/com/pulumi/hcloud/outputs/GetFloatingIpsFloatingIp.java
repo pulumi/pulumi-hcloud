@@ -10,50 +10,128 @@ import java.lang.Integer;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFloatingIpsFloatingIp {
+    /**
+     * @return Whether delete protection is enabled.
+     * 
+     */
     private Boolean deleteProtection;
+    /**
+     * @return Description of the Floating IP.
+     * 
+     */
     private String description;
+    /**
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+     * 
+     */
     private String homeLocation;
+    /**
+     * @return ID of the Floating IP.
+     * 
+     */
     private Integer id;
+    /**
+     * @return IP address of the Floating IP.
+     * 
+     */
     private String ipAddress;
+    /**
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+     * 
+     */
     private String ipNetwork;
+    /**
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+     * 
+     */
     private Map<String,String> labels;
-    private @Nullable String name;
+    /**
+     * @return Name of the Floating IP.
+     * 
+     */
+    private String name;
+    /**
+     * @return ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
+     * 
+     */
     private Integer serverId;
+    /**
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
+     * 
+     */
     private String type;
 
     private GetFloatingIpsFloatingIp() {}
+    /**
+     * @return Whether delete protection is enabled.
+     * 
+     */
     public Boolean deleteProtection() {
         return this.deleteProtection;
     }
+    /**
+     * @return Description of the Floating IP.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+     * 
+     */
     public String homeLocation() {
         return this.homeLocation;
     }
+    /**
+     * @return ID of the Floating IP.
+     * 
+     */
     public Integer id() {
         return this.id;
     }
+    /**
+     * @return IP address of the Floating IP.
+     * 
+     */
     public String ipAddress() {
         return this.ipAddress;
     }
+    /**
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+     * 
+     */
     public String ipNetwork() {
         return this.ipNetwork;
     }
+    /**
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+     * 
+     */
     public Map<String,String> labels() {
         return this.labels;
     }
-    public Optional<String> name() {
-        return Optional.ofNullable(this.name);
+    /**
+     * @return Name of the Floating IP.
+     * 
+     */
+    public String name() {
+        return this.name;
     }
+    /**
+     * @return ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
+     * 
+     */
     public Integer serverId() {
         return this.serverId;
     }
+    /**
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
+     * 
+     */
     public String type() {
         return this.type;
     }
@@ -74,7 +152,7 @@ public final class GetFloatingIpsFloatingIp {
         private String ipAddress;
         private String ipNetwork;
         private Map<String,String> labels;
-        private @Nullable String name;
+        private String name;
         private Integer serverId;
         private String type;
         public Builder() {}
@@ -149,8 +227,10 @@ public final class GetFloatingIpsFloatingIp {
             return this;
         }
         @CustomType.Setter
-        public Builder name(@Nullable String name) {
-
+        public Builder name(String name) {
+            if (name == null) {
+              throw new MissingRequiredPropertyException("GetFloatingIpsFloatingIp", "name");
+            }
             this.name = name;
             return this;
         }

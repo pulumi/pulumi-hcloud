@@ -1968,16 +1968,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2032,16 +2025,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2096,16 +2082,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2160,16 +2139,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2224,16 +2196,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2288,16 +2253,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2352,16 +2310,9 @@ public final class HcloudFunctions {
     /**
      * Provides details about a Hetzner Cloud Floating IP.
      * 
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
-     * 
-     * # Data Source: hcloud.FloatingIp
-     * 
-     * Provides details about a Hetzner Cloud Floating IP.
-     * This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-     * 
-     * ### Additional Examples
      * 
      * <pre>
      * {@code
@@ -2414,7 +2365,9 @@ public final class HcloudFunctions {
         return Deployment.getInstance().invokeAsync("hcloud:index/getFloatingIp:getFloatingIp", TypeShape.of(GetFloatingIpResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2454,7 +2407,9 @@ public final class HcloudFunctions {
         return getFloatingIps(GetFloatingIpsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2494,7 +2449,9 @@ public final class HcloudFunctions {
         return getFloatingIpsPlain(GetFloatingIpsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2534,7 +2491,9 @@ public final class HcloudFunctions {
         return getFloatingIps(args, InvokeOptions.Empty);
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2574,7 +2533,9 @@ public final class HcloudFunctions {
         return getFloatingIpsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2614,7 +2575,9 @@ public final class HcloudFunctions {
         return Deployment.getInstance().invoke("hcloud:index/getFloatingIps:getFloatingIps", TypeShape.of(GetFloatingIpsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -2654,7 +2617,9 @@ public final class HcloudFunctions {
         return Deployment.getInstance().invoke("hcloud:index/getFloatingIps:getFloatingIps", TypeShape.of(GetFloatingIpsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Provides details about multiple Hetzner Cloud Floating IPs.
+     * Provides a list of Hetzner Cloud Floating IPs.
+     * 
+     * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
      * 
      * ## Example Usage
      * 
@@ -5596,6 +5561,8 @@ public final class HcloudFunctions {
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -5649,6 +5616,8 @@ public final class HcloudFunctions {
      * Provides details about a specific Hetzner Cloud Load Balancer Type.
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 
@@ -5704,6 +5673,8 @@ public final class HcloudFunctions {
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -5757,6 +5728,8 @@ public final class HcloudFunctions {
      * Provides details about a specific Hetzner Cloud Load Balancer Type.
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 
@@ -5812,6 +5785,8 @@ public final class HcloudFunctions {
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -5865,6 +5840,8 @@ public final class HcloudFunctions {
      * Provides details about a specific Hetzner Cloud Load Balancer Type.
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 
@@ -5920,6 +5897,8 @@ public final class HcloudFunctions {
      * 
      * Use this resource to get detailed information about a specific Load Balancer Type.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -5972,6 +5951,8 @@ public final class HcloudFunctions {
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -6008,6 +5989,8 @@ public final class HcloudFunctions {
     }
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 
@@ -6046,6 +6029,8 @@ public final class HcloudFunctions {
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -6082,6 +6067,8 @@ public final class HcloudFunctions {
     }
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 
@@ -6120,6 +6107,8 @@ public final class HcloudFunctions {
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -6157,6 +6146,8 @@ public final class HcloudFunctions {
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
      * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -6193,6 +6184,8 @@ public final class HcloudFunctions {
     }
     /**
      * Provides a list of available Hetzner Cloud Load Balancer Types.
+     * 
+     * See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
      * 
      * ## Example Usage
      * 

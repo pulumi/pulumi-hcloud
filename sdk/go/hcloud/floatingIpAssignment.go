@@ -12,7 +12,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+// Provides a Hetzner Cloud Floating IP Assignment resource.
+//
+// See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 //
 // ## Example Usage
 //
@@ -30,25 +32,29 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			node1, err := hcloud.NewServer(ctx, "node1", &hcloud.ServerArgs{
-//				Name:       pulumi.String("node1"),
-//				Image:      pulumi.String("debian-12"),
+//			mainServer, err := hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
+//				Name:       pulumi.String("server"),
+//				Image:      pulumi.String("ubuntu-24.04"),
 //				ServerType: pulumi.String("cx23"),
-//				Location:   pulumi.String("fsn1"),
+//				Location:   pulumi.String("hel1"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			master, err := hcloud.NewFloatingIp(ctx, "master", &hcloud.FloatingIpArgs{
+//			mainFloatingIp, err := hcloud.NewFloatingIp(ctx, "main", &hcloud.FloatingIpArgs{
+//				Name:         pulumi.String("floating-ip"),
 //				Type:         pulumi.String("ipv4"),
-//				HomeLocation: pulumi.String("nbg1"),
+//				HomeLocation: pulumi.String("hel1"),
+//				Labels: pulumi.StringMap{
+//					"key": pulumi.String("value"),
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = hcloud.NewFloatingIpAssignment(ctx, "main", &hcloud.FloatingIpAssignmentArgs{
-//				FloatingIpId: master.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
-//				ServerId:     node1.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
+//				FloatingIpId: mainFloatingIp.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
+//				ServerId:     mainServer.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -61,7 +67,7 @@ import (
 //
 // ## Import
 //
-// Floating IP Assignments can be imported using the `floatingIpId`:
+// The `pulumi import` command can be used, for example:
 //
 // ```sh
 // $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -71,7 +77,7 @@ type FloatingIpAssignment struct {
 
 	// ID of the Floating IP.
 	FloatingIpId pulumi.IntOutput `pulumi:"floatingIpId"`
-	// Server to assign the Floating IP to.
+	// ID of the Server the Floating IP is assigned to.
 	ServerId pulumi.IntOutput `pulumi:"serverId"`
 }
 
@@ -113,14 +119,14 @@ func GetFloatingIpAssignment(ctx *pulumi.Context,
 type floatingIpAssignmentState struct {
 	// ID of the Floating IP.
 	FloatingIpId *int `pulumi:"floatingIpId"`
-	// Server to assign the Floating IP to.
+	// ID of the Server the Floating IP is assigned to.
 	ServerId *int `pulumi:"serverId"`
 }
 
 type FloatingIpAssignmentState struct {
 	// ID of the Floating IP.
 	FloatingIpId pulumi.IntPtrInput
-	// Server to assign the Floating IP to.
+	// ID of the Server the Floating IP is assigned to.
 	ServerId pulumi.IntPtrInput
 }
 
@@ -137,7 +143,7 @@ func FloatingIpAssignmentExists(ctx *pulumi.Context,
 type floatingIpAssignmentArgs struct {
 	// ID of the Floating IP.
 	FloatingIpId int `pulumi:"floatingIpId"`
-	// Server to assign the Floating IP to.
+	// ID of the Server the Floating IP is assigned to.
 	ServerId int `pulumi:"serverId"`
 }
 
@@ -145,7 +151,7 @@ type floatingIpAssignmentArgs struct {
 type FloatingIpAssignmentArgs struct {
 	// ID of the Floating IP.
 	FloatingIpId pulumi.IntInput
-	// Server to assign the Floating IP to.
+	// ID of the Server the Floating IP is assigned to.
 	ServerId pulumi.IntInput
 }
 
@@ -241,7 +247,7 @@ func (o FloatingIpAssignmentOutput) FloatingIpId() pulumi.IntOutput {
 	return o.ApplyT(func(v *FloatingIpAssignment) pulumi.IntOutput { return v.FloatingIpId }).(pulumi.IntOutput)
 }
 
-// Server to assign the Floating IP to.
+// ID of the Server the Floating IP is assigned to.
 func (o FloatingIpAssignmentOutput) ServerId() pulumi.IntOutput {
 	return o.ApplyT(func(v *FloatingIpAssignment) pulumi.IntOutput { return v.ServerId }).(pulumi.IntOutput)
 }

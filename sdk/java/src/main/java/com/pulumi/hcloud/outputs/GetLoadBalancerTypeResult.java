@@ -9,6 +9,8 @@ import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetLoadBalancerTypeResult {
@@ -26,7 +28,7 @@ public final class GetLoadBalancerTypeResult {
      * @return ID of the Load Balancer Type.
      * 
      */
-    private Integer id;
+    private @Nullable Integer id;
     /**
      * @return Whether the Load Balancer Type is deprecated.
      * 
@@ -56,7 +58,7 @@ public final class GetLoadBalancerTypeResult {
      * @return Name of the Load Balancer Type.
      * 
      */
-    private String name;
+    private @Nullable String name;
     /**
      * @return Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.
      * 
@@ -82,8 +84,8 @@ public final class GetLoadBalancerTypeResult {
      * @return ID of the Load Balancer Type.
      * 
      */
-    public Integer id() {
-        return this.id;
+    public Optional<Integer> id() {
+        return Optional.ofNullable(this.id);
     }
     /**
      * @return Whether the Load Balancer Type is deprecated.
@@ -124,8 +126,8 @@ public final class GetLoadBalancerTypeResult {
      * @return Name of the Load Balancer Type.
      * 
      */
-    public String name() {
-        return this.name;
+    public Optional<String> name() {
+        return Optional.ofNullable(this.name);
     }
     /**
      * @return Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.
@@ -146,13 +148,13 @@ public final class GetLoadBalancerTypeResult {
     public static final class Builder {
         private String deprecationAnnounced;
         private String description;
-        private Integer id;
+        private @Nullable Integer id;
         private Boolean isDeprecated;
         private Integer maxAssignedCertificates;
         private Integer maxConnections;
         private Integer maxServices;
         private Integer maxTargets;
-        private String name;
+        private @Nullable String name;
         private String unavailableAfter;
         public Builder() {}
         public Builder(GetLoadBalancerTypeResult defaults) {
@@ -186,10 +188,8 @@ public final class GetLoadBalancerTypeResult {
             return this;
         }
         @CustomType.Setter
-        public Builder id(Integer id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetLoadBalancerTypeResult", "id");
-            }
+        public Builder id(@Nullable Integer id) {
+
             this.id = id;
             return this;
         }
@@ -234,10 +234,8 @@ public final class GetLoadBalancerTypeResult {
             return this;
         }
         @CustomType.Setter
-        public Builder name(String name) {
-            if (name == null) {
-              throw new MissingRequiredPropertyException("GetLoadBalancerTypeResult", "name");
-            }
+        public Builder name(@Nullable String name) {
+
             this.name = name;
             return this;
         }

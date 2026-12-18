@@ -14,7 +14,9 @@ import java.lang.Integer;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+ * Provides a Hetzner Cloud Floating IP Assignment resource.
+ * 
+ * See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  * 
  * ## Example Usage
  * 
@@ -44,21 +46,23 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var node1 = new Server("node1", ServerArgs.builder()
- *             .name("node1")
- *             .image("debian-12")
+ *         var mainServer = new Server("mainServer", ServerArgs.builder()
+ *             .name("server")
+ *             .image("ubuntu-24.04")
  *             .serverType("cx23")
- *             .location("fsn1")
+ *             .location("hel1")
  *             .build());
  * 
- *         var master = new FloatingIp("master", FloatingIpArgs.builder()
+ *         var mainFloatingIp = new FloatingIp("mainFloatingIp", FloatingIpArgs.builder()
+ *             .name("floating-ip")
  *             .type("ipv4")
- *             .homeLocation("nbg1")
+ *             .homeLocation("hel1")
+ *             .labels(Map.of("key", "value"))
  *             .build());
  * 
  *         var main = new FloatingIpAssignment("main", FloatingIpAssignmentArgs.builder()
- *             .floatingIpId(master.id())
- *             .serverId(node1.id())
+ *             .floatingIpId(mainFloatingIp.id())
+ *             .serverId(mainServer.id())
  *             .build());
  * 
  *     }
@@ -68,7 +72,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Floating IP Assignments can be imported using the `floatingIpId`:
+ * The `pulumi import` command can be used, for example:
  * 
  * ```sh
  * $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example &#34;$FLOATING_IP_ID&#34;
@@ -92,14 +96,14 @@ public class FloatingIpAssignment extends com.pulumi.resources.CustomResource {
         return this.floatingIpId;
     }
     /**
-     * Server to assign the Floating IP to.
+     * ID of the Server the Floating IP is assigned to.
      * 
      */
     @Export(name="serverId", refs={Integer.class}, tree="[0]")
     private Output<Integer> serverId;
 
     /**
-     * @return Server to assign the Floating IP to.
+     * @return ID of the Server the Floating IP is assigned to.
      * 
      */
     public Output<Integer> serverId() {

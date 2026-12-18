@@ -25,7 +25,7 @@ class FloatingIpAssignmentArgs:
         The set of arguments for constructing a FloatingIpAssignment resource.
 
         :param pulumi.Input[_builtins.int] floating_ip_id: ID of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to.
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP is assigned to.
         """
         pulumi.set(__self__, "floating_ip_id", floating_ip_id)
         pulumi.set(__self__, "server_id", server_id)
@@ -46,7 +46,7 @@ class FloatingIpAssignmentArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[_builtins.int]:
         """
-        Server to assign the Floating IP to.
+        ID of the Server the Floating IP is assigned to.
         """
         return pulumi.get(self, "server_id")
 
@@ -64,7 +64,7 @@ class _FloatingIpAssignmentState:
         Input properties used for looking up and filtering FloatingIpAssignment resources.
 
         :param pulumi.Input[_builtins.int] floating_ip_id: ID of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to.
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP is assigned to.
         """
         if floating_ip_id is not None:
             pulumi.set(__self__, "floating_ip_id", floating_ip_id)
@@ -87,7 +87,7 @@ class _FloatingIpAssignmentState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Server to assign the Floating IP to.
+        ID of the Server the Floating IP is assigned to.
         """
         return pulumi.get(self, "server_id")
 
@@ -106,7 +106,9 @@ class FloatingIpAssignment(pulumi.CustomResource):
                  server_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+        Provides a Hetzner Cloud Floating IP Assignment resource.
+
+        See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
         ## Example Usage
 
@@ -114,22 +116,26 @@ class FloatingIpAssignment(pulumi.CustomResource):
         import pulumi
         import pulumi_hcloud as hcloud
 
-        node1 = hcloud.Server("node1",
-            name="node1",
-            image="debian-12",
+        main_server = hcloud.Server("main",
+            name="server",
+            image="ubuntu-24.04",
             server_type="cx23",
-            location="fsn1")
-        master = hcloud.FloatingIp("master",
+            location="hel1")
+        main_floating_ip = hcloud.FloatingIp("main",
+            name="floating-ip",
             type="ipv4",
-            home_location="nbg1")
+            home_location="hel1",
+            labels={
+                "key": "value",
+            })
         main = hcloud.FloatingIpAssignment("main",
-            floating_ip_id=master.id.apply(lambda x: int(x)),
-            server_id=node1.id.apply(lambda x: int(x)))
+            floating_ip_id=main_floating_ip.id.apply(lambda x: int(x)),
+            server_id=main_server.id.apply(lambda x: int(x)))
         ```
 
         ## Import
 
-        Floating IP Assignments can be imported using the `floating_ip_id`:
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -139,7 +145,7 @@ class FloatingIpAssignment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] floating_ip_id: ID of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to.
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP is assigned to.
         """
         ...
     @overload
@@ -148,7 +154,9 @@ class FloatingIpAssignment(pulumi.CustomResource):
                  args: FloatingIpAssignmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+        Provides a Hetzner Cloud Floating IP Assignment resource.
+
+        See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
         ## Example Usage
 
@@ -156,22 +164,26 @@ class FloatingIpAssignment(pulumi.CustomResource):
         import pulumi
         import pulumi_hcloud as hcloud
 
-        node1 = hcloud.Server("node1",
-            name="node1",
-            image="debian-12",
+        main_server = hcloud.Server("main",
+            name="server",
+            image="ubuntu-24.04",
             server_type="cx23",
-            location="fsn1")
-        master = hcloud.FloatingIp("master",
+            location="hel1")
+        main_floating_ip = hcloud.FloatingIp("main",
+            name="floating-ip",
             type="ipv4",
-            home_location="nbg1")
+            home_location="hel1",
+            labels={
+                "key": "value",
+            })
         main = hcloud.FloatingIpAssignment("main",
-            floating_ip_id=master.id.apply(lambda x: int(x)),
-            server_id=node1.id.apply(lambda x: int(x)))
+            floating_ip_id=main_floating_ip.id.apply(lambda x: int(x)),
+            server_id=main_server.id.apply(lambda x: int(x)))
         ```
 
         ## Import
 
-        Floating IP Assignments can be imported using the `floating_ip_id`:
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -230,7 +242,7 @@ class FloatingIpAssignment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] floating_ip_id: ID of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to.
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP is assigned to.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -262,7 +274,7 @@ class FloatingIpAssignment(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Server to assign the Floating IP to.
+        ID of the Server the Floating IP is assigned to.
         """
         return pulumi.get(self, "server_id")
 

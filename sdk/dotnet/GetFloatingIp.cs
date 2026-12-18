@@ -14,16 +14,9 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Provides details about a Hetzner Cloud Floating IP.
         /// 
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
-        /// 
-        /// # Data Source: hcloud.FloatingIp
-        /// 
-        /// Provides details about a Hetzner Cloud Floating IP.
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-        /// 
-        /// ### Additional Examples
         /// 
         /// ```csharp
         /// using System.Collections.Generic;
@@ -62,16 +55,9 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Provides details about a Hetzner Cloud Floating IP.
         /// 
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
-        /// 
-        /// # Data Source: hcloud.FloatingIp
-        /// 
-        /// Provides details about a Hetzner Cloud Floating IP.
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-        /// 
-        /// ### Additional Examples
         /// 
         /// ```csharp
         /// using System.Collections.Generic;
@@ -110,16 +96,9 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Provides details about a Hetzner Cloud Floating IP.
         /// 
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+        /// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
         /// 
         /// ## Example Usage
-        /// 
-        /// # Data Source: hcloud.FloatingIp
-        /// 
-        /// Provides details about a Hetzner Cloud Floating IP.
-        /// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-        /// 
-        /// ### Additional Examples
         /// 
         /// ```csharp
         /// using System.Collections.Generic;
@@ -177,12 +156,15 @@ namespace Pulumi.HCloud
         [Input("name")]
         public string? Name { get; set; }
 
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        /// </summary>
         [Input("selector")]
         [Obsolete(@"Please use the WithSelector property instead.")]
         public string? Selector { get; set; }
 
         /// <summary>
-        /// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("withSelector")]
         public string? WithSelector { get; set; }
@@ -213,12 +195,15 @@ namespace Pulumi.HCloud
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        /// </summary>
         [Input("selector")]
         [Obsolete(@"Please use the WithSelector property instead.")]
         public Input<string>? Selector { get; set; }
 
         /// <summary>
-        /// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
         /// </summary>
         [Input("withSelector")]
         public Input<string>? WithSelector { get; set; }
@@ -234,47 +219,53 @@ namespace Pulumi.HCloud
     public sealed class GetFloatingIpResult
     {
         /// <summary>
-        /// (bool) Whether delete protection is enabled.
+        /// Whether delete protection is enabled.
         /// </summary>
         public readonly bool DeleteProtection;
         /// <summary>
-        /// (string) Description of the Floating IP.
+        /// Description of the Floating IP.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// (string) Home location.
+        /// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `ServerId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
         /// </summary>
         public readonly string HomeLocation;
         /// <summary>
-        /// (int) Unique ID of the Floating IP.
+        /// ID of the Floating IP.
         /// </summary>
-        public readonly int Id;
+        public readonly int? Id;
         /// <summary>
-        /// (string) IP Address of the Floating IP.
+        /// IP address of the Floating IP.
         /// </summary>
-        public readonly string IpAddress;
+        public readonly string? IpAddress;
         /// <summary>
-        /// (string) IPv6 subnet. (Only set if `Type` is `Ipv6`)
+        /// IP network of the Floating IP for IPv6 addresses. Only set if `Type` is `Ipv6`.
         /// </summary>
         public readonly string IpNetwork;
         /// <summary>
-        /// (map) User-defined labels (key-value pairs).
+        /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
         /// <summary>
-        /// (string) Name of the Floating IP.
+        /// Name of the Floating IP.
         /// </summary>
         public readonly string? Name;
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        /// </summary>
         [Obsolete(@"Please use the WithSelector property instead.")]
         public readonly string? Selector;
         /// <summary>
-        /// (int) Server to assign the Floating IP is assigned to.
+        /// ID of the Server the Floating IP should be assigned to. Optional if `HomeLocation` attribute is passed.
         /// </summary>
         public readonly int ServerId;
         /// <summary>
-        /// (string) Type of the Floating IP.
+        /// Type of the Floating IP (`Ipv4` or `Ipv6`).
         /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        /// </summary>
         public readonly string? WithSelector;
 
         [OutputConstructor]
@@ -285,9 +276,9 @@ namespace Pulumi.HCloud
 
             string homeLocation,
 
-            int id,
+            int? id,
 
-            string ipAddress,
+            string? ipAddress,
 
             string ipNetwork,
 

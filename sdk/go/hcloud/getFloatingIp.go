@@ -13,16 +13,9 @@ import (
 
 // Provides details about a Hetzner Cloud Floating IP.
 //
-// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+// See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 //
 // ## Example Usage
-//
-// # Data Source: FloatingIp
-//
-// Provides details about a Hetzner Cloud Floating IP.
-// This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-//
-// ### Additional Examples
 //
 // ```go
 // package main
@@ -85,36 +78,41 @@ type LookupFloatingIpArgs struct {
 	IpAddress *string `pulumi:"ipAddress"`
 	// Name of the Floating IP.
 	Name *string `pulumi:"name"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+	//
 	// Deprecated: Please use the withSelector property instead.
 	Selector *string `pulumi:"selector"`
-	// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
 	WithSelector *string `pulumi:"withSelector"`
 }
 
 // A collection of values returned by getFloatingIp.
 type LookupFloatingIpResult struct {
-	// (bool) Whether delete protection is enabled.
+	// Whether delete protection is enabled.
 	DeleteProtection bool `pulumi:"deleteProtection"`
-	// (string) Description of the Floating IP.
+	// Description of the Floating IP.
 	Description string `pulumi:"description"`
-	// (string) Home location.
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation string `pulumi:"homeLocation"`
-	// (int) Unique ID of the Floating IP.
-	Id int `pulumi:"id"`
-	// (string) IP Address of the Floating IP.
-	IpAddress string `pulumi:"ipAddress"`
-	// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+	// ID of the Floating IP.
+	Id *int `pulumi:"id"`
+	// IP address of the Floating IP.
+	IpAddress *string `pulumi:"ipAddress"`
+	// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 	IpNetwork string `pulumi:"ipNetwork"`
-	// (map) User-defined labels (key-value pairs).
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels map[string]string `pulumi:"labels"`
-	// (string) Name of the Floating IP.
+	// Name of the Floating IP.
 	Name *string `pulumi:"name"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+	//
 	// Deprecated: Please use the withSelector property instead.
 	Selector *string `pulumi:"selector"`
-	// (int) Server to assign the Floating IP is assigned to.
+	// ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
 	ServerId int `pulumi:"serverId"`
-	// (string) Type of the Floating IP.
-	Type         string  `pulumi:"type"`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
+	Type string `pulumi:"type"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
 	WithSelector *string `pulumi:"withSelector"`
 }
 
@@ -131,9 +129,11 @@ type LookupFloatingIpOutputArgs struct {
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
 	// Name of the Floating IP.
 	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+	//
 	// Deprecated: Please use the withSelector property instead.
 	Selector pulumi.StringPtrInput `pulumi:"selector"`
-	// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+	// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
 	WithSelector pulumi.StringPtrInput `pulumi:"withSelector"`
 }
 
@@ -156,61 +156,64 @@ func (o LookupFloatingIpResultOutput) ToLookupFloatingIpResultOutputWithContext(
 	return o
 }
 
-// (bool) Whether delete protection is enabled.
+// Whether delete protection is enabled.
 func (o LookupFloatingIpResultOutput) DeleteProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) bool { return v.DeleteProtection }).(pulumi.BoolOutput)
 }
 
-// (string) Description of the Floating IP.
+// Description of the Floating IP.
 func (o LookupFloatingIpResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (string) Home location.
+// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 func (o LookupFloatingIpResultOutput) HomeLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) string { return v.HomeLocation }).(pulumi.StringOutput)
 }
 
-// (int) Unique ID of the Floating IP.
-func (o LookupFloatingIpResultOutput) Id() pulumi.IntOutput {
-	return o.ApplyT(func(v LookupFloatingIpResult) int { return v.Id }).(pulumi.IntOutput)
+// ID of the Floating IP.
+func (o LookupFloatingIpResultOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupFloatingIpResult) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
 
-// (string) IP Address of the Floating IP.
-func (o LookupFloatingIpResultOutput) IpAddress() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupFloatingIpResult) string { return v.IpAddress }).(pulumi.StringOutput)
+// IP address of the Floating IP.
+func (o LookupFloatingIpResultOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupFloatingIpResult) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 func (o LookupFloatingIpResultOutput) IpNetwork() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) string { return v.IpNetwork }).(pulumi.StringOutput)
 }
 
-// (map) User-defined labels (key-value pairs).
+// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 func (o LookupFloatingIpResultOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
-// (string) Name of the Floating IP.
+// Name of the Floating IP.
 func (o LookupFloatingIpResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+//
 // Deprecated: Please use the withSelector property instead.
 func (o LookupFloatingIpResultOutput) Selector() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) *string { return v.Selector }).(pulumi.StringPtrOutput)
 }
 
-// (int) Server to assign the Floating IP is assigned to.
+// ID of the Server the Floating IP should be assigned to. Optional if `homeLocation` attribute is passed.
 func (o LookupFloatingIpResultOutput) ServerId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) int { return v.ServerId }).(pulumi.IntOutput)
 }
 
-// (string) Type of the Floating IP.
+// Type of the Floating IP (`ipv4` or `ipv6`).
 func (o LookupFloatingIpResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
 func (o LookupFloatingIpResultOutput) WithSelector() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupFloatingIpResult) *string { return v.WithSelector }).(pulumi.StringPtrOutput)
 }

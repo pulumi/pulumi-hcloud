@@ -10,7 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.HCloud
 {
     /// <summary>
-    /// Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+    /// Provides a Hetzner Cloud Floating IP Assignment resource.
+    /// 
+    /// See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
     /// 
     /// ## Example Usage
     /// 
@@ -22,24 +24,29 @@ namespace Pulumi.HCloud
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var node1 = new HCloud.Server("node1", new()
+    ///     var mainServer = new HCloud.Server("main", new()
     ///     {
-    ///         Name = "node1",
-    ///         Image = "debian-12",
+    ///         Name = "server",
+    ///         Image = "ubuntu-24.04",
     ///         ServerType = "cx23",
-    ///         Location = "fsn1",
+    ///         Location = "hel1",
     ///     });
     /// 
-    ///     var master = new HCloud.FloatingIp("master", new()
+    ///     var mainFloatingIp = new HCloud.FloatingIp("main", new()
     ///     {
+    ///         Name = "floating-ip",
     ///         Type = "ipv4",
-    ///         HomeLocation = "nbg1",
+    ///         HomeLocation = "hel1",
+    ///         Labels = 
+    ///         {
+    ///             { "key", "value" },
+    ///         },
     ///     });
     /// 
     ///     var main = new HCloud.FloatingIpAssignment("main", new()
     ///     {
-    ///         FloatingIpId = master.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
-    ///         ServerId = node1.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///         FloatingIpId = mainFloatingIp.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///         ServerId = mainServer.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///     });
     /// 
     /// });
@@ -47,7 +54,7 @@ namespace Pulumi.HCloud
     /// 
     /// ## Import
     /// 
-    /// Floating IP Assignments can be imported using the `FloatingIpId`:
+    /// The `pulumi import` command can be used, for example:
     /// 
     /// ```sh
     /// $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -63,7 +70,7 @@ namespace Pulumi.HCloud
         public Output<int> FloatingIpId { get; private set; } = null!;
 
         /// <summary>
-        /// Server to assign the Floating IP to.
+        /// ID of the Server the Floating IP is assigned to.
         /// </summary>
         [Output("serverId")]
         public Output<int> ServerId { get; private set; } = null!;
@@ -121,7 +128,7 @@ namespace Pulumi.HCloud
         public Input<int> FloatingIpId { get; set; } = null!;
 
         /// <summary>
-        /// Server to assign the Floating IP to.
+        /// ID of the Server the Floating IP is assigned to.
         /// </summary>
         [Input("serverId", required: true)]
         public Input<int> ServerId { get; set; } = null!;
@@ -141,7 +148,7 @@ namespace Pulumi.HCloud
         public Input<int>? FloatingIpId { get; set; }
 
         /// <summary>
-        /// Server to assign the Floating IP to.
+        /// ID of the Server the Floating IP is assigned to.
         /// </summary>
         [Input("serverId")]
         public Input<int>? ServerId { get; set; }
