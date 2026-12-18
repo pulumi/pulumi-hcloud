@@ -803,37 +803,47 @@
         "hcloud:index/getFloatingIpsFloatingIp:getFloatingIpsFloatingIp": {
             "properties": {
                 "deleteProtection": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Whether delete protection is enabled.\n"
                 },
                 "description": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Description of the Floating IP.\n"
                 },
                 "homeLocation": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Name of the Location for the Floating IP (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.\n"
                 },
                 "id": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "ID of the Floating IP.\n"
                 },
                 "ipAddress": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "IP address of the Floating IP.\n"
                 },
                 "ipNetwork": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "IP network of the Floating IP for IPv6 addresses. Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e.\n"
                 },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
-                    }
+                    },
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
                 },
                 "name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Name of the Floating IP.\n"
                 },
                 "serverId": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "ID of the Server the Floating IP should be assigned to. Optional if \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e attribute is passed.\n"
                 },
                 "type": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Type of the Floating IP (\u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e).\n"
                 }
             },
             "type": "object",
@@ -845,6 +855,7 @@
                 "ipAddress",
                 "ipNetwork",
                 "labels",
+                "name",
                 "serverId",
                 "type"
             ],
@@ -3538,11 +3549,11 @@
             }
         },
         "hcloud:index/floatingIp:FloatingIp": {
-            "description": "Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst node1 = new hcloud.Server(\"node1\", {\n    name: \"node1\",\n    image: \"debian-12\",\n    serverType: \"cx23\",\n});\nconst master = new hcloud.FloatingIp(\"master\", {\n    type: \"ipv4\",\n    serverId: node1.id.apply(x =\u003eNumber(x)),\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nnode1 = hcloud.Server(\"node1\",\n    name=\"node1\",\n    image=\"debian-12\",\n    server_type=\"cx23\")\nmaster = hcloud.FloatingIp(\"master\",\n    type=\"ipv4\",\n    server_id=node1.id.apply(lambda x: int(x)))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var node1 = new HCloud.Server(\"node1\", new()\n    {\n        Name = \"node1\",\n        Image = \"debian-12\",\n        ServerType = \"cx23\",\n    });\n\n    var master = new HCloud.FloatingIp(\"master\", new()\n    {\n        Type = \"ipv4\",\n        ServerId = node1.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"strconv\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tnode1, err := hcloud.NewServer(ctx, \"node1\", \u0026hcloud.ServerArgs{\n\t\t\tName:       pulumi.String(\"node1\"),\n\t\t\tImage:      pulumi.String(\"debian-12\"),\n\t\t\tServerType: pulumi.String(\"cx23\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewFloatingIp(ctx, \"master\", \u0026hcloud.FloatingIpArgs{\n\t\t\tType:     pulumi.String(\"ipv4\"),\n\t\t\tServerId: node1.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\nresource \"hcloud_server\" \"node1\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name        = \"node1\"\n  image       = \"debian-12\"\n  server_type = \"cx23\"\n}\nresource \"hcloud_floating_ip\" \"master\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  type      = \"ipv4\"\n  server_id = hcloud_server.node1.id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.Server;\nimport com.pulumi.hcloud.ServerArgs;\nimport com.pulumi.hcloud.FloatingIp;\nimport com.pulumi.hcloud.FloatingIpArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var node1 = new Server(\"node1\", ServerArgs.builder()\n            .name(\"node1\")\n            .image(\"debian-12\")\n            .serverType(\"cx23\")\n            .build());\n\n        var master = new FloatingIp(\"master\", FloatingIpArgs.builder()\n            .type(\"ipv4\")\n            .serverId(node1.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  node1:\n    type: hcloud:Server\n    properties:\n      name: node1\n      image: debian-12\n      serverType: cx23\n  master:\n    type: hcloud:FloatingIp\n    properties:\n      type: ipv4\n      serverId: ${node1.id}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nFloating IPs can be imported using its \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e:\n\n```sh\n$ pulumi import hcloud:index/floatingIp:FloatingIp example \"$FLOATING_IP_ID\"\n```\n\n",
+            "description": "Provides a Hetzner Cloud Floating IP resource.\n\nSee the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst main = new hcloud.Server(\"main\", {\n    name: \"server\",\n    image: \"ubuntu-24.04\",\n    serverType: \"cx23\",\n    location: \"hel1\",\n});\nconst mainFloatingIp = new hcloud.FloatingIp(\"main\", {\n    name: \"floating-ip\",\n    type: \"ipv4\",\n    homeLocation: \"hel1\",\n    labels: {\n        key: \"value\",\n    },\n    serverId: main.id.apply(x =\u003eNumber(x)),\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nmain = hcloud.Server(\"main\",\n    name=\"server\",\n    image=\"ubuntu-24.04\",\n    server_type=\"cx23\",\n    location=\"hel1\")\nmain_floating_ip = hcloud.FloatingIp(\"main\",\n    name=\"floating-ip\",\n    type=\"ipv4\",\n    home_location=\"hel1\",\n    labels={\n        \"key\": \"value\",\n    },\n    server_id=main.id.apply(lambda x: int(x)))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var main = new HCloud.Server(\"main\", new()\n    {\n        Name = \"server\",\n        Image = \"ubuntu-24.04\",\n        ServerType = \"cx23\",\n        Location = \"hel1\",\n    });\n\n    var mainFloatingIp = new HCloud.FloatingIp(\"main\", new()\n    {\n        Name = \"floating-ip\",\n        Type = \"ipv4\",\n        HomeLocation = \"hel1\",\n        Labels = \n        {\n            { \"key\", \"value\" },\n        },\n        ServerId = main.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"strconv\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmain, err := hcloud.NewServer(ctx, \"main\", \u0026hcloud.ServerArgs{\n\t\t\tName:       pulumi.String(\"server\"),\n\t\t\tImage:      pulumi.String(\"ubuntu-24.04\"),\n\t\t\tServerType: pulumi.String(\"cx23\"),\n\t\t\tLocation:   pulumi.String(\"hel1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewFloatingIp(ctx, \"main\", \u0026hcloud.FloatingIpArgs{\n\t\t\tName:         pulumi.String(\"floating-ip\"),\n\t\t\tType:         pulumi.String(\"ipv4\"),\n\t\t\tHomeLocation: pulumi.String(\"hel1\"),\n\t\t\tLabels: pulumi.StringMap{\n\t\t\t\t\"key\": pulumi.String(\"value\"),\n\t\t\t},\n\t\t\tServerId: main.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\nresource \"hcloud_server\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name        = \"server\"\n  image       = \"ubuntu-24.04\"\n  server_type = \"cx23\"\n  location    = \"hel1\"\n}\nresource \"hcloud_floating_ip\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name          = \"floating-ip\"\n  type          = \"ipv4\"\n  home_location = \"hel1\"\n  labels = {\n    \"key\" = \"value\"\n  }\n  server_id = hcloud_server.main.id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.Server;\nimport com.pulumi.hcloud.ServerArgs;\nimport com.pulumi.hcloud.FloatingIp;\nimport com.pulumi.hcloud.FloatingIpArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var main = new Server(\"main\", ServerArgs.builder()\n            .name(\"server\")\n            .image(\"ubuntu-24.04\")\n            .serverType(\"cx23\")\n            .location(\"hel1\")\n            .build());\n\n        var mainFloatingIp = new FloatingIp(\"mainFloatingIp\", FloatingIpArgs.builder()\n            .name(\"floating-ip\")\n            .type(\"ipv4\")\n            .homeLocation(\"hel1\")\n            .labels(Map.of(\"key\", \"value\"))\n            .serverId(main.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:Server\n    properties:\n      name: server\n      image: ubuntu-24.04\n      serverType: cx23\n      location: hel1\n  mainFloatingIp:\n    type: hcloud:FloatingIp\n    name: main\n    properties:\n      name: floating-ip\n      type: ipv4\n      homeLocation: hel1\n      labels:\n        key: value\n      serverId: ${main.id}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import hcloud:index/floatingIp:FloatingIp example \"$FLOATING_IP_ID\"\n```\n\n",
             "properties": {
                 "deleteProtection": {
                     "type": "boolean",
-                    "description": "Enable or disable delete protection. See \"Delete Protection\" in the Provider Docs for details.\n"
+                    "description": "Whether delete protection is enabled.\n"
                 },
                 "description": {
                     "type": "string",
@@ -3550,22 +3561,22 @@
                 },
                 "homeLocation": {
                     "type": "string",
-                    "description": "Name of home location (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e argument is passed.\n"
+                    "description": "Name of the Location for the Floating IP (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.\n"
                 },
                 "ipAddress": {
                     "type": "string",
-                    "description": "(string) IP Address of the Floating IP.\n"
+                    "description": "IP address of the Floating IP.\n"
                 },
                 "ipNetwork": {
                     "type": "string",
-                    "description": "(string) IPv6 subnet. (Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e)\n"
+                    "description": "IP network of the Floating IP for IPv6 addresses. Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e.\n"
                 },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "User-defined labels (key-value pairs) should be created with.\n"
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
                 },
                 "name": {
                     "type": "string",
@@ -3573,17 +3584,20 @@
                 },
                 "serverId": {
                     "type": "integer",
-                    "description": "Server to assign the Floating IP to. Optional if \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e argument is passed.\n"
+                    "description": "ID of the Server the Floating IP should be assigned to. Optional if the \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e attribute is passed.\n"
                 },
                 "type": {
                     "type": "string",
-                    "description": "Type of the Floating IP. \u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e\n"
+                    "description": "Type of the Floating IP (\u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e).\n"
                 }
             },
             "required": [
+                "deleteProtection",
+                "description",
                 "homeLocation",
                 "ipAddress",
                 "ipNetwork",
+                "labels",
                 "name",
                 "serverId",
                 "type"
@@ -3591,7 +3605,7 @@
             "inputProperties": {
                 "deleteProtection": {
                     "type": "boolean",
-                    "description": "Enable or disable delete protection. See \"Delete Protection\" in the Provider Docs for details.\n"
+                    "description": "Whether delete protection is enabled.\n"
                 },
                 "description": {
                     "type": "string",
@@ -3599,15 +3613,14 @@
                 },
                 "homeLocation": {
                     "type": "string",
-                    "description": "Name of home location (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e argument is passed.\n",
-                    "willReplaceOnChanges": true
+                    "description": "Name of the Location for the Floating IP (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.\n"
                 },
                 "labels": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "User-defined labels (key-value pairs) should be created with.\n"
+                    "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
                 },
                 "name": {
                     "type": "string",
@@ -3615,12 +3628,11 @@
                 },
                 "serverId": {
                     "type": "integer",
-                    "description": "Server to assign the Floating IP to. Optional if \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e argument is passed.\n"
+                    "description": "ID of the Server the Floating IP should be assigned to. Optional if the \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e attribute is passed.\n"
                 },
                 "type": {
                     "type": "string",
-                    "description": "Type of the Floating IP. \u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e\n",
-                    "willReplaceOnChanges": true
+                    "description": "Type of the Floating IP (\u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e).\n"
                 }
             },
             "requiredInputs": [
@@ -3631,7 +3643,7 @@
                 "properties": {
                     "deleteProtection": {
                         "type": "boolean",
-                        "description": "Enable or disable delete protection. See \"Delete Protection\" in the Provider Docs for details.\n"
+                        "description": "Whether delete protection is enabled.\n"
                     },
                     "description": {
                         "type": "string",
@@ -3639,23 +3651,22 @@
                     },
                     "homeLocation": {
                         "type": "string",
-                        "description": "Name of home location (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e argument is passed.\n",
-                        "willReplaceOnChanges": true
+                        "description": "Name of the Location for the Floating IP (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.\n"
                     },
                     "ipAddress": {
                         "type": "string",
-                        "description": "(string) IP Address of the Floating IP.\n"
+                        "description": "IP address of the Floating IP.\n"
                     },
                     "ipNetwork": {
                         "type": "string",
-                        "description": "(string) IPv6 subnet. (Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e)\n"
+                        "description": "IP network of the Floating IP for IPv6 addresses. Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e.\n"
                     },
                     "labels": {
                         "type": "object",
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "User-defined labels (key-value pairs) should be created with.\n"
+                        "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n"
                     },
                     "name": {
                         "type": "string",
@@ -3663,19 +3674,18 @@
                     },
                     "serverId": {
                         "type": "integer",
-                        "description": "Server to assign the Floating IP to. Optional if \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e argument is passed.\n"
+                        "description": "ID of the Server the Floating IP should be assigned to. Optional if the \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e attribute is passed.\n"
                     },
                     "type": {
                         "type": "string",
-                        "description": "Type of the Floating IP. \u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e\n",
-                        "willReplaceOnChanges": true
+                        "description": "Type of the Floating IP (\u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e).\n"
                     }
                 },
                 "type": "object"
             }
         },
         "hcloud:index/floatingIpAssignment:FloatingIpAssignment": {
-            "description": "Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst node1 = new hcloud.Server(\"node1\", {\n    name: \"node1\",\n    image: \"debian-12\",\n    serverType: \"cx23\",\n    location: \"fsn1\",\n});\nconst master = new hcloud.FloatingIp(\"master\", {\n    type: \"ipv4\",\n    homeLocation: \"nbg1\",\n});\nconst main = new hcloud.FloatingIpAssignment(\"main\", {\n    floatingIpId: master.id.apply(x =\u003eNumber(x)),\n    serverId: node1.id.apply(x =\u003eNumber(x)),\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nnode1 = hcloud.Server(\"node1\",\n    name=\"node1\",\n    image=\"debian-12\",\n    server_type=\"cx23\",\n    location=\"fsn1\")\nmaster = hcloud.FloatingIp(\"master\",\n    type=\"ipv4\",\n    home_location=\"nbg1\")\nmain = hcloud.FloatingIpAssignment(\"main\",\n    floating_ip_id=master.id.apply(lambda x: int(x)),\n    server_id=node1.id.apply(lambda x: int(x)))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var node1 = new HCloud.Server(\"node1\", new()\n    {\n        Name = \"node1\",\n        Image = \"debian-12\",\n        ServerType = \"cx23\",\n        Location = \"fsn1\",\n    });\n\n    var master = new HCloud.FloatingIp(\"master\", new()\n    {\n        Type = \"ipv4\",\n        HomeLocation = \"nbg1\",\n    });\n\n    var main = new HCloud.FloatingIpAssignment(\"main\", new()\n    {\n        FloatingIpId = master.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n        ServerId = node1.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"strconv\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tnode1, err := hcloud.NewServer(ctx, \"node1\", \u0026hcloud.ServerArgs{\n\t\t\tName:       pulumi.String(\"node1\"),\n\t\t\tImage:      pulumi.String(\"debian-12\"),\n\t\t\tServerType: pulumi.String(\"cx23\"),\n\t\t\tLocation:   pulumi.String(\"fsn1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tmaster, err := hcloud.NewFloatingIp(ctx, \"master\", \u0026hcloud.FloatingIpArgs{\n\t\t\tType:         pulumi.String(\"ipv4\"),\n\t\t\tHomeLocation: pulumi.String(\"nbg1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewFloatingIpAssignment(ctx, \"main\", \u0026hcloud.FloatingIpAssignmentArgs{\n\t\t\tFloatingIpId: master.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t\tServerId:     node1.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\nresource \"hcloud_floating_ip_assignment\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  floating_ip_id = hcloud_floating_ip.master.id\n  server_id      = hcloud_server.node1.id\n}\nresource \"hcloud_server\" \"node1\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name        = \"node1\"\n  image       = \"debian-12\"\n  server_type = \"cx23\"\n  location    = \"fsn1\"\n}\nresource \"hcloud_floating_ip\" \"master\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  type          = \"ipv4\"\n  home_location = \"nbg1\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.Server;\nimport com.pulumi.hcloud.ServerArgs;\nimport com.pulumi.hcloud.FloatingIp;\nimport com.pulumi.hcloud.FloatingIpArgs;\nimport com.pulumi.hcloud.FloatingIpAssignment;\nimport com.pulumi.hcloud.FloatingIpAssignmentArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var node1 = new Server(\"node1\", ServerArgs.builder()\n            .name(\"node1\")\n            .image(\"debian-12\")\n            .serverType(\"cx23\")\n            .location(\"fsn1\")\n            .build());\n\n        var master = new FloatingIp(\"master\", FloatingIpArgs.builder()\n            .type(\"ipv4\")\n            .homeLocation(\"nbg1\")\n            .build());\n\n        var main = new FloatingIpAssignment(\"main\", FloatingIpAssignmentArgs.builder()\n            .floatingIpId(master.id())\n            .serverId(node1.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:FloatingIpAssignment\n    properties:\n      floatingIpId: ${master.id}\n      serverId: ${node1.id}\n  node1:\n    type: hcloud:Server\n    properties:\n      name: node1\n      image: debian-12\n      serverType: cx23\n      location: fsn1\n  master:\n    type: hcloud:FloatingIp\n    properties:\n      type: ipv4\n      homeLocation: nbg1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nFloating IP Assignments can be imported using the \u003cspan pulumi-lang-nodejs=\"`floatingIpId`\" pulumi-lang-dotnet=\"`FloatingIpId`\" pulumi-lang-go=\"`floatingIpId`\" pulumi-lang-python=\"`floating_ip_id`\" pulumi-lang-yaml=\"`floatingIpId`\" pulumi-lang-java=\"`floatingIpId`\" pulumi-lang-hcl=\"`floating_ip_id`\"\u003e`floatingIpId`\u003c/span\u003e:\n\n```sh\n$ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example \"$FLOATING_IP_ID\"\n```\n\n",
+            "description": "Provides a Hetzner Cloud Floating IP Assignment resource.\n\nSee the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst mainServer = new hcloud.Server(\"main\", {\n    name: \"server\",\n    image: \"ubuntu-24.04\",\n    serverType: \"cx23\",\n    location: \"hel1\",\n});\nconst mainFloatingIp = new hcloud.FloatingIp(\"main\", {\n    name: \"floating-ip\",\n    type: \"ipv4\",\n    homeLocation: \"hel1\",\n    labels: {\n        key: \"value\",\n    },\n});\nconst main = new hcloud.FloatingIpAssignment(\"main\", {\n    floatingIpId: mainFloatingIp.id.apply(x =\u003eNumber(x)),\n    serverId: mainServer.id.apply(x =\u003eNumber(x)),\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nmain_server = hcloud.Server(\"main\",\n    name=\"server\",\n    image=\"ubuntu-24.04\",\n    server_type=\"cx23\",\n    location=\"hel1\")\nmain_floating_ip = hcloud.FloatingIp(\"main\",\n    name=\"floating-ip\",\n    type=\"ipv4\",\n    home_location=\"hel1\",\n    labels={\n        \"key\": \"value\",\n    })\nmain = hcloud.FloatingIpAssignment(\"main\",\n    floating_ip_id=main_floating_ip.id.apply(lambda x: int(x)),\n    server_id=main_server.id.apply(lambda x: int(x)))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var mainServer = new HCloud.Server(\"main\", new()\n    {\n        Name = \"server\",\n        Image = \"ubuntu-24.04\",\n        ServerType = \"cx23\",\n        Location = \"hel1\",\n    });\n\n    var mainFloatingIp = new HCloud.FloatingIp(\"main\", new()\n    {\n        Name = \"floating-ip\",\n        Type = \"ipv4\",\n        HomeLocation = \"hel1\",\n        Labels = \n        {\n            { \"key\", \"value\" },\n        },\n    });\n\n    var main = new HCloud.FloatingIpAssignment(\"main\", new()\n    {\n        FloatingIpId = mainFloatingIp.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n        ServerId = mainServer.Id.Apply(x =\u003e int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"strconv\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmainServer, err := hcloud.NewServer(ctx, \"main\", \u0026hcloud.ServerArgs{\n\t\t\tName:       pulumi.String(\"server\"),\n\t\t\tImage:      pulumi.String(\"ubuntu-24.04\"),\n\t\t\tServerType: pulumi.String(\"cx23\"),\n\t\t\tLocation:   pulumi.String(\"hel1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tmainFloatingIp, err := hcloud.NewFloatingIp(ctx, \"main\", \u0026hcloud.FloatingIpArgs{\n\t\t\tName:         pulumi.String(\"floating-ip\"),\n\t\t\tType:         pulumi.String(\"ipv4\"),\n\t\t\tHomeLocation: pulumi.String(\"hel1\"),\n\t\t\tLabels: pulumi.StringMap{\n\t\t\t\t\"key\": pulumi.String(\"value\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewFloatingIpAssignment(ctx, \"main\", \u0026hcloud.FloatingIpAssignmentArgs{\n\t\t\tFloatingIpId: mainFloatingIp.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t\tServerId:     mainServer.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\nresource \"hcloud_floating_ip_assignment\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  floating_ip_id = hcloud_floating_ip.main.id\n  server_id      = hcloud_server.main.id\n}\nresource \"hcloud_server\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name        = \"server\"\n  image       = \"ubuntu-24.04\"\n  server_type = \"cx23\"\n  location    = \"hel1\"\n}\nresource \"hcloud_floating_ip\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name          = \"floating-ip\"\n  type          = \"ipv4\"\n  home_location = \"hel1\"\n  labels = {\n    \"key\" = \"value\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.Server;\nimport com.pulumi.hcloud.ServerArgs;\nimport com.pulumi.hcloud.FloatingIp;\nimport com.pulumi.hcloud.FloatingIpArgs;\nimport com.pulumi.hcloud.FloatingIpAssignment;\nimport com.pulumi.hcloud.FloatingIpAssignmentArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var mainServer = new Server(\"mainServer\", ServerArgs.builder()\n            .name(\"server\")\n            .image(\"ubuntu-24.04\")\n            .serverType(\"cx23\")\n            .location(\"hel1\")\n            .build());\n\n        var mainFloatingIp = new FloatingIp(\"mainFloatingIp\", FloatingIpArgs.builder()\n            .name(\"floating-ip\")\n            .type(\"ipv4\")\n            .homeLocation(\"hel1\")\n            .labels(Map.of(\"key\", \"value\"))\n            .build());\n\n        var main = new FloatingIpAssignment(\"main\", FloatingIpAssignmentArgs.builder()\n            .floatingIpId(mainFloatingIp.id())\n            .serverId(mainServer.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:FloatingIpAssignment\n    properties:\n      floatingIpId: ${mainFloatingIp.id}\n      serverId: ${mainServer.id}\n  mainServer:\n    type: hcloud:Server\n    name: main\n    properties:\n      name: server\n      image: ubuntu-24.04\n      serverType: cx23\n      location: hel1\n  mainFloatingIp:\n    type: hcloud:FloatingIp\n    name: main\n    properties:\n      name: floating-ip\n      type: ipv4\n      homeLocation: hel1\n      labels:\n        key: value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example \"$FLOATING_IP_ID\"\n```\n\n",
             "properties": {
                 "floatingIpId": {
                     "type": "integer",
@@ -3683,7 +3693,7 @@
                 },
                 "serverId": {
                     "type": "integer",
-                    "description": "Server to assign the Floating IP to.\n"
+                    "description": "ID of the Server the Floating IP is assigned to.\n"
                 }
             },
             "required": [
@@ -3693,12 +3703,11 @@
             "inputProperties": {
                 "floatingIpId": {
                     "type": "integer",
-                    "description": "ID of the Floating IP.\n",
-                    "willReplaceOnChanges": true
+                    "description": "ID of the Floating IP.\n"
                 },
                 "serverId": {
                     "type": "integer",
-                    "description": "Server to assign the Floating IP to.\n"
+                    "description": "ID of the Server the Floating IP is assigned to.\n"
                 }
             },
             "requiredInputs": [
@@ -3710,12 +3719,11 @@
                 "properties": {
                     "floatingIpId": {
                         "type": "integer",
-                        "description": "ID of the Floating IP.\n",
-                        "willReplaceOnChanges": true
+                        "description": "ID of the Floating IP.\n"
                     },
                     "serverId": {
                         "type": "integer",
-                        "description": "Server to assign the Floating IP to.\n"
+                        "description": "ID of the Server the Floating IP is assigned to.\n"
                     }
                 },
                 "type": "object"
@@ -7152,7 +7160,7 @@
             }
         },
         "hcloud:index/getFloatingIp:getFloatingIp": {
-            "description": "Provides details about a Hetzner Cloud Floating IP.\n\nThis resource can be useful when you need to determine a Floating IP ID based on the IP address.\n\n## Example Usage\n\n# Data Source:\u003cspan pulumi-lang-nodejs=\" hcloud.FloatingIp\n\" pulumi-lang-dotnet=\" hcloud.FloatingIp\n\" pulumi-lang-go=\" FloatingIp\n\" pulumi-lang-python=\" FloatingIp\n\" pulumi-lang-yaml=\" hcloud.FloatingIp\n\" pulumi-lang-java=\" hcloud.FloatingIp\n\" pulumi-lang-hcl=\" hcloud_floating_ip\n\"\u003e hcloud.FloatingIp\n\u003c/span\u003e\nProvides details about a Hetzner Cloud Floating IP.\nThis resource can be useful when you need to determine a Floating IP ID based on the IP address.\n\n\n### Additional Examples\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst ip1 = hcloud.getFloatingIp({\n    ipAddress: \"1.2.3.4\",\n});\nconst ip2 = hcloud.getFloatingIp({\n    withSelector: \"key=value\",\n});\nconst main: hcloud.FloatingIpAssignment[] = [];\nfor (let range = 0; range \u003c counter; range++) {\n    main.push(new hcloud.FloatingIpAssignment(`main-${range}`, {\n        floatingIpId: ip1.then(ip1 =\u003e ip1.id),\n        serverId: mainHcloudServer.id,\n    }));\n}\n```\n```python\nimport pulumi\nfrom typing import Any\nimport pulumi_hcloud as hcloud\n\nip1 = hcloud.get_floating_ip(ip_address=\"1.2.3.4\")\nip2 = hcloud.get_floating_ip(with_selector=\"key=value\")\nmain: list[hcloud.FloatingIpAssignment] = []\nfor main_range in [{\"value\": i} for i in range(0, counter)]:\n    main.append(hcloud.FloatingIpAssignment(f\"main-{main_range['value']}\",\n        floating_ip_id=ip1.id,\n        server_id=main_hcloud_server[\"id\"]))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ip1 = HCloud.GetFloatingIp.Invoke(new()\n    {\n        IpAddress = \"1.2.3.4\",\n    });\n\n    var ip2 = HCloud.GetFloatingIp.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n    var main = new List\u003cHCloud.FloatingIpAssignment\u003e();\n    for (var rangeIndex = 0; rangeIndex \u003c counter; rangeIndex++)\n    {\n        var range = new { Value = rangeIndex };\n        main.Add(new HCloud.FloatingIpAssignment($\"main-{range.Value}\", new()\n        {\n            FloatingIpId = ip1.Apply(getFloatingIpResult =\u003e getFloatingIpResult.Id),\n            ServerId = mainHcloudServer.Id,\n        }));\n    }\n});\n```\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tip1, err := hcloud.GetFloatingIp(ctx, \u0026hcloud.LookupFloatingIpArgs{\n\t\t\tIpAddress: pulumi.StringRef(\"1.2.3.4\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetFloatingIp(ctx, \u0026hcloud.LookupFloatingIpArgs{\n\t\t\tWithSelector: pulumi.StringRef(\"key=value\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tvar main []*hcloud.FloatingIpAssignment\n\t\tfor index := 0; index \u003c counter; index++ {\n\t\t\tkey0 := index\n\t\t\t__res, err := hcloud.NewFloatingIpAssignment(ctx, fmt.Sprintf(\"main-%v\", key0), \u0026hcloud.FloatingIpAssignmentArgs{\n\t\t\t\tFloatingIpId: pulumi.Int(ip1.Id),\n\t\t\t\tServerId:     pulumi.Any(mainHcloudServer.Id),\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tmain = append(main, __res)\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_floating_ip\" \"ip1\" {\n  ip_address = \"1.2.3.4\"\n}\ndata \"hcloud_floating_ip\" \"ip2\" {\n  with_selector = \"key=value\"\n}\n\nresource \"hcloud_floating_ip_assignment\" \"main\" {\n  for_each = counter\n  pulumi {\n    name =\"main-${each.key}\"\n  }\n  lifecycle {\n    create_before_destroy = true\n  }\n  floating_ip_id = data.hcloud_floating_ip.ip1.id\n  server_id      = mainHcloudServer.id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetFloatingIpArgs;\nimport com.pulumi.hcloud.FloatingIpAssignment;\nimport com.pulumi.hcloud.FloatingIpAssignmentArgs;\nimport com.pulumi.codegen.internal.KeyedValue;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var ip1 = HcloudFunctions.getFloatingIp(GetFloatingIpArgs.builder()\n            .ipAddress(\"1.2.3.4\")\n            .build());\n\n        final var ip2 = HcloudFunctions.getFloatingIp(GetFloatingIpArgs.builder()\n            .withSelector(\"key=value\")\n            .build());\n\n        for (var i = 0; i \u003c counter; i++) {\n            new FloatingIpAssignment(\"main-\" + i, FloatingIpAssignmentArgs.builder()\n                .floatingIpId(ip1.id())\n                .serverId(mainHcloudServer.get(\"id\"))\n                .build());\n\n        \n}\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:FloatingIpAssignment\n    properties:\n      floatingIpId: ${ip1.id}\n      serverId: ${mainHcloudServer.id}\n    options: {}\nvariables:\n  ip1:\n    fn::invoke:\n      function: hcloud:getFloatingIp\n      arguments:\n        ipAddress: 1.2.3.4\n  ip2:\n    fn::invoke:\n      function: hcloud:getFloatingIp\n      arguments:\n        withSelector: key=value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "Provides details about a Hetzner Cloud Floating IP.\n\nSee the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst ip1 = hcloud.getFloatingIp({\n    ipAddress: \"1.2.3.4\",\n});\nconst ip2 = hcloud.getFloatingIp({\n    withSelector: \"key=value\",\n});\nconst main: hcloud.FloatingIpAssignment[] = [];\nfor (let range = 0; range \u003c counter; range++) {\n    main.push(new hcloud.FloatingIpAssignment(`main-${range}`, {\n        floatingIpId: ip1.then(ip1 =\u003e ip1.id),\n        serverId: mainHcloudServer.id,\n    }));\n}\n```\n```python\nimport pulumi\nfrom typing import Any\nimport pulumi_hcloud as hcloud\n\nip1 = hcloud.get_floating_ip(ip_address=\"1.2.3.4\")\nip2 = hcloud.get_floating_ip(with_selector=\"key=value\")\nmain: list[hcloud.FloatingIpAssignment] = []\nfor main_range in [{\"value\": i} for i in range(0, counter)]:\n    main.append(hcloud.FloatingIpAssignment(f\"main-{main_range['value']}\",\n        floating_ip_id=ip1.id,\n        server_id=main_hcloud_server[\"id\"]))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ip1 = HCloud.GetFloatingIp.Invoke(new()\n    {\n        IpAddress = \"1.2.3.4\",\n    });\n\n    var ip2 = HCloud.GetFloatingIp.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n    var main = new List\u003cHCloud.FloatingIpAssignment\u003e();\n    for (var rangeIndex = 0; rangeIndex \u003c counter; rangeIndex++)\n    {\n        var range = new { Value = rangeIndex };\n        main.Add(new HCloud.FloatingIpAssignment($\"main-{range.Value}\", new()\n        {\n            FloatingIpId = ip1.Apply(getFloatingIpResult =\u003e getFloatingIpResult.Id),\n            ServerId = mainHcloudServer.Id,\n        }));\n    }\n});\n```\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tip1, err := hcloud.GetFloatingIp(ctx, \u0026hcloud.LookupFloatingIpArgs{\n\t\t\tIpAddress: pulumi.StringRef(\"1.2.3.4\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetFloatingIp(ctx, \u0026hcloud.LookupFloatingIpArgs{\n\t\t\tWithSelector: pulumi.StringRef(\"key=value\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tvar main []*hcloud.FloatingIpAssignment\n\t\tfor index := 0; index \u003c counter; index++ {\n\t\t\tkey0 := index\n\t\t\t__res, err := hcloud.NewFloatingIpAssignment(ctx, fmt.Sprintf(\"main-%v\", key0), \u0026hcloud.FloatingIpAssignmentArgs{\n\t\t\t\tFloatingIpId: pulumi.Int(ip1.Id),\n\t\t\t\tServerId:     pulumi.Any(mainHcloudServer.Id),\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tmain = append(main, __res)\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_floating_ip\" \"ip1\" {\n  ip_address = \"1.2.3.4\"\n}\ndata \"hcloud_floating_ip\" \"ip2\" {\n  with_selector = \"key=value\"\n}\n\nresource \"hcloud_floating_ip_assignment\" \"main\" {\n  for_each = counter\n  pulumi {\n    name =\"main-${each.key}\"\n  }\n  lifecycle {\n    create_before_destroy = true\n  }\n  floating_ip_id = data.hcloud_floating_ip.ip1.id\n  server_id      = mainHcloudServer.id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetFloatingIpArgs;\nimport com.pulumi.hcloud.FloatingIpAssignment;\nimport com.pulumi.hcloud.FloatingIpAssignmentArgs;\nimport com.pulumi.codegen.internal.KeyedValue;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var ip1 = HcloudFunctions.getFloatingIp(GetFloatingIpArgs.builder()\n            .ipAddress(\"1.2.3.4\")\n            .build());\n\n        final var ip2 = HcloudFunctions.getFloatingIp(GetFloatingIpArgs.builder()\n            .withSelector(\"key=value\")\n            .build());\n\n        for (var i = 0; i \u003c counter; i++) {\n            new FloatingIpAssignment(\"main-\" + i, FloatingIpAssignmentArgs.builder()\n                .floatingIpId(ip1.id())\n                .serverId(mainHcloudServer.get(\"id\"))\n                .build());\n\n        \n}\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:FloatingIpAssignment\n    properties:\n      floatingIpId: ${ip1.id}\n      serverId: ${mainHcloudServer.id}\n    options: {}\nvariables:\n  ip1:\n    fn::invoke:\n      function: hcloud:getFloatingIp\n      arguments:\n        ipAddress: 1.2.3.4\n  ip2:\n    fn::invoke:\n      function: hcloud:getFloatingIp\n      arguments:\n        withSelector: key=value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getFloatingIp.\n",
                 "properties": {
@@ -7170,11 +7178,12 @@
                     },
                     "selector": {
                         "type": "string",
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).\n",
                         "deprecationMessage": "Please use the\u003cspan pulumi-lang-nodejs=\" withSelector \" pulumi-lang-dotnet=\" WithSelector \" pulumi-lang-go=\" withSelector \" pulumi-lang-python=\" with_selector \" pulumi-lang-yaml=\" withSelector \" pulumi-lang-java=\" withSelector \" pulumi-lang-hcl=\" with_selector \"\u003e withSelector \u003c/span\u003eproperty instead."
                     },
                     "withSelector": {
                         "type": "string",
-                        "description": "[Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n"
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).\n"
                     }
                 },
                 "type": "object"
@@ -7183,53 +7192,55 @@
                 "description": "A collection of values returned by getFloatingIp.\n",
                 "properties": {
                     "deleteProtection": {
-                        "description": "(bool) Whether delete protection is enabled.\n",
+                        "description": "Whether delete protection is enabled.\n",
                         "type": "boolean"
                     },
                     "description": {
-                        "description": "(string) Description of the Floating IP.\n",
+                        "description": "Description of the Floating IP.\n",
                         "type": "string"
                     },
                     "homeLocation": {
-                        "description": "(string) Home location.\n",
+                        "description": "Name of the Location for the Floating IP (routing is optimized for that location). Optional if \u003cspan pulumi-lang-nodejs=\"`serverId`\" pulumi-lang-dotnet=\"`ServerId`\" pulumi-lang-go=\"`serverId`\" pulumi-lang-python=\"`server_id`\" pulumi-lang-yaml=\"`serverId`\" pulumi-lang-java=\"`serverId`\" pulumi-lang-hcl=\"`server_id`\"\u003e`serverId`\u003c/span\u003e attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.\n",
                         "type": "string"
                     },
                     "id": {
-                        "description": "(int) Unique ID of the Floating IP.\n",
+                        "description": "ID of the Floating IP.\n",
                         "type": "integer"
                     },
                     "ipAddress": {
-                        "description": "(string) IP Address of the Floating IP.\n",
+                        "description": "IP address of the Floating IP.\n",
                         "type": "string"
                     },
                     "ipNetwork": {
-                        "description": "(string) IPv6 subnet. (Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e)\n",
+                        "description": "IP network of the Floating IP for IPv6 addresses. Only set if \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e.\n",
                         "type": "string"
                     },
                     "labels": {
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "(map) User-defined labels (key-value pairs).\n",
+                        "description": "User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.\n",
                         "type": "object"
                     },
                     "name": {
-                        "description": "(string) Name of the Floating IP.\n",
+                        "description": "Name of the Floating IP.\n",
                         "type": "string"
                     },
                     "selector": {
                         "deprecationMessage": "Please use the\u003cspan pulumi-lang-nodejs=\" withSelector \" pulumi-lang-dotnet=\" WithSelector \" pulumi-lang-go=\" withSelector \" pulumi-lang-python=\" with_selector \" pulumi-lang-yaml=\" withSelector \" pulumi-lang-java=\" withSelector \" pulumi-lang-hcl=\" with_selector \"\u003e withSelector \u003c/span\u003eproperty instead.",
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).\n",
                         "type": "string"
                     },
                     "serverId": {
-                        "description": "(int) Server to assign the Floating IP is assigned to.\n",
+                        "description": "ID of the Server the Floating IP should be assigned to. Optional if \u003cspan pulumi-lang-nodejs=\"`homeLocation`\" pulumi-lang-dotnet=\"`HomeLocation`\" pulumi-lang-go=\"`homeLocation`\" pulumi-lang-python=\"`home_location`\" pulumi-lang-yaml=\"`homeLocation`\" pulumi-lang-java=\"`homeLocation`\" pulumi-lang-hcl=\"`home_location`\"\u003e`homeLocation`\u003c/span\u003e attribute is passed.\n",
                         "type": "integer"
                     },
                     "type": {
-                        "description": "(string) Type of the Floating IP.\n",
+                        "description": "Type of the Floating IP (\u003cspan pulumi-lang-nodejs=\"`ipv4`\" pulumi-lang-dotnet=\"`Ipv4`\" pulumi-lang-go=\"`ipv4`\" pulumi-lang-python=\"`ipv4`\" pulumi-lang-yaml=\"`ipv4`\" pulumi-lang-java=\"`ipv4`\" pulumi-lang-hcl=\"`ipv4`\"\u003e`ipv4`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ipv6`\" pulumi-lang-dotnet=\"`Ipv6`\" pulumi-lang-go=\"`ipv6`\" pulumi-lang-python=\"`ipv6`\" pulumi-lang-yaml=\"`ipv6`\" pulumi-lang-java=\"`ipv6`\" pulumi-lang-hcl=\"`ipv6`\"\u003e`ipv6`\u003c/span\u003e).\n",
                         "type": "string"
                     },
                     "withSelector": {
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).\n",
                         "type": "string"
                     }
                 },
@@ -7237,8 +7248,6 @@
                     "deleteProtection",
                     "description",
                     "homeLocation",
-                    "id",
-                    "ipAddress",
                     "ipNetwork",
                     "labels",
                     "serverId",
@@ -7248,13 +7257,17 @@
             }
         },
         "hcloud:index/getFloatingIps:getFloatingIps": {
-            "description": "Provides details about multiple Hetzner Cloud Floating IPs.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst ip2 = hcloud.getFloatingIps({\n    withSelector: \"key=value\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nip2 = hcloud.get_floating_ips(with_selector=\"key=value\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ip2 = HCloud.GetFloatingIps.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetFloatingIps(ctx, \u0026hcloud.GetFloatingIpsArgs{\n\t\t\tWithSelector: pulumi.StringRef(\"key=value\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_floating_ips\" \"ip2\" {\n  with_selector = \"key=value\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetFloatingIpsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var ip2 = HcloudFunctions.getFloatingIps(GetFloatingIpsArgs.builder()\n            .withSelector(\"key=value\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  ip2:\n    fn::invoke:\n      function: hcloud:getFloatingIps\n      arguments:\n        withSelector: key=value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "Provides a list of Hetzner Cloud Floating IPs.\n\nSee the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst ip2 = hcloud.getFloatingIps({\n    withSelector: \"key=value\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nip2 = hcloud.get_floating_ips(with_selector=\"key=value\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var ip2 = HCloud.GetFloatingIps.Invoke(new()\n    {\n        WithSelector = \"key=value\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetFloatingIps(ctx, \u0026hcloud.GetFloatingIpsArgs{\n\t\t\tWithSelector: pulumi.StringRef(\"key=value\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_floating_ips\" \"ip2\" {\n  with_selector = \"key=value\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetFloatingIpsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var ip2 = HcloudFunctions.getFloatingIps(GetFloatingIpsArgs.builder()\n            .withSelector(\"key=value\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  ip2:\n    fn::invoke:\n      function: hcloud:getFloatingIps\n      arguments:\n        withSelector: key=value\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getFloatingIps.\n",
                 "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The ID of this resource.\n"
+                    },
                     "withSelector": {
                         "type": "string",
-                        "description": "[Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n"
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n"
                     }
                 },
                 "type": "object"
@@ -7263,17 +7276,17 @@
                 "description": "A collection of values returned by getFloatingIps.\n",
                 "properties": {
                     "floatingIps": {
-                        "description": "(list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.\n",
                         "items": {
                             "$ref": "#/types/hcloud:index/getFloatingIpsFloatingIp:getFloatingIpsFloatingIp"
                         },
                         "type": "array"
                     },
                     "id": {
-                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "description": "The ID of this resource.\n",
                         "type": "string"
                     },
                     "withSelector": {
+                        "description": "Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)\n",
                         "type": "string"
                     }
                 },
@@ -7917,7 +7930,7 @@
             }
         },
         "hcloud:index/getLoadBalancerType:getLoadBalancerType": {
-            "description": "Provides details about a specific Hetzner Cloud Load Balancer Type.\n\nUse this resource to get detailed information about a specific Load Balancer Type.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst byId = hcloud.getLoadBalancerType({\n    id: 1,\n});\nconst byName = hcloud.getLoadBalancerType({\n    name: \"lb11\",\n});\nconst main = new hcloud.LoadBalancer(\"main\", {\n    name: \"my-load-balancer\",\n    loadBalancerType: name,\n    location: \"fsn1\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nby_id = hcloud.get_load_balancer_type(id=1)\nby_name = hcloud.get_load_balancer_type(name=\"lb11\")\nmain = hcloud.LoadBalancer(\"main\",\n    name=\"my-load-balancer\",\n    load_balancer_type=name,\n    location=\"fsn1\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var byId = HCloud.GetLoadBalancerType.Invoke(new()\n    {\n        Id = 1,\n    });\n\n    var byName = HCloud.GetLoadBalancerType.Invoke(new()\n    {\n        Name = \"lb11\",\n    });\n\n    var main = new HCloud.LoadBalancer(\"main\", new()\n    {\n        Name = \"my-load-balancer\",\n        LoadBalancerType = name,\n        Location = \"fsn1\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetLoadBalancerType(ctx, \u0026hcloud.GetLoadBalancerTypeArgs{\n\t\t\tId: pulumi.IntRef(1),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetLoadBalancerType(ctx, \u0026hcloud.GetLoadBalancerTypeArgs{\n\t\t\tName: pulumi.StringRef(\"lb11\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewLoadBalancer(ctx, \"main\", \u0026hcloud.LoadBalancerArgs{\n\t\t\tName:             pulumi.String(\"my-load-balancer\"),\n\t\t\tLoadBalancerType: pulumi.Any(name),\n\t\t\tLocation:         pulumi.String(\"fsn1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_load_balancer_type\" \"byId\" {\n  id = 1\n}\ndata \"hcloud_load_balancer_type\" \"byName\" {\n  name = \"lb11\"\n}\n\nresource \"hcloud_load_balancer\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name               = \"my-load-balancer\"\n  load_balancer_type = name\n  location           = \"fsn1\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetLoadBalancerTypeArgs;\nimport com.pulumi.hcloud.LoadBalancer;\nimport com.pulumi.hcloud.LoadBalancerArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var byId = HcloudFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()\n            .id(1)\n            .build());\n\n        final var byName = HcloudFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()\n            .name(\"lb11\")\n            .build());\n\n        var main = new LoadBalancer(\"main\", LoadBalancerArgs.builder()\n            .name(\"my-load-balancer\")\n            .loadBalancerType(name)\n            .location(\"fsn1\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:LoadBalancer\n    properties:\n      name: my-load-balancer\n      loadBalancerType: ${name}\n      location: fsn1\nvariables:\n  byId:\n    fn::invoke:\n      function: hcloud:getLoadBalancerType\n      arguments:\n        id: 1\n  byName:\n    fn::invoke:\n      function: hcloud:getLoadBalancerType\n      arguments:\n        name: lb11\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "Provides details about a specific Hetzner Cloud Load Balancer Type.\n\nUse this resource to get detailed information about a specific Load Balancer Type.\n\nSee the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst byId = hcloud.getLoadBalancerType({\n    id: 1,\n});\nconst byName = hcloud.getLoadBalancerType({\n    name: \"lb11\",\n});\nconst main = new hcloud.LoadBalancer(\"main\", {\n    name: \"my-load-balancer\",\n    loadBalancerType: name,\n    location: \"fsn1\",\n});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nby_id = hcloud.get_load_balancer_type(id=1)\nby_name = hcloud.get_load_balancer_type(name=\"lb11\")\nmain = hcloud.LoadBalancer(\"main\",\n    name=\"my-load-balancer\",\n    load_balancer_type=name,\n    location=\"fsn1\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var byId = HCloud.GetLoadBalancerType.Invoke(new()\n    {\n        Id = 1,\n    });\n\n    var byName = HCloud.GetLoadBalancerType.Invoke(new()\n    {\n        Name = \"lb11\",\n    });\n\n    var main = new HCloud.LoadBalancer(\"main\", new()\n    {\n        Name = \"my-load-balancer\",\n        LoadBalancerType = name,\n        Location = \"fsn1\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetLoadBalancerType(ctx, \u0026hcloud.GetLoadBalancerTypeArgs{\n\t\t\tId: pulumi.IntRef(1),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.GetLoadBalancerType(ctx, \u0026hcloud.GetLoadBalancerTypeArgs{\n\t\t\tName: pulumi.StringRef(\"lb11\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = hcloud.NewLoadBalancer(ctx, \"main\", \u0026hcloud.LoadBalancerArgs{\n\t\t\tName:             pulumi.String(\"my-load-balancer\"),\n\t\t\tLoadBalancerType: pulumi.Any(name),\n\t\t\tLocation:         pulumi.String(\"fsn1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_load_balancer_type\" \"byId\" {\n  id = 1\n}\ndata \"hcloud_load_balancer_type\" \"byName\" {\n  name = \"lb11\"\n}\n\nresource \"hcloud_load_balancer\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name               = \"my-load-balancer\"\n  load_balancer_type = name\n  location           = \"fsn1\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport com.pulumi.hcloud.inputs.GetLoadBalancerTypeArgs;\nimport com.pulumi.hcloud.LoadBalancer;\nimport com.pulumi.hcloud.LoadBalancerArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var byId = HcloudFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()\n            .id(1)\n            .build());\n\n        final var byName = HcloudFunctions.getLoadBalancerType(GetLoadBalancerTypeArgs.builder()\n            .name(\"lb11\")\n            .build());\n\n        var main = new LoadBalancer(\"main\", LoadBalancerArgs.builder()\n            .name(\"my-load-balancer\")\n            .loadBalancerType(name)\n            .location(\"fsn1\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: hcloud:LoadBalancer\n    properties:\n      name: my-load-balancer\n      loadBalancerType: ${name}\n      location: fsn1\nvariables:\n  byId:\n    fn::invoke:\n      function: hcloud:getLoadBalancerType\n      arguments:\n        id: 1\n  byName:\n    fn::invoke:\n      function: hcloud:getLoadBalancerType\n      arguments:\n        name: lb11\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getLoadBalancerType.\n",
                 "properties": {
@@ -7979,20 +7992,18 @@
                 "required": [
                     "deprecationAnnounced",
                     "description",
-                    "id",
                     "isDeprecated",
                     "maxAssignedCertificates",
                     "maxConnections",
                     "maxServices",
                     "maxTargets",
-                    "name",
                     "unavailableAfter"
                 ],
                 "type": "object"
             }
         },
         "hcloud:index/getLoadBalancerTypes:getLoadBalancerTypes": {
-            "description": "Provides a list of available Hetzner Cloud Load Balancer Types.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst all = hcloud.getLoadBalancerTypes({});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nall = hcloud.get_load_balancer_types()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = HCloud.GetLoadBalancerTypes.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetLoadBalancerTypes(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_load_balancer_types\" \"all\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = HcloudFunctions.getLoadBalancerTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: hcloud:getLoadBalancerTypes\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "Provides a list of available Hetzner Cloud Load Balancer Types.\n\nSee the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as hcloud from \"@pulumi/hcloud\";\n\nconst all = hcloud.getLoadBalancerTypes({});\n```\n```python\nimport pulumi\nimport pulumi_hcloud as hcloud\n\nall = hcloud.get_load_balancer_types()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing HCloud = Pulumi.HCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = HCloud.GetLoadBalancerTypes.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hcloud.GetLoadBalancerTypes(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    hcloud = {\n      source = \"pulumi/hcloud\"\n    }\n  }\n}\n\ndata \"hcloud_load_balancer_types\" \"all\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.hcloud.HcloudFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = HcloudFunctions.getLoadBalancerTypes(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: hcloud:getLoadBalancerTypes\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "outputs": {
                 "description": "A collection of values returned by getLoadBalancerTypes.\n",
                 "properties": {
