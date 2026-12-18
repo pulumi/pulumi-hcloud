@@ -14,33 +14,33 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFloatingIpsResult {
-    /**
-     * @return (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
-     * 
-     */
     private List<GetFloatingIpsFloatingIp> floatingIps;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return The ID of this resource.
      * 
      */
     private String id;
+    /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * 
+     */
     private @Nullable String withSelector;
 
     private GetFloatingIpsResult() {}
-    /**
-     * @return (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
-     * 
-     */
     public List<GetFloatingIpsFloatingIp> floatingIps() {
         return this.floatingIps;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return The ID of this resource.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * 
+     */
     public Optional<String> withSelector() {
         return Optional.ofNullable(this.withSelector);
     }

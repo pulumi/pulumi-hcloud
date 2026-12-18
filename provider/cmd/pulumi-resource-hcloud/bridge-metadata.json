@@ -908,6 +908,8 @@
     "auto-settings": {},
     "default-resource-schema-fixups": {
         "resources": {
+            "hcloud_floating_ip": {},
+            "hcloud_floating_ip_assignment": {},
             "hcloud_inference_token": {
                 "fields": {
                     "id": {
@@ -967,8 +969,8 @@
             "hcloud:index/certificate:Certificate": 0,
             "hcloud:index/firewall:Firewall": 0,
             "hcloud:index/firewallAttachment:FirewallAttachment": 0,
-            "hcloud:index/floatingIp:FloatingIp": 0,
-            "hcloud:index/floatingIpAssignment:FloatingIpAssignment": 0,
+            "hcloud:index/floatingIp:FloatingIp": 1,
+            "hcloud:index/floatingIpAssignment:FloatingIpAssignment": 1,
             "hcloud:index/inferenceToken:InferenceToken": 1,
             "hcloud:index/loadBalancer:LoadBalancer": 0,
             "hcloud:index/loadBalancerNetwork:LoadBalancerNetwork": 1,
@@ -1002,8 +1004,8 @@
             "hcloud:index/getDatacenters:getDatacenters": 1,
             "hcloud:index/getFirewall:getFirewall": 0,
             "hcloud:index/getFirewalls:getFirewalls": 0,
-            "hcloud:index/getFloatingIp:getFloatingIp": 0,
-            "hcloud:index/getFloatingIps:getFloatingIps": 0,
+            "hcloud:index/getFloatingIp:getFloatingIp": 1,
+            "hcloud:index/getFloatingIps:getFloatingIps": 1,
             "hcloud:index/getImage:getImage": 1,
             "hcloud:index/getImages:getImages": 1,
             "hcloud:index/getInferenceModel:getInferenceModel": 1,

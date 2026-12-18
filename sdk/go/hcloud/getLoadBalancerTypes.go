@@ -13,6 +13,8 @@ import (
 
 // Provides a list of available Hetzner Cloud Load Balancer Types.
 //
+// See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+//
 // ## Example Usage
 //
 // ```go

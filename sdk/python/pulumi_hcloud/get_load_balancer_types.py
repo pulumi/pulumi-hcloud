@@ -63,6 +63,8 @@ def get_load_balancer_types(opts: Optional[pulumi.InvokeOptions] = None) -> Awai
     """
     Provides a list of available Hetzner Cloud Load Balancer Types.
 
+    See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+
     ## Example Usage
 
     ```python
@@ -82,6 +84,8 @@ def get_load_balancer_types(opts: Optional[pulumi.InvokeOptions] = None) -> Awai
 def get_load_balancer_types_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancerTypesResult]:
     """
     Provides a list of available Hetzner Cloud Load Balancer Types.
+
+    See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
 
     ## Example Usage
 

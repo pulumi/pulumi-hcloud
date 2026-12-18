@@ -12,7 +12,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.
+// Provides a Hetzner Cloud Floating IP resource.
+//
+// See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 //
 // ## Example Usage
 //
@@ -30,17 +32,23 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			node1, err := hcloud.NewServer(ctx, "node1", &hcloud.ServerArgs{
-//				Name:       pulumi.String("node1"),
-//				Image:      pulumi.String("debian-12"),
+//			main, err := hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
+//				Name:       pulumi.String("server"),
+//				Image:      pulumi.String("ubuntu-24.04"),
 //				ServerType: pulumi.String("cx23"),
+//				Location:   pulumi.String("hel1"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = hcloud.NewFloatingIp(ctx, "master", &hcloud.FloatingIpArgs{
-//				Type:     pulumi.String("ipv4"),
-//				ServerId: node1.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
+//			_, err = hcloud.NewFloatingIp(ctx, "main", &hcloud.FloatingIpArgs{
+//				Name:         pulumi.String("floating-ip"),
+//				Type:         pulumi.String("ipv4"),
+//				HomeLocation: pulumi.String("hel1"),
+//				Labels: pulumi.StringMap{
+//					"key": pulumi.String("value"),
+//				},
+//				ServerId: main.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -53,7 +61,7 @@ import (
 //
 // ## Import
 //
-// Floating IPs can be imported using its `id`:
+// The `pulumi import` command can be used, for example:
 //
 // ```sh
 // $ pulumi import hcloud:index/floatingIp:FloatingIp example "$FLOATING_IP_ID"
@@ -61,23 +69,23 @@ import (
 type FloatingIp struct {
 	pulumi.CustomResourceState
 
-	// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
-	DeleteProtection pulumi.BoolPtrOutput `pulumi:"deleteProtection"`
+	// Whether delete protection is enabled.
+	DeleteProtection pulumi.BoolOutput `pulumi:"deleteProtection"`
 	// Description of the Floating IP.
-	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+	Description pulumi.StringOutput `pulumi:"description"`
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation pulumi.StringOutput `pulumi:"homeLocation"`
-	// (string) IP Address of the Floating IP.
+	// IP address of the Floating IP.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+	// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 	IpNetwork pulumi.StringOutput `pulumi:"ipNetwork"`
-	// User-defined labels (key-value pairs) should be created with.
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Name of the Floating IP.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+	// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 	ServerId pulumi.IntOutput `pulumi:"serverId"`
-	// Type of the Floating IP. `ipv4` `ipv6`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -114,44 +122,44 @@ func GetFloatingIp(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FloatingIp resources.
 type floatingIpState struct {
-	// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+	// Whether delete protection is enabled.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of the Floating IP.
 	Description *string `pulumi:"description"`
-	// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation *string `pulumi:"homeLocation"`
-	// (string) IP Address of the Floating IP.
+	// IP address of the Floating IP.
 	IpAddress *string `pulumi:"ipAddress"`
-	// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+	// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 	IpNetwork *string `pulumi:"ipNetwork"`
-	// User-defined labels (key-value pairs) should be created with.
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the Floating IP.
 	Name *string `pulumi:"name"`
-	// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+	// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 	ServerId *int `pulumi:"serverId"`
-	// Type of the Floating IP. `ipv4` `ipv6`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
 	Type *string `pulumi:"type"`
 }
 
 type FloatingIpState struct {
-	// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+	// Whether delete protection is enabled.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of the Floating IP.
 	Description pulumi.StringPtrInput
-	// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation pulumi.StringPtrInput
-	// (string) IP Address of the Floating IP.
+	// IP address of the Floating IP.
 	IpAddress pulumi.StringPtrInput
-	// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+	// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 	IpNetwork pulumi.StringPtrInput
-	// User-defined labels (key-value pairs) should be created with.
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels pulumi.StringMapInput
 	// Name of the Floating IP.
 	Name pulumi.StringPtrInput
-	// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+	// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 	ServerId pulumi.IntPtrInput
-	// Type of the Floating IP. `ipv4` `ipv6`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
 	Type pulumi.StringPtrInput
 }
 
@@ -166,37 +174,37 @@ func FloatingIpExists(ctx *pulumi.Context,
 }
 
 type floatingIpArgs struct {
-	// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+	// Whether delete protection is enabled.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of the Floating IP.
 	Description *string `pulumi:"description"`
-	// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation *string `pulumi:"homeLocation"`
-	// User-defined labels (key-value pairs) should be created with.
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the Floating IP.
 	Name *string `pulumi:"name"`
-	// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+	// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 	ServerId *int `pulumi:"serverId"`
-	// Type of the Floating IP. `ipv4` `ipv6`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
 	Type string `pulumi:"type"`
 }
 
 // The set of arguments for constructing a FloatingIp resource.
 type FloatingIpArgs struct {
-	// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+	// Whether delete protection is enabled.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of the Floating IP.
 	Description pulumi.StringPtrInput
-	// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+	// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 	HomeLocation pulumi.StringPtrInput
-	// User-defined labels (key-value pairs) should be created with.
+	// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 	Labels pulumi.StringMapInput
 	// Name of the Floating IP.
 	Name pulumi.StringPtrInput
-	// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+	// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 	ServerId pulumi.IntPtrInput
-	// Type of the Floating IP. `ipv4` `ipv6`
+	// Type of the Floating IP (`ipv4` or `ipv6`).
 	Type pulumi.StringInput
 }
 
@@ -287,32 +295,32 @@ func (o FloatingIpOutput) ToFloatingIpOutputWithContext(ctx context.Context) Flo
 	return o
 }
 
-// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
-func (o FloatingIpOutput) DeleteProtection() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *FloatingIp) pulumi.BoolPtrOutput { return v.DeleteProtection }).(pulumi.BoolPtrOutput)
+// Whether delete protection is enabled.
+func (o FloatingIpOutput) DeleteProtection() pulumi.BoolOutput {
+	return o.ApplyT(func(v *FloatingIp) pulumi.BoolOutput { return v.DeleteProtection }).(pulumi.BoolOutput)
 }
 
 // Description of the Floating IP.
-func (o FloatingIpOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FloatingIp) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+func (o FloatingIpOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
 func (o FloatingIpOutput) HomeLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.HomeLocation }).(pulumi.StringOutput)
 }
 
-// (string) IP Address of the Floating IP.
+// IP address of the Floating IP.
 func (o FloatingIpOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
 func (o FloatingIpOutput) IpNetwork() pulumi.StringOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.IpNetwork }).(pulumi.StringOutput)
 }
 
-// User-defined labels (key-value pairs) should be created with.
+// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
 func (o FloatingIpOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -322,12 +330,12 @@ func (o FloatingIpOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
 func (o FloatingIpOutput) ServerId() pulumi.IntOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.IntOutput { return v.ServerId }).(pulumi.IntOutput)
 }
 
-// Type of the Floating IP. `ipv4` `ipv6`
+// Type of the Floating IP (`ipv4` or `ipv6`).
 func (o FloatingIpOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *FloatingIp) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

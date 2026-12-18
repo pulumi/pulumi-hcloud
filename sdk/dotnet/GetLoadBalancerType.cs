@@ -16,6 +16,8 @@ namespace Pulumi.HCloud
         /// 
         /// Use this resource to get detailed information about a specific Load Balancer Type.
         /// 
+        /// See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -54,6 +56,8 @@ namespace Pulumi.HCloud
         /// 
         /// Use this resource to get detailed information about a specific Load Balancer Type.
         /// 
+        /// See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -91,6 +95,8 @@ namespace Pulumi.HCloud
         /// Provides details about a specific Hetzner Cloud Load Balancer Type.
         /// 
         /// Use this resource to get detailed information about a specific Load Balancer Type.
+        /// 
+        /// See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
         /// 
         /// ## Example Usage
         /// 
@@ -182,7 +188,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// ID of the Load Balancer Type.
         /// </summary>
-        public readonly int Id;
+        public readonly int? Id;
         /// <summary>
         /// Whether the Load Balancer Type is deprecated.
         /// </summary>
@@ -206,7 +212,7 @@ namespace Pulumi.HCloud
         /// <summary>
         /// Name of the Load Balancer Type.
         /// </summary>
-        public readonly string Name;
+        public readonly string? Name;
         /// <summary>
         /// Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.
         /// </summary>
@@ -218,7 +224,7 @@ namespace Pulumi.HCloud
 
             string description,
 
-            int id,
+            int? id,
 
             bool isDeprecated,
 
@@ -230,7 +236,7 @@ namespace Pulumi.HCloud
 
             int maxTargets,
 
-            string name,
+            string? name,
 
             string unavailableAfter)
         {

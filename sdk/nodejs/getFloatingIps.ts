@@ -7,7 +7,9 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Provides details about multiple Hetzner Cloud Floating IPs.
+ * Provides a list of Hetzner Cloud Floating IPs.
+ *
+ * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  *
  * ## Example Usage
  *
@@ -24,6 +26,7 @@ export function getFloatingIps(args?: GetFloatingIpsArgs, opts?: pulumi.InvokeOp
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("hcloud:index/getFloatingIps:getFloatingIps", {
+        "id": args.id,
         "withSelector": args.withSelector,
     }, opts);
 }
@@ -33,7 +36,11 @@ export function getFloatingIps(args?: GetFloatingIpsArgs, opts?: pulumi.InvokeOp
  */
 export interface GetFloatingIpsArgs {
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * The ID of this resource.
+     */
+    id?: string;
+    /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
      */
     withSelector?: string;
 }
@@ -42,18 +49,20 @@ export interface GetFloatingIpsArgs {
  * A collection of values returned by getFloatingIps.
  */
 export interface GetFloatingIpsResult {
-    /**
-     * (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
-     */
     readonly floatingIps: outputs.GetFloatingIpsFloatingIp[];
     /**
-     * The provider-assigned unique ID for this managed resource.
+     * The ID of this resource.
      */
     readonly id: string;
+    /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     */
     readonly withSelector?: string;
 }
 /**
- * Provides details about multiple Hetzner Cloud Floating IPs.
+ * Provides a list of Hetzner Cloud Floating IPs.
+ *
+ * See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  *
  * ## Example Usage
  *
@@ -70,6 +79,7 @@ export function getFloatingIpsOutput(args?: GetFloatingIpsOutputArgs, opts?: pul
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("hcloud:index/getFloatingIps:getFloatingIps", {
+        "id": args.id,
         "withSelector": args.withSelector,
     }, opts);
 }
@@ -79,7 +89,11 @@ export function getFloatingIpsOutput(args?: GetFloatingIpsOutputArgs, opts?: pul
  */
 export interface GetFloatingIpsOutputArgs {
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * The ID of this resource.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
      */
     withSelector?: pulumi.Input<string | undefined>;
 }

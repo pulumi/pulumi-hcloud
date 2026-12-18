@@ -19,14 +19,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     public static final FloatingIpState Empty = new FloatingIpState();
 
     /**
-     * Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+     * Whether delete protection is enabled.
      * 
      */
     @Import(name="deleteProtection")
     private @Nullable Output<Boolean> deleteProtection;
 
     /**
-     * @return Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+     * @return Whether delete protection is enabled.
      * 
      */
     public Optional<Output<Boolean>> deleteProtection() {
@@ -49,14 +49,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+     * Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     @Import(name="homeLocation")
     private @Nullable Output<String> homeLocation;
 
     /**
-     * @return Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     public Optional<Output<String>> homeLocation() {
@@ -64,14 +64,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) IP Address of the Floating IP.
+     * IP address of the Floating IP.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return (string) IP Address of the Floating IP.
+     * @return IP address of the Floating IP.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -79,14 +79,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     @Import(name="ipNetwork")
     private @Nullable Output<String> ipNetwork;
 
     /**
-     * @return (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     public Optional<Output<String>> ipNetwork() {
@@ -94,14 +94,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * User-defined labels (key-value pairs) should be created with.
+     * User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
     @Import(name="labels")
     private @Nullable Output<Map<String,String>> labels;
 
     /**
-     * @return User-defined labels (key-value pairs) should be created with.
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
     public Optional<Output<Map<String,String>>> labels() {
@@ -124,14 +124,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+     * ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<Integer> serverId;
 
     /**
-     * @return Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+     * @return ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
      * 
      */
     public Optional<Output<Integer>> serverId() {
@@ -139,14 +139,14 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of the Floating IP. `ipv4` `ipv6`
+     * Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of the Floating IP. `ipv4` `ipv6`
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     public Optional<Output<String>> type() {
@@ -186,7 +186,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deleteProtection Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+         * @param deleteProtection Whether delete protection is enabled.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deleteProtection Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+         * @param deleteProtection Whether delete protection is enabled.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param homeLocation Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+         * @param homeLocation Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param homeLocation Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+         * @param homeLocation Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress (string) IP Address of the Floating IP.
+         * @param ipAddress IP address of the Floating IP.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress (string) IP Address of the Floating IP.
+         * @param ipAddress IP address of the Floating IP.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipNetwork (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+         * @param ipNetwork IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipNetwork (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+         * @param ipNetwork IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param labels User-defined labels (key-value pairs) should be created with.
+         * @param labels User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param labels User-defined labels (key-value pairs) should be created with.
+         * @param labels User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+         * @param serverId ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+         * @param serverId ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of the Floating IP. `ipv4` `ipv6`
+         * @param type Type of the Floating IP (`ipv4` or `ipv6`).
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class FloatingIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of the Floating IP. `ipv4` `ipv6`
+         * @param type Type of the Floating IP (`ipv4` or `ipv6`).
          * 
          * @return builder
          * 

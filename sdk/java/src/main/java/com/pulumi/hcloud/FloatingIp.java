@@ -14,11 +14,12 @@ import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Map;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.
+ * Provides a Hetzner Cloud Floating IP resource.
+ * 
+ * See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
  * 
  * ## Example Usage
  * 
@@ -46,15 +47,19 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var node1 = new Server("node1", ServerArgs.builder()
- *             .name("node1")
- *             .image("debian-12")
+ *         var main = new Server("main", ServerArgs.builder()
+ *             .name("server")
+ *             .image("ubuntu-24.04")
  *             .serverType("cx23")
+ *             .location("hel1")
  *             .build());
  * 
- *         var master = new FloatingIp("master", FloatingIpArgs.builder()
+ *         var mainFloatingIp = new FloatingIp("mainFloatingIp", FloatingIpArgs.builder()
+ *             .name("floating-ip")
  *             .type("ipv4")
- *             .serverId(node1.id())
+ *             .homeLocation("hel1")
+ *             .labels(Map.of("key", "value"))
+ *             .serverId(main.id())
  *             .build());
  * 
  *     }
@@ -64,7 +69,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Floating IPs can be imported using its `id`:
+ * The `pulumi import` command can be used, for example:
  * 
  * ```sh
  * $ pulumi import hcloud:index/floatingIp:FloatingIp example &#34;$FLOATING_IP_ID&#34;
@@ -74,88 +79,88 @@ import javax.annotation.Nullable;
 @ResourceType(type="hcloud:index/floatingIp:FloatingIp")
 public class FloatingIp extends com.pulumi.resources.CustomResource {
     /**
-     * Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+     * Whether delete protection is enabled.
      * 
      */
     @Export(name="deleteProtection", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> deleteProtection;
+    private Output<Boolean> deleteProtection;
 
     /**
-     * @return Enable or disable delete protection. See &#34;Delete Protection&#34; in the Provider Docs for details.
+     * @return Whether delete protection is enabled.
      * 
      */
-    public Output<Optional<Boolean>> deleteProtection() {
-        return Codegen.optional(this.deleteProtection);
+    public Output<Boolean> deleteProtection() {
+        return this.deleteProtection;
     }
     /**
      * Description of the Floating IP.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> description;
+    private Output<String> description;
 
     /**
      * @return Description of the Floating IP.
      * 
      */
-    public Output<Optional<String>> description() {
-        return Codegen.optional(this.description);
+    public Output<String> description() {
+        return this.description;
     }
     /**
-     * Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+     * Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     @Export(name="homeLocation", refs={String.class}, tree="[0]")
     private Output<String> homeLocation;
 
     /**
-     * @return Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+     * @return Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
      * 
      */
     public Output<String> homeLocation() {
         return this.homeLocation;
     }
     /**
-     * (string) IP Address of the Floating IP.
+     * IP address of the Floating IP.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return (string) IP Address of the Floating IP.
+     * @return IP address of the Floating IP.
      * 
      */
     public Output<String> ipAddress() {
         return this.ipAddress;
     }
     /**
-     * (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     @Export(name="ipNetwork", refs={String.class}, tree="[0]")
     private Output<String> ipNetwork;
 
     /**
-     * @return (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+     * @return IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
      * 
      */
     public Output<String> ipNetwork() {
         return this.ipNetwork;
     }
     /**
-     * User-defined labels (key-value pairs) should be created with.
+     * User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
     @Export(name="labels", refs={Map.class,String.class}, tree="[0,1,1]")
-    private Output</* @Nullable */ Map<String,String>> labels;
+    private Output<Map<String,String>> labels;
 
     /**
-     * @return User-defined labels (key-value pairs) should be created with.
+     * @return User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
      * 
      */
-    public Output<Optional<Map<String,String>>> labels() {
-        return Codegen.optional(this.labels);
+    public Output<Map<String,String>> labels() {
+        return this.labels;
     }
     /**
      * Name of the Floating IP.
@@ -172,28 +177,28 @@ public class FloatingIp extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+     * ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
      * 
      */
     @Export(name="serverId", refs={Integer.class}, tree="[0]")
     private Output<Integer> serverId;
 
     /**
-     * @return Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+     * @return ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
      * 
      */
     public Output<Integer> serverId() {
         return this.serverId;
     }
     /**
-     * Type of the Floating IP. `ipv4` `ipv6`
+     * Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Type of the Floating IP. `ipv4` `ipv6`
+     * @return Type of the Floating IP (`ipv4` or `ipv6`).
      * 
      */
     public Output<String> type() {

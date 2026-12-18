@@ -61,6 +61,8 @@ public final class GetFloatingIpPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
@@ -69,6 +71,8 @@ public final class GetFloatingIpPlainArgs extends com.pulumi.resources.InvokeArg
     private @Nullable String selector;
 
     /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
@@ -78,14 +82,14 @@ public final class GetFloatingIpPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      * 
      */
     @Import(name="withSelector")
     private @Nullable String withSelector;
 
     /**
-     * @return [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      * 
      */
     public Optional<String> withSelector() {
@@ -154,6 +158,8 @@ public final class GetFloatingIpPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
+         * @param selector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+         * 
          * @return builder
          * 
          * @deprecated Please use the withSelector property instead.
@@ -166,7 +172,7 @@ public final class GetFloatingIpPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param withSelector [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+         * @param withSelector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
          * 
          * @return builder
          * 

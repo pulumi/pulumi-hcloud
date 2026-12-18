@@ -1526,9 +1526,21 @@ class GetFloatingIpsFloatingIpResult(dict):
                  ip_address: _builtins.str,
                  ip_network: _builtins.str,
                  labels: Mapping[str, _builtins.str],
+                 name: _builtins.str,
                  server_id: _builtins.int,
-                 type: _builtins.str,
-                 name: Optional[_builtins.str] = None):
+                 type: _builtins.str):
+        """
+        :param _builtins.bool delete_protection: Whether delete protection is enabled.
+        :param _builtins.str description: Description of the Floating IP.
+        :param _builtins.str home_location: Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        :param _builtins.int id: ID of the Floating IP.
+        :param _builtins.str ip_address: IP address of the Floating IP.
+        :param _builtins.str ip_network: IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+        :param Mapping[str, _builtins.str] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+        :param _builtins.str name: Name of the Floating IP.
+        :param _builtins.int server_id: ID of the Server the Floating IP should be assigned to. Optional if `home_location` attribute is passed.
+        :param _builtins.str type: Type of the Floating IP (`ipv4` or `ipv6`).
+        """
         pulumi.set(__self__, "delete_protection", delete_protection)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "home_location", home_location)
@@ -1536,60 +1548,89 @@ class GetFloatingIpsFloatingIpResult(dict):
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "ip_network", ip_network)
         pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "server_id", server_id)
         pulumi.set(__self__, "type", type)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> _builtins.bool:
+        """
+        Whether delete protection is enabled.
+        """
         return pulumi.get(self, "delete_protection")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        Description of the Floating IP.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="homeLocation")
     def home_location(self) -> _builtins.str:
+        """
+        Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        """
         return pulumi.get(self, "home_location")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.int:
+        """
+        ID of the Floating IP.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
+        """
+        IP address of the Floating IP.
+        """
         return pulumi.get(self, "ip_address")
 
     @_builtins.property
     @pulumi.getter(name="ipNetwork")
     def ip_network(self) -> _builtins.str:
+        """
+        IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+        """
         return pulumi.get(self, "ip_network")
 
     @_builtins.property
     @pulumi.getter
     def labels(self) -> Mapping[str, _builtins.str]:
+        """
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+        """
         return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the Floating IP.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.int:
+        """
+        ID of the Server the Floating IP should be assigned to. Optional if `home_location` attribute is passed.
+        """
         return pulumi.get(self, "server_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        Type of the Floating IP (`ipv4` or `ipv6`).
+        """
         return pulumi.get(self, "type")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "name")
 
 
 @pulumi.output_type

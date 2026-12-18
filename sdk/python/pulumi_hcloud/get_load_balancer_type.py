@@ -76,7 +76,7 @@ class GetLoadBalancerTypeResult:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> Optional[_builtins.int]:
         """
         ID of the Load Balancer Type.
         """
@@ -124,7 +124,7 @@ class GetLoadBalancerTypeResult:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> Optional[_builtins.str]:
         """
         Name of the Load Balancer Type.
         """
@@ -164,6 +164,8 @@ def get_load_balancer_type(id: Optional[_builtins.int] = None,
     Provides details about a specific Hetzner Cloud Load Balancer Type.
 
     Use this resource to get detailed information about a specific Load Balancer Type.
+
+    See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
 
     ## Example Usage
 
@@ -207,6 +209,8 @@ def get_load_balancer_type_output(id: pulumi.Input[Optional[Optional[_builtins.i
     Provides details about a specific Hetzner Cloud Load Balancer Type.
 
     Use this resource to get detailed information about a specific Load Balancer Type.
+
+    See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
 
     ## Example Usage
 

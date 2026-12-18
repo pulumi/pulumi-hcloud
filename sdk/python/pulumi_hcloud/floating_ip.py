@@ -29,13 +29,13 @@ class FloatingIpArgs:
         """
         The set of arguments for constructing a FloatingIp resource.
 
-        :param pulumi.Input[_builtins.str] type: Type of the Floating IP. `ipv4` `ipv6`
-        :param pulumi.Input[_builtins.bool] delete_protection: Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        :param pulumi.Input[_builtins.str] type: Type of the Floating IP (`ipv4` or `ipv6`).
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether delete protection is enabled.
         :param pulumi.Input[_builtins.str] description: Description of the Floating IP.
-        :param pulumi.Input[_builtins.str] home_location: Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined labels (key-value pairs) should be created with.
+        :param pulumi.Input[_builtins.str] home_location: Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to. Optional if `home_location` argument is passed.
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
         """
         pulumi.set(__self__, "type", type)
         if delete_protection is not None:
@@ -55,7 +55,7 @@ class FloatingIpArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of the Floating IP. `ipv4` `ipv6`
+        Type of the Floating IP (`ipv4` or `ipv6`).
         """
         return pulumi.get(self, "type")
 
@@ -67,7 +67,7 @@ class FloatingIpArgs:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        Whether delete protection is enabled.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -91,7 +91,7 @@ class FloatingIpArgs:
     @pulumi.getter(name="homeLocation")
     def home_location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
+        Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
         """
         return pulumi.get(self, "home_location")
 
@@ -103,7 +103,7 @@ class FloatingIpArgs:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        User-defined labels (key-value pairs) should be created with.
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         """
         return pulumi.get(self, "labels")
 
@@ -127,7 +127,7 @@ class FloatingIpArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Server to assign the Floating IP to. Optional if `home_location` argument is passed.
+        ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
         """
         return pulumi.get(self, "server_id")
 
@@ -151,15 +151,15 @@ class _FloatingIpState:
         """
         Input properties used for looking up and filtering FloatingIp resources.
 
-        :param pulumi.Input[_builtins.bool] delete_protection: Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether delete protection is enabled.
         :param pulumi.Input[_builtins.str] description: Description of the Floating IP.
-        :param pulumi.Input[_builtins.str] home_location: Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
-        :param pulumi.Input[_builtins.str] ip_address: (string) IP Address of the Floating IP.
-        :param pulumi.Input[_builtins.str] ip_network: (string) IPv6 subnet. (Only set if `type` is `ipv6`)
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined labels (key-value pairs) should be created with.
+        :param pulumi.Input[_builtins.str] home_location: Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        :param pulumi.Input[_builtins.str] ip_address: IP address of the Floating IP.
+        :param pulumi.Input[_builtins.str] ip_network: IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to. Optional if `home_location` argument is passed.
-        :param pulumi.Input[_builtins.str] type: Type of the Floating IP. `ipv4` `ipv6`
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
+        :param pulumi.Input[_builtins.str] type: Type of the Floating IP (`ipv4` or `ipv6`).
         """
         if delete_protection is not None:
             pulumi.set(__self__, "delete_protection", delete_protection)
@@ -184,7 +184,7 @@ class _FloatingIpState:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        Whether delete protection is enabled.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -208,7 +208,7 @@ class _FloatingIpState:
     @pulumi.getter(name="homeLocation")
     def home_location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
+        Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
         """
         return pulumi.get(self, "home_location")
 
@@ -220,7 +220,7 @@ class _FloatingIpState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) IP Address of the Floating IP.
+        IP address of the Floating IP.
         """
         return pulumi.get(self, "ip_address")
 
@@ -232,7 +232,7 @@ class _FloatingIpState:
     @pulumi.getter(name="ipNetwork")
     def ip_network(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+        IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
         """
         return pulumi.get(self, "ip_network")
 
@@ -244,7 +244,7 @@ class _FloatingIpState:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        User-defined labels (key-value pairs) should be created with.
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         """
         return pulumi.get(self, "labels")
 
@@ -268,7 +268,7 @@ class _FloatingIpState:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Server to assign the Floating IP to. Optional if `home_location` argument is passed.
+        ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
         """
         return pulumi.get(self, "server_id")
 
@@ -280,7 +280,7 @@ class _FloatingIpState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the Floating IP. `ipv4` `ipv6`
+        Type of the Floating IP (`ipv4` or `ipv6`).
         """
         return pulumi.get(self, "type")
 
@@ -304,7 +304,9 @@ class FloatingIp(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.
+        Provides a Hetzner Cloud Floating IP resource.
+
+        See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
         ## Example Usage
 
@@ -312,18 +314,24 @@ class FloatingIp(pulumi.CustomResource):
         import pulumi
         import pulumi_hcloud as hcloud
 
-        node1 = hcloud.Server("node1",
-            name="node1",
-            image="debian-12",
-            server_type="cx23")
-        master = hcloud.FloatingIp("master",
+        main = hcloud.Server("main",
+            name="server",
+            image="ubuntu-24.04",
+            server_type="cx23",
+            location="hel1")
+        main_floating_ip = hcloud.FloatingIp("main",
+            name="floating-ip",
             type="ipv4",
-            server_id=node1.id.apply(lambda x: int(x)))
+            home_location="hel1",
+            labels={
+                "key": "value",
+            },
+            server_id=main.id.apply(lambda x: int(x)))
         ```
 
         ## Import
 
-        Floating IPs can be imported using its `id`:
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import hcloud:index/floatingIp:FloatingIp example "$FLOATING_IP_ID"
@@ -332,13 +340,13 @@ class FloatingIp(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection: Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether delete protection is enabled.
         :param pulumi.Input[_builtins.str] description: Description of the Floating IP.
-        :param pulumi.Input[_builtins.str] home_location: Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined labels (key-value pairs) should be created with.
+        :param pulumi.Input[_builtins.str] home_location: Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to. Optional if `home_location` argument is passed.
-        :param pulumi.Input[_builtins.str] type: Type of the Floating IP. `ipv4` `ipv6`
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
+        :param pulumi.Input[_builtins.str] type: Type of the Floating IP (`ipv4` or `ipv6`).
         """
         ...
     @overload
@@ -347,7 +355,9 @@ class FloatingIp(pulumi.CustomResource):
                  args: FloatingIpArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.
+        Provides a Hetzner Cloud Floating IP resource.
+
+        See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
         ## Example Usage
 
@@ -355,18 +365,24 @@ class FloatingIp(pulumi.CustomResource):
         import pulumi
         import pulumi_hcloud as hcloud
 
-        node1 = hcloud.Server("node1",
-            name="node1",
-            image="debian-12",
-            server_type="cx23")
-        master = hcloud.FloatingIp("master",
+        main = hcloud.Server("main",
+            name="server",
+            image="ubuntu-24.04",
+            server_type="cx23",
+            location="hel1")
+        main_floating_ip = hcloud.FloatingIp("main",
+            name="floating-ip",
             type="ipv4",
-            server_id=node1.id.apply(lambda x: int(x)))
+            home_location="hel1",
+            labels={
+                "key": "value",
+            },
+            server_id=main.id.apply(lambda x: int(x)))
         ```
 
         ## Import
 
-        Floating IPs can be imported using its `id`:
+        The `pulumi import` command can be used, for example:
 
         ```sh
         $ pulumi import hcloud:index/floatingIp:FloatingIp example "$FLOATING_IP_ID"
@@ -441,15 +457,15 @@ class FloatingIp(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection: Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether delete protection is enabled.
         :param pulumi.Input[_builtins.str] description: Description of the Floating IP.
-        :param pulumi.Input[_builtins.str] home_location: Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
-        :param pulumi.Input[_builtins.str] ip_address: (string) IP Address of the Floating IP.
-        :param pulumi.Input[_builtins.str] ip_network: (string) IPv6 subnet. (Only set if `type` is `ipv6`)
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined labels (key-value pairs) should be created with.
+        :param pulumi.Input[_builtins.str] home_location: Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        :param pulumi.Input[_builtins.str] ip_address: IP address of the Floating IP.
+        :param pulumi.Input[_builtins.str] ip_network: IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the Floating IP.
-        :param pulumi.Input[_builtins.int] server_id: Server to assign the Floating IP to. Optional if `home_location` argument is passed.
-        :param pulumi.Input[_builtins.str] type: Type of the Floating IP. `ipv4` `ipv6`
+        :param pulumi.Input[_builtins.int] server_id: ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
+        :param pulumi.Input[_builtins.str] type: Type of the Floating IP (`ipv4` or `ipv6`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -492,15 +508,15 @@ class FloatingIp(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
-    def delete_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def delete_protection(self) -> pulumi.Output[_builtins.bool]:
         """
-        Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
+        Whether delete protection is enabled.
         """
         return pulumi.get(self, "delete_protection")
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def description(self) -> pulumi.Output[_builtins.str]:
         """
         Description of the Floating IP.
         """
@@ -510,7 +526,7 @@ class FloatingIp(pulumi.CustomResource):
     @pulumi.getter(name="homeLocation")
     def home_location(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of home location (routing is optimized for that location). Optional if `server_id` argument is passed.
+        Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
         """
         return pulumi.get(self, "home_location")
 
@@ -518,7 +534,7 @@ class FloatingIp(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) IP Address of the Floating IP.
+        IP address of the Floating IP.
         """
         return pulumi.get(self, "ip_address")
 
@@ -526,15 +542,15 @@ class FloatingIp(pulumi.CustomResource):
     @pulumi.getter(name="ipNetwork")
     def ip_network(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+        IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
         """
         return pulumi.get(self, "ip_network")
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+    def labels(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        User-defined labels (key-value pairs) should be created with.
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         """
         return pulumi.get(self, "labels")
 
@@ -550,7 +566,7 @@ class FloatingIp(pulumi.CustomResource):
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Server to assign the Floating IP to. Optional if `home_location` argument is passed.
+        ID of the Server the Floating IP should be assigned to. Optional if the `home_location` attribute is passed.
         """
         return pulumi.get(self, "server_id")
 
@@ -558,7 +574,7 @@ class FloatingIp(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of the Floating IP. `ipv4` `ipv6`
+        Type of the Floating IP (`ipv4` or `ipv6`).
         """
         return pulumi.get(self, "type")
 

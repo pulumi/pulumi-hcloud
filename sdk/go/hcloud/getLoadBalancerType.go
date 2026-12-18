@@ -15,6 +15,8 @@ import (
 //
 // Use this resource to get detailed information about a specific Load Balancer Type.
 //
+// See the [Load Balancer Types API documentation](https://docs.hetzner.cloud/reference/cloud#tag/load-balancer-types) for more details.
+//
 // ## Example Usage
 //
 // ```go
@@ -79,7 +81,7 @@ type GetLoadBalancerTypeResult struct {
 	// Description of the Load Balancer Type.
 	Description string `pulumi:"description"`
 	// ID of the Load Balancer Type.
-	Id int `pulumi:"id"`
+	Id *int `pulumi:"id"`
 	// Whether the Load Balancer Type is deprecated.
 	IsDeprecated bool `pulumi:"isDeprecated"`
 	// Maximum number of certificates that can be assigned for the Load Balancer of this type.
@@ -91,7 +93,7 @@ type GetLoadBalancerTypeResult struct {
 	// Maximum number of targets for the Load Balancer of this type.
 	MaxTargets int `pulumi:"maxTargets"`
 	// Name of the Load Balancer Type.
-	Name string `pulumi:"name"`
+	Name *string `pulumi:"name"`
 	// Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.
 	UnavailableAfter string `pulumi:"unavailableAfter"`
 }
@@ -139,8 +141,8 @@ func (o GetLoadBalancerTypeResultOutput) Description() pulumi.StringOutput {
 }
 
 // ID of the Load Balancer Type.
-func (o GetLoadBalancerTypeResultOutput) Id() pulumi.IntOutput {
-	return o.ApplyT(func(v GetLoadBalancerTypeResult) int { return v.Id }).(pulumi.IntOutput)
+func (o GetLoadBalancerTypeResultOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetLoadBalancerTypeResult) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
 
 // Whether the Load Balancer Type is deprecated.
@@ -169,8 +171,8 @@ func (o GetLoadBalancerTypeResultOutput) MaxTargets() pulumi.IntOutput {
 }
 
 // Name of the Load Balancer Type.
-func (o GetLoadBalancerTypeResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetLoadBalancerTypeResult) string { return v.Name }).(pulumi.StringOutput)
+func (o GetLoadBalancerTypeResultOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadBalancerTypeResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.

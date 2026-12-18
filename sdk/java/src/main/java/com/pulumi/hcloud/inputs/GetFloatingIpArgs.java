@@ -62,6 +62,8 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
@@ -70,6 +72,8 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Output<String> selector;
 
     /**
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+     * 
      * @deprecated Please use the withSelector property instead.
      * 
      */
@@ -79,14 +83,14 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      * 
      */
     @Import(name="withSelector")
     private @Nullable Output<String> withSelector;
 
     /**
-     * @return [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+     * @return Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
      * 
      */
     public Optional<Output<String>> withSelector() {
@@ -185,6 +189,8 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param selector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+         * 
          * @return builder
          * 
          * @deprecated Please use the withSelector property instead.
@@ -197,6 +203,8 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param selector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+         * 
          * @return builder
          * 
          * @deprecated Please use the withSelector property instead.
@@ -208,7 +216,7 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withSelector [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+         * @param withSelector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
          * 
          * @return builder
          * 
@@ -219,7 +227,7 @@ public final class GetFloatingIpArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withSelector [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+         * @param withSelector Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
          * 
          * @return builder
          * 

@@ -13,15 +13,45 @@ namespace Pulumi.HCloud.Outputs
     [OutputType]
     public sealed class GetFloatingIpsFloatingIpResult
     {
+        /// <summary>
+        /// Whether delete protection is enabled.
+        /// </summary>
         public readonly bool DeleteProtection;
+        /// <summary>
+        /// Description of the Floating IP.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `ServerId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
+        /// </summary>
         public readonly string HomeLocation;
+        /// <summary>
+        /// ID of the Floating IP.
+        /// </summary>
         public readonly int Id;
+        /// <summary>
+        /// IP address of the Floating IP.
+        /// </summary>
         public readonly string IpAddress;
+        /// <summary>
+        /// IP network of the Floating IP for IPv6 addresses. Only set if `Type` is `Ipv6`.
+        /// </summary>
         public readonly string IpNetwork;
+        /// <summary>
+        /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+        /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
-        public readonly string? Name;
+        /// <summary>
+        /// Name of the Floating IP.
+        /// </summary>
+        public readonly string Name;
+        /// <summary>
+        /// ID of the Server the Floating IP should be assigned to. Optional if `HomeLocation` attribute is passed.
+        /// </summary>
         public readonly int ServerId;
+        /// <summary>
+        /// Type of the Floating IP (`Ipv4` or `Ipv6`).
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]
@@ -40,7 +70,7 @@ namespace Pulumi.HCloud.Outputs
 
             ImmutableDictionary<string, string> labels,
 
-            string? name,
+            string name,
 
             int serverId,
 

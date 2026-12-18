@@ -41,22 +41,22 @@ class GetFloatingIpsResult:
     @_builtins.property
     @pulumi.getter(name="floatingIps")
     def floating_ips(self) -> Sequence['outputs.GetFloatingIpsFloatingIpResult']:
-        """
-        (list) List of all matching floating ips. See `data.hcloud_floating_ip` for schema.
-        """
         return pulumi.get(self, "floating_ips")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The provider-assigned unique ID for this managed resource.
+        The ID of this resource.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="withSelector")
     def with_selector(self) -> Optional[_builtins.str]:
+        """
+        Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+        """
         return pulumi.get(self, "with_selector")
 
 
@@ -71,10 +71,13 @@ class AwaitableGetFloatingIpsResult(GetFloatingIpsResult):
             with_selector=self.with_selector)
 
 
-def get_floating_ips(with_selector: Optional[_builtins.str] = None,
+def get_floating_ips(id: Optional[_builtins.str] = None,
+                     with_selector: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFloatingIpsResult:
     """
-    Provides details about multiple Hetzner Cloud Floating IPs.
+    Provides a list of Hetzner Cloud Floating IPs.
+
+    See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
     ## Example Usage
 
@@ -86,9 +89,11 @@ def get_floating_ips(with_selector: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str with_selector: [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+    :param _builtins.str id: The ID of this resource.
+    :param _builtins.str with_selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
     """
     __args__ = dict()
+    __args__['id'] = id
     __args__['withSelector'] = with_selector
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('hcloud:index/getFloatingIps:getFloatingIps', __args__, opts=opts, typ=GetFloatingIpsResult).value
@@ -97,10 +102,13 @@ def get_floating_ips(with_selector: Optional[_builtins.str] = None,
         floating_ips=pulumi.get(__ret__, 'floating_ips'),
         id=pulumi.get(__ret__, 'id'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_floating_ips_output(with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_floating_ips_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFloatingIpsResult]:
     """
-    Provides details about multiple Hetzner Cloud Floating IPs.
+    Provides a list of Hetzner Cloud Floating IPs.
+
+    See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
     ## Example Usage
 
@@ -112,9 +120,11 @@ def get_floating_ips_output(with_selector: pulumi.Input[Optional[Optional[_built
     ```
 
 
-    :param _builtins.str with_selector: [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+    :param _builtins.str id: The ID of this resource.
+    :param _builtins.str with_selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
     """
     __args__ = dict()
+    __args__['id'] = id
     __args__['withSelector'] = with_selector
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('hcloud:index/getFloatingIps:getFloatingIps', __args__, opts=opts, typ=GetFloatingIpsResult)

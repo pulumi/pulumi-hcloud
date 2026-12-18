@@ -30,14 +30,14 @@ public final class FloatingIpAssignmentArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Server to assign the Floating IP to.
+     * ID of the Server the Floating IP is assigned to.
      * 
      */
     @Import(name="serverId", required=true)
     private Output<Integer> serverId;
 
     /**
-     * @return Server to assign the Floating IP to.
+     * @return ID of the Server the Floating IP is assigned to.
      * 
      */
     public Output<Integer> serverId() {
@@ -91,7 +91,7 @@ public final class FloatingIpAssignmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serverId Server to assign the Floating IP to.
+         * @param serverId ID of the Server the Floating IP is assigned to.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class FloatingIpAssignmentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param serverId Server to assign the Floating IP to.
+         * @param serverId ID of the Server the Floating IP is assigned to.
          * 
          * @return builder
          * 

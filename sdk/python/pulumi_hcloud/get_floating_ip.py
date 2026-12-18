@@ -68,7 +68,7 @@ class GetFloatingIpResult:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> _builtins.bool:
         """
-        (bool) Whether delete protection is enabled.
+        Whether delete protection is enabled.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -76,7 +76,7 @@ class GetFloatingIpResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        (string) Description of the Floating IP.
+        Description of the Floating IP.
         """
         return pulumi.get(self, "description")
 
@@ -84,23 +84,23 @@ class GetFloatingIpResult:
     @pulumi.getter(name="homeLocation")
     def home_location(self) -> _builtins.str:
         """
-        (string) Home location.
+        Name of the Location for the Floating IP (routing is optimized for that location). Optional if `server_id` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
         """
         return pulumi.get(self, "home_location")
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> Optional[_builtins.int]:
         """
-        (int) Unique ID of the Floating IP.
+        ID of the Floating IP.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="ipAddress")
-    def ip_address(self) -> _builtins.str:
+    def ip_address(self) -> Optional[_builtins.str]:
         """
-        (string) IP Address of the Floating IP.
+        IP address of the Floating IP.
         """
         return pulumi.get(self, "ip_address")
 
@@ -108,7 +108,7 @@ class GetFloatingIpResult:
     @pulumi.getter(name="ipNetwork")
     def ip_network(self) -> _builtins.str:
         """
-        (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+        IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
         """
         return pulumi.get(self, "ip_network")
 
@@ -116,7 +116,7 @@ class GetFloatingIpResult:
     @pulumi.getter
     def labels(self) -> Mapping[str, _builtins.str]:
         """
-        (map) User-defined labels (key-value pairs).
+        User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
         """
         return pulumi.get(self, "labels")
 
@@ -124,7 +124,7 @@ class GetFloatingIpResult:
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        (string) Name of the Floating IP.
+        Name of the Floating IP.
         """
         return pulumi.get(self, "name")
 
@@ -132,13 +132,16 @@ class GetFloatingIpResult:
     @pulumi.getter
     @_utilities.deprecated("""Please use the with_selector property instead.""")
     def selector(self) -> Optional[_builtins.str]:
+        """
+        Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        """
         return pulumi.get(self, "selector")
 
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.int:
         """
-        (int) Server to assign the Floating IP is assigned to.
+        ID of the Server the Floating IP should be assigned to. Optional if `home_location` attribute is passed.
         """
         return pulumi.get(self, "server_id")
 
@@ -146,13 +149,16 @@ class GetFloatingIpResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        (string) Type of the Floating IP.
+        Type of the Floating IP (`ipv4` or `ipv6`).
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="withSelector")
     def with_selector(self) -> Optional[_builtins.str]:
+        """
+        Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+        """
         return pulumi.get(self, "with_selector")
 
 
@@ -185,16 +191,9 @@ def get_floating_ip(id: Optional[_builtins.int] = None,
     """
     Provides details about a Hetzner Cloud Floating IP.
 
-    This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+    See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
     ## Example Usage
-
-    # Data Source: FloatingIp
-
-    Provides details about a Hetzner Cloud Floating IP.
-    This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-
-    ### Additional Examples
 
     ```python
     import pulumi
@@ -214,7 +213,8 @@ def get_floating_ip(id: Optional[_builtins.int] = None,
     :param _builtins.int id: ID of the Floating IP.
     :param _builtins.str ip_address: IP address of the Floating IP.
     :param _builtins.str name: Name of the Floating IP.
-    :param _builtins.str with_selector: [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+    :param _builtins.str selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+    :param _builtins.str with_selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
     """
     __args__ = dict()
     __args__['id'] = id
@@ -247,16 +247,9 @@ def get_floating_ip_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] =
     """
     Provides details about a Hetzner Cloud Floating IP.
 
-    This resource can be useful when you need to determine a Floating IP ID based on the IP address.
+    See the [Floating IPs API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 
     ## Example Usage
-
-    # Data Source: FloatingIp
-
-    Provides details about a Hetzner Cloud Floating IP.
-    This resource can be useful when you need to determine a Floating IP ID based on the IP address.
-
-    ### Additional Examples
 
     ```python
     import pulumi
@@ -276,7 +269,8 @@ def get_floating_ip_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] =
     :param _builtins.int id: ID of the Floating IP.
     :param _builtins.str ip_address: IP address of the Floating IP.
     :param _builtins.str name: Name of the Floating IP.
-    :param _builtins.str with_selector: [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
+    :param _builtins.str selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
+    :param _builtins.str with_selector: Filter results using a [Label Selector](https://docs.hetzner.cloud/reference/cloud#label-selector).
     """
     __args__ = dict()
     __args__['id'] = id
