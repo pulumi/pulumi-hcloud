@@ -107,7 +107,7 @@ def get_storage_box_subaccounts(storage_box_id: Optional[_builtins.int] = None,
         subaccounts=pulumi.get(__ret__, 'subaccounts'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
 def get_storage_box_subaccounts_output(storage_box_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                       with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageBoxSubaccountsResult]:
     """
     Provides a list of Hetzner Storage Box Subaccounts.

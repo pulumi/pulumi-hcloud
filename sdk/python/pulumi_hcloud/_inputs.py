@@ -1387,12 +1387,12 @@ class ZoneRrsetRecordArgs:
 
 
 class GetFirewallApplyToArgsDict(TypedDict):
-    label_selector: _builtins.str
+    label_selector: pulumi.Input[_builtins.str]
     """
     (string) Label Selector to select servers the firewall is applied to. Empty if a server is directly
     referenced
     """
-    server: _builtins.int
+    server: pulumi.Input[_builtins.int]
     """
     (int) ID of a server where the firewall is applied to. `0` if applied to a label_selector
     """
@@ -1400,19 +1400,19 @@ class GetFirewallApplyToArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallApplyToArgs:
     def __init__(__self__, *,
-                 label_selector: _builtins.str,
-                 server: _builtins.int):
+                 label_selector: pulumi.Input[_builtins.str],
+                 server: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.str label_selector: (string) Label Selector to select servers the firewall is applied to. Empty if a server is directly
+        :param pulumi.Input[_builtins.str] label_selector: (string) Label Selector to select servers the firewall is applied to. Empty if a server is directly
                referenced
-        :param _builtins.int server: (int) ID of a server where the firewall is applied to. `0` if applied to a label_selector
+        :param pulumi.Input[_builtins.int] server: (int) ID of a server where the firewall is applied to. `0` if applied to a label_selector
         """
         pulumi.set(__self__, "label_selector", label_selector)
         pulumi.set(__self__, "server", server)
 
     @_builtins.property
     @pulumi.getter(name="labelSelector")
-    def label_selector(self) -> _builtins.str:
+    def label_selector(self) -> pulumi.Input[_builtins.str]:
         """
         (string) Label Selector to select servers the firewall is applied to. Empty if a server is directly
         referenced
@@ -1420,44 +1420,44 @@ class GetFirewallApplyToArgs:
         return pulumi.get(self, "label_selector")
 
     @label_selector.setter
-    def label_selector(self, value: _builtins.str):
+    def label_selector(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label_selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def server(self) -> _builtins.int:
+    def server(self) -> pulumi.Input[_builtins.int]:
         """
         (int) ID of a server where the firewall is applied to. `0` if applied to a label_selector
         """
         return pulumi.get(self, "server")
 
     @server.setter
-    def server(self, value: _builtins.int):
+    def server(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "server", value)
 
 
 class GetFirewallRuleArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     (Required, string) Direction of the Firewall Rule. `in`, `out`
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (Optional, string) Description of the firewall rule
     """
-    destination_ips: NotRequired[Sequence[_builtins.str]]
+    destination_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `out`)
     """
-    port: NotRequired[_builtins.str]
+    port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (Required, string) Port of the Firewall Rule. Required when `protocol` is `tcp` or `udp`
     """
-    protocol: NotRequired[_builtins.str]
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (Required, string) Protocol of the Firewall Rule. `tcp`, `icmp`, `udp`, `gre`, `esp`
     """
-    source_ips: NotRequired[Sequence[_builtins.str]]
+    source_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `in`)
     """
@@ -1465,19 +1465,19 @@ class GetFirewallRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallRuleArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 destination_ips: Optional[Sequence[_builtins.str]] = None,
-                 port: Optional[_builtins.str] = None,
-                 protocol: Optional[_builtins.str] = None,
-                 source_ips: Optional[Sequence[_builtins.str]] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 port: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str direction: (Required, string) Direction of the Firewall Rule. `in`, `out`
-        :param _builtins.str description: (Optional, string) Description of the firewall rule
-        :param Sequence[_builtins.str] destination_ips: (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `out`)
-        :param _builtins.str port: (Required, string) Port of the Firewall Rule. Required when `protocol` is `tcp` or `udp`
-        :param _builtins.str protocol: (Required, string) Protocol of the Firewall Rule. `tcp`, `icmp`, `udp`, `gre`, `esp`
-        :param Sequence[_builtins.str] source_ips: (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `in`)
+        :param pulumi.Input[_builtins.str] direction: (Required, string) Direction of the Firewall Rule. `in`, `out`
+        :param pulumi.Input[_builtins.str] description: (Optional, string) Description of the firewall rule
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_ips: (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `out`)
+        :param pulumi.Input[_builtins.str] port: (Required, string) Port of the Firewall Rule. Required when `protocol` is `tcp` or `udp`
+        :param pulumi.Input[_builtins.str] protocol: (Required, string) Protocol of the Firewall Rule. `tcp`, `icmp`, `udp`, `gre`, `esp`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_ips: (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `in`)
         """
         pulumi.set(__self__, "direction", direction)
         if description is not None:
@@ -1493,91 +1493,91 @@ class GetFirewallRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         (Required, string) Direction of the Firewall Rule. `in`, `out`
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Optional, string) Description of the firewall rule
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationIps")
-    def destination_ips(self) -> Optional[Sequence[_builtins.str]]:
+    def destination_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `out`)
         """
         return pulumi.get(self, "destination_ips")
 
     @destination_ips.setter
-    def destination_ips(self, value: Optional[Sequence[_builtins.str]]):
+    def destination_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "destination_ips", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> Optional[_builtins.str]:
+    def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required, string) Port of the Firewall Rule. Required when `protocol` is `tcp` or `udp`
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: Optional[_builtins.str]):
+    def port(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> Optional[_builtins.str]:
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required, string) Protocol of the Firewall Rule. `tcp`, `icmp`, `udp`, `gre`, `esp`
         """
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: Optional[_builtins.str]):
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "protocol", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceIps")
-    def source_ips(self) -> Optional[Sequence[_builtins.str]]:
+    def source_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         (Required, List) List of CIDRs that are allowed within this Firewall Rule (when `direction` is `in`)
         """
         return pulumi.get(self, "source_ips")
 
     @source_ips.setter
-    def source_ips(self, value: Optional[Sequence[_builtins.str]]):
+    def source_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_ips", value)
 
 
 class GetServerNetworkArgsDict(TypedDict):
-    alias_ips: Sequence[_builtins.str]
+    alias_ips: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     (list) A list of alias IP addresses assigned to the server in the network.
     """
-    ip: _builtins.str
+    ip: pulumi.Input[_builtins.str]
     """
     (string) The server's IP address within the network.
     """
-    mac_address: _builtins.str
+    mac_address: pulumi.Input[_builtins.str]
     """
     (string) The MAC address associated with the server's private network interface.
     """
-    network_id: _builtins.int
+    network_id: pulumi.Input[_builtins.int]
     """
     (int) The unique identifier for the network.
     """
@@ -1585,15 +1585,15 @@ class GetServerNetworkArgsDict(TypedDict):
 @pulumi.input_type
 class GetServerNetworkArgs:
     def __init__(__self__, *,
-                 alias_ips: Sequence[_builtins.str],
-                 ip: _builtins.str,
-                 mac_address: _builtins.str,
-                 network_id: _builtins.int):
+                 alias_ips: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 ip: pulumi.Input[_builtins.str],
+                 mac_address: pulumi.Input[_builtins.str],
+                 network_id: pulumi.Input[_builtins.int]):
         """
-        :param Sequence[_builtins.str] alias_ips: (list) A list of alias IP addresses assigned to the server in the network.
-        :param _builtins.str ip: (string) The server's IP address within the network.
-        :param _builtins.str mac_address: (string) The MAC address associated with the server's private network interface.
-        :param _builtins.int network_id: (int) The unique identifier for the network.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alias_ips: (list) A list of alias IP addresses assigned to the server in the network.
+        :param pulumi.Input[_builtins.str] ip: (string) The server's IP address within the network.
+        :param pulumi.Input[_builtins.str] mac_address: (string) The MAC address associated with the server's private network interface.
+        :param pulumi.Input[_builtins.int] network_id: (int) The unique identifier for the network.
         """
         pulumi.set(__self__, "alias_ips", alias_ips)
         pulumi.set(__self__, "ip", ip)
@@ -1602,50 +1602,50 @@ class GetServerNetworkArgs:
 
     @_builtins.property
     @pulumi.getter(name="aliasIps")
-    def alias_ips(self) -> Sequence[_builtins.str]:
+    def alias_ips(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         (list) A list of alias IP addresses assigned to the server in the network.
         """
         return pulumi.get(self, "alias_ips")
 
     @alias_ips.setter
-    def alias_ips(self, value: Sequence[_builtins.str]):
+    def alias_ips(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "alias_ips", value)
 
     @_builtins.property
     @pulumi.getter
-    def ip(self) -> _builtins.str:
+    def ip(self) -> pulumi.Input[_builtins.str]:
         """
         (string) The server's IP address within the network.
         """
         return pulumi.get(self, "ip")
 
     @ip.setter
-    def ip(self, value: _builtins.str):
+    def ip(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ip", value)
 
     @_builtins.property
     @pulumi.getter(name="macAddress")
-    def mac_address(self) -> _builtins.str:
+    def mac_address(self) -> pulumi.Input[_builtins.str]:
         """
         (string) The MAC address associated with the server's private network interface.
         """
         return pulumi.get(self, "mac_address")
 
     @mac_address.setter
-    def mac_address(self, value: _builtins.str):
+    def mac_address(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "mac_address", value)
 
     @_builtins.property
     @pulumi.getter(name="networkId")
-    def network_id(self) -> _builtins.int:
+    def network_id(self) -> pulumi.Input[_builtins.int]:
         """
         (int) The unique identifier for the network.
         """
         return pulumi.get(self, "network_id")
 
     @network_id.setter
-    def network_id(self, value: _builtins.int):
+    def network_id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "network_id", value)
 
 

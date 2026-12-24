@@ -107,7 +107,7 @@ def get_storage_box_snapshots(storage_box_id: Optional[_builtins.int] = None,
         storage_box_id=pulumi.get(__ret__, 'storage_box_id'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
 def get_storage_box_snapshots_output(storage_box_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                     with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageBoxSnapshotsResult]:
     """
     Provides a list of Hetzner Storage Box Snapshots.

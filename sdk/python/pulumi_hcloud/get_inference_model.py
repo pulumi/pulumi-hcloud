@@ -212,8 +212,8 @@ def get_inference_model(id: Optional[_builtins.int] = None,
         quantization=pulumi.get(__ret__, 'quantization'),
         tasks=pulumi.get(__ret__, 'tasks'),
         unavailable_after=pulumi.get(__ret__, 'unavailable_after'))
-def get_inference_model_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_inference_model_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceModelResult]:
     """
     Provides details about a Hetzner Inference Model.

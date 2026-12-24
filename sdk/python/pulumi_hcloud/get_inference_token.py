@@ -167,9 +167,9 @@ def get_inference_token(id: Optional[_builtins.int] = None,
         labels=pulumi.get(__ret__, 'labels'),
         name=pulumi.get(__ret__, 'name'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_inference_token_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_inference_token_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceTokenResult]:
     """
     Provides details about a Hetzner Inference Token.

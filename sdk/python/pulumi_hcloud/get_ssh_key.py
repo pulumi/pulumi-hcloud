@@ -174,11 +174,11 @@ def get_ssh_key(fingerprint: Optional[_builtins.str] = None,
         public_key=pulumi.get(__ret__, 'public_key'),
         selector=pulumi.get(__ret__, 'selector'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_ssh_key_output(fingerprint: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ssh_key_output(fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
+                       id: pulumi.Input[Optional[_builtins.int]] = None,
+                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                       selector: pulumi.Input[Optional[_builtins.str]] = None,
+                       with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSshKeyResult]:
     """
     Provides details about a specific Hetzner Cloud SSH Key.
