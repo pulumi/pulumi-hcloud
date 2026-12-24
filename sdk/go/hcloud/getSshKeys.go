@@ -26,33 +26,39 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			all, err := hcloud.GetSshKeys(ctx, &hcloud.GetSshKeysArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = hcloud.GetSshKeys(ctx, &hcloud.GetSshKeysArgs{
-//				WithSelector: pulumi.StringRef("foo=bar"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			var splat0 []*string
-//			for _, val0 := range all.SshKeys {
-//				splat0 = append(splat0, val0.Name)
-//			}
-//			_, err = hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
-//				SshKeys: splat0,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// all, err := hcloud.GetSshKeys(ctx, &hcloud.GetSshKeysArgs{
+// }, nil);
+// if err != nil {
+// return err
+// }
+// _, err = hcloud.GetSshKeys(ctx, &hcloud.GetSshKeysArgs{
+// WithSelector: pulumi.StringRef("foo=bar"),
+// }, nil);
+// if err != nil {
+// return err
+// }
+// splat0 := []interface{}{}
+// for _, val0 := range all.SshKeys {
+// splat0 = append(splat0, val0.Name)
+// }
+// _, err = hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
+// SshKeys: toPulumiArray(splat0),
+// })
+// if err != nil {
+// return err
+// }
+// return nil
+// })
+// }
+// func toPulumiArray(arr []) pulumi.Array {
+// var pulumiArr pulumi.Array
+// for _, v := range arr {
+// pulumiArr = append(pulumiArr, pulumi.(v))
+// }
+// return pulumiArr
+// }
 // ```
 func GetSshKeys(ctx *pulumi.Context, args *GetSshKeysArgs, opts ...pulumi.InvokeOption) (*GetSshKeysResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)

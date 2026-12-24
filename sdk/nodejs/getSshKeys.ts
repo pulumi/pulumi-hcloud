@@ -21,7 +21,7 @@ import * as utilities from "./utilities";
  * const byLabel = hcloud.getSshKeys({
  *     withSelector: "foo=bar",
  * });
- * const main = new hcloud.Server("main", {sshKeys: all.then(all => all.sshKeys.map(__item => __item.name))});
+ * const main = new hcloud.Server("main", {sshKeys: all.then(all => all.sshKeys!.map(__item => __item.name))});
  * ```
  */
 export function getSshKeys(args?: GetSshKeysArgs, opts?: pulumi.InvokeOptions): Promise<GetSshKeysResult> {
@@ -76,7 +76,7 @@ export interface GetSshKeysResult {
  * const byLabel = hcloud.getSshKeys({
  *     withSelector: "foo=bar",
  * });
- * const main = new hcloud.Server("main", {sshKeys: all.then(all => all.sshKeys.map(__item => __item.name))});
+ * const main = new hcloud.Server("main", {sshKeys: all.then(all => all.sshKeys!.map(__item => __item.name))});
  * ```
  */
 export function getSshKeysOutput(args?: GetSshKeysOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSshKeysResult> {

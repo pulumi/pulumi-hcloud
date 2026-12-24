@@ -166,11 +166,11 @@ def get_images(include_deprecated: Optional[_builtins.bool] = None,
         with_architectures=pulumi.get(__ret__, 'with_architectures'),
         with_selector=pulumi.get(__ret__, 'with_selector'),
         with_statuses=pulumi.get(__ret__, 'with_statuses'))
-def get_images_output(include_deprecated: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      most_recent: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      with_architectures: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      with_statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_images_output(include_deprecated: pulumi.Input[Optional[_builtins.bool]] = None,
+                      most_recent: pulumi.Input[Optional[_builtins.bool]] = None,
+                      with_architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      with_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                      with_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImagesResult]:
     """
     Provides a list of Hetzner Storage Images.

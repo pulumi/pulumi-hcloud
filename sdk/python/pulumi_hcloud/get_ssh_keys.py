@@ -84,10 +84,11 @@ def get_ssh_keys(id: Optional[_builtins.str] = None,
     ```python
     import pulumi
     import pulumi_hcloud as hcloud
+    import typing
 
     all = hcloud.get_ssh_keys()
     by_label = hcloud.get_ssh_keys(with_selector="foo=bar")
-    main = hcloud.Server("main", ssh_keys=[__item.name for __item in all.ssh_keys])
+    main = hcloud.Server("main", ssh_keys=[__item.name for __item in typing.cast(typing.Iterable, all.ssh_keys)])
     ```
 
 
@@ -104,8 +105,8 @@ def get_ssh_keys(id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         ssh_keys=pulumi.get(__ret__, 'ssh_keys'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_ssh_keys_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ssh_keys_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                        with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSshKeysResult]:
     """
     Provides a list of Hetzner Cloud SSH Keys.
@@ -117,10 +118,11 @@ def get_ssh_keys_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     ```python
     import pulumi
     import pulumi_hcloud as hcloud
+    import typing
 
     all = hcloud.get_ssh_keys()
     by_label = hcloud.get_ssh_keys(with_selector="foo=bar")
-    main = hcloud.Server("main", ssh_keys=[__item.name for __item in all.ssh_keys])
+    main = hcloud.Server("main", ssh_keys=[__item.name for __item in typing.cast(typing.Iterable, all.ssh_keys)])
     ```
 
 

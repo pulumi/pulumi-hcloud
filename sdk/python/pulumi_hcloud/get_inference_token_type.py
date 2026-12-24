@@ -173,8 +173,8 @@ def get_inference_token_type(id: Optional[_builtins.int] = None,
         kind=pulumi.get(__ret__, 'kind'),
         name=pulumi.get(__ret__, 'name'),
         unavailable_after=pulumi.get(__ret__, 'unavailable_after'))
-def get_inference_token_type_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_inference_token_type_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                                    name: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceTokenTypeResult]:
     """
     Provides details about a Hetzner Inference Token Type.

@@ -354,14 +354,14 @@ def get_image(id: Optional[_builtins.int] = None,
         with_architecture=pulumi.get(__ret__, 'with_architecture'),
         with_selector=pulumi.get(__ret__, 'with_selector'),
         with_statuses=pulumi.get(__ret__, 'with_statuses'))
-def get_image_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                     include_deprecated: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                     most_recent: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     with_architecture: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     with_statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_image_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                     include_deprecated: pulumi.Input[Optional[_builtins.bool]] = None,
+                     most_recent: pulumi.Input[Optional[_builtins.bool]] = None,
+                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                     selector: pulumi.Input[Optional[_builtins.str]] = None,
+                     with_architecture: pulumi.Input[Optional[_builtins.str]] = None,
+                     with_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                     with_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageResult]:
     """
     Provides details about a Hetzner Cloud Image.

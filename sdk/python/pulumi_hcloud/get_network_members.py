@@ -156,9 +156,9 @@ def get_network_members(network_id: Optional[_builtins.int] = None,
         with_subnets=pulumi.get(__ret__, 'with_subnets'),
         with_types=pulumi.get(__ret__, 'with_types'))
 def get_network_members_output(network_id: pulumi.Input[Optional[_builtins.int]] = None,
-                               with_statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               with_subnets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               with_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                               with_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               with_subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               with_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkMembersResult]:
     """
     Provides a list of Hetzner Cloud Network Members.

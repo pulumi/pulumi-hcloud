@@ -238,11 +238,11 @@ def get_floating_ip(id: Optional[_builtins.int] = None,
         server_id=pulumi.get(__ret__, 'server_id'),
         type=pulumi.get(__ret__, 'type'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_floating_ip_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                           ip_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_floating_ip_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                           ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                           selector: pulumi.Input[Optional[_builtins.str]] = None,
+                           with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFloatingIpResult]:
     """
     Provides details about a Hetzner Cloud Floating IP.

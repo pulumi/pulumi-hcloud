@@ -102,8 +102,8 @@ def get_floating_ips(id: Optional[_builtins.str] = None,
         floating_ips=pulumi.get(__ret__, 'floating_ips'),
         id=pulumi.get(__ret__, 'id'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_floating_ips_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_floating_ips_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                            with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFloatingIpsResult]:
     """
     Provides a list of Hetzner Cloud Floating IPs.

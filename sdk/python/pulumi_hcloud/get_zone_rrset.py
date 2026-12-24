@@ -199,10 +199,10 @@ def get_zone_rrset(id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         with_selector=pulumi.get(__ret__, 'with_selector'),
         zone=pulumi.get(__ret__, 'zone'))
-def get_zone_rrset_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zone_rrset_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                          name: pulumi.Input[Optional[_builtins.str]] = None,
+                          type: pulumi.Input[Optional[_builtins.str]] = None,
+                          with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                           zone: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZoneRrsetResult]:
     """

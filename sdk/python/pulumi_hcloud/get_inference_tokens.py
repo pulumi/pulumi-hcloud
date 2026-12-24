@@ -93,7 +93,7 @@ def get_inference_tokens(with_selector: Optional[_builtins.str] = None,
     return AwaitableGetInferenceTokensResult(
         inference_tokens=pulumi.get(__ret__, 'inference_tokens'),
         with_selector=pulumi.get(__ret__, 'with_selector'))
-def get_inference_tokens_output(with_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_inference_tokens_output(with_selector: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceTokensResult]:
     """
     Provides a list of Hetzner Inference Tokens.
